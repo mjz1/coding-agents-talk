@@ -86,7 +86,9 @@ def live(res, n, note):
 def slide(res, n, note):
     cards = []
     for (title, _), (kind, rows) in zip(Q, bars(res)):
-        cells = ''.join(f'<div class="prow{" top" if t else ""}"><span>{html.escape(lab)}</span><i><b style="width:{w}%"></b></i><em>{l}</em></div>' for lab, w, l, t in rows)
+        rank = {j: k + 1 for k, j in enumerate(sorted(range(len(rows)), key=lambda j: -rows[j][1]))}  # biggest bar first; ties keep the form's order
+        rows = [r + (rank[j],) for j, r in enumerate(rows)]
+        cells = ''.join(f'<div class="prow{" top" if t else ""}" style="order:{o}"><span>{html.escape(lab)}</span><i><b style="width:{w}%"></b></i><em>{l}</em></div>' for lab, w, l, t, o in rows)
         cards.append(f'    <div class="pq"><h3>{html.escape(title)}{f" <small>{kind}</small>" if kind else ""}</h3>{cells}</div>')
     return f'''<section class="slide" data-sec="Open" data-title="What the room said">
   <h2>What the room said <span class="pn">{note}</span></h2>

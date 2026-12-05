@@ -365,7 +365,9 @@ if (pollSlide && location.protocol.startsWith('http')) {
     d.qs.forEach((q, i) => {
       const rows = cards[i].querySelectorAll('.prow');
       if (!q.w || q.w.length !== rows.length) return;
+      const by = q.w.map((w, j) => j).sort((a, b) => (+q.w[b] || 0) - (+q.w[a] || 0) || a - b);  // biggest bar first
       rows.forEach((r, j) => {
+        r.style.order = by.indexOf(j) + 1;
         r.classList.toggle('top', !!q.top[j]);
         r.querySelector('b').style.width = (+q.w[j] || 0) + '%';
         r.querySelector('em').textContent = q.labs[j];
