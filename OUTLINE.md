@@ -22,7 +22,7 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | Quick survey | Nine quick, anonymous questions | Large QR code, typed link, the nine questions |
 | What this is and isn't | Is: how to get the most out of agents and why, principles for any tool, Claude Code as the example, my daily setup as an example to adapt. Isn't: PHI, policy, safety; a ranking; prompt tricks | Two columns with icons |
 | Code is no longer the bottleneck | Decisions are. Time on methods and code shrinks; deciding, reviewing and understanding take over | Before/now bars on a share-of-time axis, then a head-as-bottleneck graphic |
-| Why structure still matters | Agents produce more than you can keep up with. Slow down and read everything, or build structure you can trust; the talk is the second | Two filling bars, two options, a box on the second |
+| Why structure still matters | Agents produce more than you can keep up with. Option 1: slow down (read everything). Option 2: build structure (you can trust); the talk is the second | Two filling bars, two options, a box on the second |
 | The goal | The goal has not changed: robust science, reproducible analyses, correct code, results that benefit patients | Four blocks with icons, one per press |
 | Menu | Three acts: how agents work, structuring the work, how I run it | Clickable acts, each with a looping preview |
 
