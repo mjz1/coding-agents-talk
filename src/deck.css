@@ -597,3 +597,11 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .need.big li b{font-size:var(--t-md)}
 .tree i{font-style:normal;font-family:var(--sans);color:var(--muted)}
 .tree b{color:var(--accent)}
+
+/* who does each step of the GitHub chain */
+.by{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:var(--t-xs);line-height:1.25;color:var(--ink)}
+.by img{height:30px;width:auto;flex:none}
+.by img.b{filter:hue-rotate(205deg)}
+.chain .card{display:flex;flex-direction:column}
+.chain .card .by{margin-top:auto}
+.chain .card p{margin-bottom:12px}

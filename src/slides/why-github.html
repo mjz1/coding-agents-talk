@@ -2,16 +2,17 @@
   <h2>GitHub is a good structure for agents, even when you work alone</h2>
   <div class="vmid">
   <div class="chain">
-    <div class="card"><h3>Issue</h3><p>Scopes the work.</p></div><span class="arr" aria-hidden="true"></span>
-    <div class="card"><h3>Session</h3><p>One issue, one branch.</p></div><span class="arr" aria-hidden="true"></span>
-    <div class="card"><h3>Pull request</h3><p>Answers the issue.</p></div><span class="arr" aria-hidden="true"></span>
-    <div class="card"><h3>Review</h3><p>Agent, bot, person.</p></div><span class="arr" aria-hidden="true"></span>
-    <div class="card"><h3>Merge</h3><p>A person decides.</p></div>
+    <div class="card"><h3>Issue</h3><p>Scopes the work.</p><div class="by"><img src="assets/human.png" alt=""><img src="assets/agent.png" alt=""><span>Planning session, with you</span></div></div><span class="arr" aria-hidden="true"></span>
+    <div class="card"><h3>Session</h3><p>One issue, one branch.</p><div class="by"><img src="assets/agent.png" alt=""><span>A fresh session builds it</span></div></div><span class="arr" aria-hidden="true"></span>
+    <div class="card"><h3>Pull request</h3><p>Answers the issue.</p><div class="by"><img src="assets/agent.png" alt=""><span>The same session opens it</span></div></div><span class="arr" aria-hidden="true"></span>
+    <div class="card"><h3>Review</h3><p>Independent and adversarial.</p><div class="by"><img class="b" src="assets/agent.png" alt=""><span>A different agent, fresh context</span></div></div><span class="arr" aria-hidden="true"></span>
+    <div class="card"><h3>Merge</h3><p>A person decides.</p><div class="by"><img src="assets/human.png" alt=""><span>You</span></div></div>
   </div>
-  <div class="cols" style="margin-top:40px;align-items:center">
+  <div class="cols" style="margin-top:32px;align-items:center">
     <ul>
-      <li>Agents can read and write issues and pull requests directly.</li>
-      <li>Collaborators read the same thing the agents do.</li>
+      <li><b>Each step is its own narrowly scoped session.</b></li>
+      <li><b>The reviewer did not write the code.</b> Independent agents check each other's work.</li>
+      <li>Agents read and write issues and pull requests directly; collaborators read the same thing.</li>
     </ul>
     <div class="file"><div class="fname">TASKS.md · the minimum</div><pre>- [x] #1 QC per sample
 - [ ] #2 Doublets, ambient RNA   ← in progress
