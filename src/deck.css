@@ -363,6 +363,10 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .ge5 .tk.par{border-color:var(--accent);box-shadow:0 0 0 3px #0e6f6622}
 
 /* issue */
+.need{list-style:none;padding:0}
+.need li{font-size:var(--t-md);line-height:1.4;padding:9px 0 10px;margin:0;border-top:1px solid var(--line)}
+.need li b{display:block;font-size:var(--t-sm);font-weight:600;color:var(--accent)}
+.need .tag{margin-right:2px}
 .issue{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 26px}
 .issue h3{font-size:var(--t-body);margin-bottom:8px}
 .issue h3 span{color:var(--muted);font-weight:400}

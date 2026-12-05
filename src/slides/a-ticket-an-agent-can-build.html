@@ -1,5 +1,5 @@
 <section class="slide" data-sec="2 · Structuring the work" data-title="A ticket an agent can build">
-  <h2>A ticket an agent can build</h2>
+  <h2>A work ticket an agent can build</h2>
   <div class="cols wide-l grow">
     <div class="issue">
       <h3>QC: per-sample thresholds for the 8 biopsies <span>#1</span></h3>
@@ -11,9 +11,14 @@
       <h4>Blocked by</h4><p>Nothing.</p>
     </div>
     <div>
-      <p class="mid" style="margin-bottom:16px">The first criterion is a check the agent can run itself.</p>
-      <p class="mid" style="margin-bottom:10px"><span class="tag agent">ready-for-agent</span><br>Can be built unattended.</p>
-      <p class="mid"><span class="tag human">ready-for-human</span><br>Needs your judgement first.</p>
+      <p class="mid" style="margin-bottom:14px"><b>A work ticket tells an agent, in enough detail to work unattended, what to do and how to know it is done.</b></p>
+      <ul class="need">
+        <li><b>Summary</b>What changes and why, in one or two sentences.</li>
+        <li><b>What to build</b>The behaviour, end to end. Not a list of files to edit.</li>
+        <li><b>Acceptance criteria</b>Checks the agent can run itself: a test, a table, a limit.</li>
+        <li><b>Blocked by</b>Which tickets must be merged first.</li>
+        <li><b>Label</b><span class="tag agent">ready-for-agent</span> can be built unattended. <span class="tag human">ready-for-human</span> needs your judgement first.</li>
+      </ul>
     </div>
   </div>
 </section>
