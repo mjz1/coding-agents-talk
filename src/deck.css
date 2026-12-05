@@ -592,6 +592,8 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .recap li::before{content:counter(r);grid-row:span 2;font-family:var(--serif);font-size:var(--t-xl);line-height:1;font-weight:600;color:var(--accent)}
 .recap b{font-size:var(--t-lead);line-height:1.2}
 .recap span{font-size:var(--t-lg);color:var(--muted)}
-.tree{line-height:1.75!important}
+.tree{line-height:1.75!important;font-size:var(--t-md)!important;white-space:pre!important}
+.need.big li{font-size:var(--t-lg);padding:11px 0 12px}
+.need.big li b{font-size:var(--t-md)}
 .tree i{font-style:normal;font-family:var(--sans);color:var(--muted)}
 .tree b{color:var(--accent)}

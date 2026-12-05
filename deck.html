@@ -600,7 +600,9 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .recap li::before{content:counter(r);grid-row:span 2;font-family:var(--serif);font-size:var(--t-xl);line-height:1;font-weight:600;color:var(--accent)}
 .recap b{font-size:var(--t-lead);line-height:1.2}
 .recap span{font-size:var(--t-lg);color:var(--muted)}
-.tree{line-height:1.75!important}
+.tree{line-height:1.75!important;font-size:var(--t-md)!important;white-space:pre!important}
+.need.big li{font-size:var(--t-lg);padding:11px 0 12px}
+.need.big li b{font-size:var(--t-md)}
 .tree i{font-style:normal;font-family:var(--sans);color:var(--muted)}
 .tree b{color:var(--accent)}
 </style>
@@ -924,23 +926,26 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="Set up the repo">
+<section class="slide" data-sec="2 · Structuring the work" data-title="Set up the repo" data-steps="1">
   <h2>Set up the repo so that working this way is easy</h2>
   <div class="cols grow" style="align-items:center">
-    <div class="file"><div class="fname">scrna-toy/</div><pre class="tree">AGENTS.md              <i>entry file: short, points to the rest</i>
-<b>GLOSSARY.md</b>            <i>the project's terms</i>
-<b>CODING_STANDARDS.md</b>    <i>how code is written here</i>
-docs/
-  spec.md              <i>the plan from grilling</i>
-  <b>decisions/</b>           <i>one dated file each, with the reason</i>
-handoffs/              <i>where a session leaves its state</i>
-src/  tests/  results/</pre></div>
-    <ul class="need">
+    <ul class="need big">
       <li><b>Glossary</b>A shared language for the project. "Responder", "sample" and "batch" mean one thing, to you and to the agent.</li>
       <li><b>Coding standards</b>So the code stays consistent. Write down your preferences, or ask an agent to draft them.</li>
       <li><b>Decisions</b>A known place where decisions go, each with its date and reason.</li>
       <li><b>Folder structure</b>Specs, handoffs and results always in the same place, so a fresh session finds them without being told.</li>
     </ul>
+    <div class="rev r1">
+      <div class="file"><div class="fname">scrna-toy/ · for example</div><pre class="tree">AGENTS.md            <i>entry file, points to the rest</i>
+<b>GLOSSARY.md</b>          <i>the project's terms</i>
+<b>CODING_STANDARDS.md</b>  <i>how code is written here</i>
+docs/
+  spec.md            <i>the plan from grilling</i>
+  <b>decisions/</b>         <i>one dated file per decision</i>
+handoffs/            <i>where a session leaves its state</i>
+src/  tests/  results/</pre></div>
+      <p class="mid" style="margin-top:16px"><b>These are just markdown files and pointers.</b> The agent reads the entry file every time it starts in the repo, and follows the pointers from there.</p>
+    </div>
   </div>
 </section>
 
