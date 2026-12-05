@@ -613,6 +613,16 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .chain .card{display:flex;flex-direction:column}
 .chain .card .by{margin-top:auto}
 .chain .card p{margin-bottom:12px}
+
+/* children arrive one after another when the slide opens */
+.slide.on .stag>*{animation:pop .5s cubic-bezier(.16,1,.3,1) both}
+.slide.on .stag>:nth-child(1){animation-delay:0.25s}.slide.on .stag>:nth-child(2){animation-delay:0.47s}.slide.on .stag>:nth-child(3){animation-delay:0.69s}.slide.on .stag>:nth-child(4){animation-delay:0.91s}.slide.on .stag>:nth-child(5){animation-delay:1.13s}.slide.on .stag>:nth-child(6){animation-delay:1.35s}.slide.on .stag>:nth-child(7){animation-delay:1.57s}.slide.on .stag>:nth-child(8){animation-delay:1.79s}.slide.on .stag>:nth-child(9){animation-delay:2.01s}
+/* GitHub chain: who does each step arrives on the first press, the reviewer marked */
+.chain .by{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.ge1 .chain .by{opacity:1;transform:none}
+.ge1 .chain .card:nth-child(1) .by{transition-delay:0.0s}.ge1 .chain .card:nth-child(3) .by{transition-delay:0.3s}.ge1 .chain .card:nth-child(5) .by{transition-delay:0.6s}.ge1 .chain .card:nth-child(7) .by{transition-delay:0.9s}.ge1 .chain .card:nth-child(9) .by{transition-delay:1.2s}
+.chain .card{transition:border-color .4s 1.4s,box-shadow .4s 1.4s}
+.ge1 .chain .card:nth-child(7){border-color:var(--accent);box-shadow:0 0 0 4px #0e6f661f}
 </style>
 </head>
 <body>
@@ -888,17 +898,17 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="Why GitHub">
+<section class="slide" data-sec="2 · Structuring the work" data-title="Why GitHub" data-steps="2">
   <h2>GitHub is a good structure for agents, even when you work alone</h2>
   <div class="vmid">
-  <div class="chain">
+  <div class="chain stag">
     <div class="card"><h3>Issue</h3><p>Scopes the work.</p><div class="by"><img src="assets/human.png" alt=""><img src="assets/agent.png" alt=""><span>Planning session, with you</span></div></div><span class="arr" aria-hidden="true"></span>
     <div class="card"><h3>Session</h3><p>One issue, one branch.</p><div class="by"><img src="assets/agent.png" alt=""><span>A fresh session builds it</span></div></div><span class="arr" aria-hidden="true"></span>
     <div class="card"><h3>Pull request</h3><p>Answers the issue.</p><div class="by"><img src="assets/agent.png" alt=""><span>The same session opens it</span></div></div><span class="arr" aria-hidden="true"></span>
     <div class="card"><h3>Review</h3><p>Independent and adversarial.</p><div class="by"><img class="b" src="assets/agent.png" alt=""><span>A different agent, fresh context</span></div></div><span class="arr" aria-hidden="true"></span>
     <div class="card"><h3>Merge</h3><p>A person decides.</p><div class="by"><img src="assets/human.png" alt=""><span>You</span></div></div>
   </div>
-  <div class="cols" style="margin-top:32px;align-items:center">
+  <div class="cols rev r2" style="margin-top:32px;align-items:center">
     <ul>
       <li><b>Each step is its own narrowly scoped session.</b></li>
       <li><b>The reviewer did not write the code.</b> Independent agents check each other's work.</li>
@@ -911,27 +921,27 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="Recap: from a prompt to tickets">
+<section class="slide" data-sec="2 · Structuring the work" data-title="Recap: from a prompt to tickets" data-steps="2">
   <h2>Recap: from a vague prompt to work tickets</h2>
   <div class="vmid">
-    <div class="cols wide-l" style="align-items:center">
-      <ol class="recap">
+    <div class="cols" style="align-items:center;gap:56px">
+      <ol class="recap stag">
         <li><b>Interview first.</b><span>Grilling replaces the vague prompt with a shared understanding.</span></li>
         <li><b>Write the plan down.</b><span>A file the code can be compared against later.</span></li>
         <li><b>Cut it into work tickets.</b><span>Vertical slices, each small enough for one session.</span></li>
         <li><b>Run each ticket through GitHub.</b><span>Issue, session, pull request, review, merge.</span></li>
       </ol>
-      <div class="card" style="padding:20px 24px 10px;border:2px solid var(--accent)">
-        <h3 style="font-size:var(--t-body);color:var(--accent)">Why this works</h3>
-        <ul class="need">
+      <div class="card rev r1" style="padding:22px 28px 10px;border:2px solid var(--accent)">
+        <h3 style="font-size:var(--t-lead);color:var(--accent);margin-bottom:10px">Why this works</h3>
+        <ul class="need big">
           <li><b>Low context, defined work</b>One ticket per session keeps each session in the smart zone: the best performance the model has.</li>
           <li><b>Less to hold in your head</b>Every session has a start and an end that were scoped in advance.</li>
           <li><b>After the fog</b>Once the plan is clear, the rest is working through the pieces.</li>
         </ul>
       </div>
     </div>
-    <p class="small muted" style="margin-top:26px">Hard decisions with no right answer still come up, and more so in a real analysis than in this toy one. The structure does not remove them; it leaves more attention for them.</p>
-    <p class="mid" style="margin-top:10px;color:var(--accent)"><b>Next:</b> how to set up a repository so that working this way is easy.</p>
+    <p class="small muted rev r2" style="margin-top:26px">Hard decisions with no right answer still come up, and more so in a real analysis than in this toy one. The structure does not remove them; it leaves more attention for them.</p>
+    <p class="mid rev r2" style="margin-top:10px;color:var(--accent)"><b>Next:</b> how to set up a repository so that working this way is easy.</p>
   </div>
 </section>
 
