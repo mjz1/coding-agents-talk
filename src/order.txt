@@ -15,8 +15,10 @@ a-grilling-session
 understanding-spec-tickets
 a-ticket-an-agent-can-build
 why-github
+recap-structuring-the-work
+set-up-the-repo
 the-repo-is-the-memory
-handoffs-live-on-disk
+no-one-right-way
 levels-of-automation
 shared-versus-personal
 the-ladder

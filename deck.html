@@ -593,6 +593,16 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .term .qh{color:#fff;font-weight:600}
 .term .rec{color:#fbbf24}
 .term .opt{padding-left:2ch}
+
+/* recap list and the repo tree */
+.recap{list-style:none;padding:0;counter-reset:r;max-width:980px}
+.recap li{counter-increment:r;display:grid;grid-template-columns:64px 1fr;column-gap:8px;margin:0 0 20px}
+.recap li::before{content:counter(r);grid-row:span 2;font-family:var(--serif);font-size:var(--t-xl);line-height:1;font-weight:600;color:var(--accent)}
+.recap b{font-size:var(--t-lead);line-height:1.2}
+.recap span{font-size:var(--t-lg);color:var(--muted)}
+.tree{line-height:1.75!important}
+.tree i{font-style:normal;font-family:var(--sans);color:var(--muted)}
+.tree b{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -870,6 +880,7 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 
 <section class="slide" data-sec="2 · Structuring the work" data-title="Why GitHub">
   <h2>GitHub is a good structure for agents, even when you work alone</h2>
+  <div class="vmid">
   <div class="chain">
     <div class="card"><h3>Issue</h3><p>Scopes the work.</p></div><span class="arr" aria-hidden="true"></span>
     <div class="card"><h3>Session</h3><p>One issue, one branch.</p></div><span class="arr" aria-hidden="true"></span>
@@ -877,7 +888,7 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
     <div class="card"><h3>Review</h3><p>Agent, bot, person.</p></div><span class="arr" aria-hidden="true"></span>
     <div class="card"><h3>Merge</h3><p>A person decides.</p></div>
   </div>
-  <div class="cols" style="margin-top:28px">
+  <div class="cols" style="margin-top:40px;align-items:center">
     <ul>
       <li>Agents can read and write issues and pull requests directly.</li>
       <li>Collaborators read the same thing the agents do.</li>
@@ -885,6 +896,40 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
     <div class="file"><div class="fname">TASKS.md · the minimum</div><pre>- [x] #1 QC per sample
 - [ ] #2 Doublets, ambient RNA   ← in progress
 - [ ] #3 Normalize, integrate    (blocked by #2)</pre></div>
+  </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="Recap: from a prompt to tickets">
+  <h2>Recap: from a vague prompt to work tickets</h2>
+  <div class="vmid">
+    <ol class="recap">
+      <li><b>Interview first.</b><span>A grilling session replaces the vague prompt with a shared understanding.</span></li>
+      <li><b>Write the plan down.</b><span>A file the code can be compared against later.</span></li>
+      <li><b>Cut it into work tickets.</b><span>Vertical slices, each small enough for one session.</span></li>
+      <li><b>Run each ticket through GitHub.</b><span>Issue, session, pull request, review, merge.</span></li>
+    </ol>
+    <p class="mid" style="margin-top:34px;color:var(--accent)"><b>Next:</b> how to set up a repository so that working this way is easy.</p>
+  </div>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="Set up the repo">
+  <h2>Set up the repo so that working this way is easy</h2>
+  <div class="cols grow" style="align-items:center">
+    <div class="file"><div class="fname">scrna-toy/</div><pre class="tree">AGENTS.md              <i>entry file: short, points to the rest</i>
+<b>GLOSSARY.md</b>            <i>the project's terms</i>
+<b>CODING_STANDARDS.md</b>    <i>how code is written here</i>
+docs/
+  spec.md              <i>the plan from grilling</i>
+  <b>decisions/</b>           <i>one dated file each, with the reason</i>
+handoffs/              <i>where a session leaves its state</i>
+src/  tests/  results/</pre></div>
+    <ul class="need">
+      <li><b>Glossary</b>A shared language for the project. "Responder", "sample" and "batch" mean one thing, to you and to the agent.</li>
+      <li><b>Coding standards</b>So the code stays consistent. Write down your preferences, or ask an agent to draft them.</li>
+      <li><b>Decisions</b>A known place where decisions go, each with its date and reason.</li>
+      <li><b>Folder structure</b>Specs, handoffs and results always in the same place, so a fresh session finds them without being told.</li>
+    </ul>
   </div>
 </section>
 
@@ -926,33 +971,30 @@ Prefer explicit over implicit. Prefer simple over complex. Prefer readable.</pre
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="Handoffs live on disk">
-  <h2>Handoffs live on disk</h2>
-  <div class="cols wide-l grow">
-    <div class="file"><div class="fname">handoffs/active/2026-12-04_integration.md</div><pre><b>## Start here</b>
-Integration runs; one open question on covariates.
-<b>## State on GitHub</b>
-Issue #3 assigned. Draft PR #13, checks green.
-<b>## What was built</b>
-scVI integration step and its test.
-<b>## Decided by the owner</b>
-Sample is the batch key (4 Dec).
-<b>## Open points</b>
-Include sequencing run as a covariate?
-<b>## Jobs running</b>
-None.
-<b>## Next steps</b>
-Answer the open point, then request review.</pre></div>
-    <ul>
-      <li>Written before a session ends, or as it nears its limit.</li>
-      <li>The next session starts from the file, not from the old chat.</li>
-      <li>Issues scope the work. Pull requests answer them. <b>Handoffs carry the state in between.</b></li>
-    </ul>
+<section class="slide" data-sec="2 · Structuring the work" data-title="No one right way">
+  <h2>There is no one right way. Iterate on the workflow itself.</h2>
+  <div class="vmid">
+    <div class="cols" style="align-items:center">
+      <ul>
+        <li>Guidelines and examples are easy to find online. Treat them as starting points.</li>
+        <li>The setup is something to iterate on, like the analysis.</li>
+        <li>Step out of the analysis now and then, and ask the agent to assess how the workflow is going.</li>
+      </ul>
+      <div>
+        <div class="prompt" style="font-size:var(--t-md)">Look back over this week's sessions and handoffs. Where did we hit the same problem twice? Propose changes to the repo that would prevent it.</div>
+        <div class="file" style="margin-top:14px"><div class="fname">What comes back, for example</div><pre>- QC thresholds were re-asked in 3 sessions.
+  → Record them in docs/decisions/.
+- "Batch" was used for both sample and run.
+  → Add it to GLOSSARY.md.
+- Two sessions edited the same plotting helper.
+  → Add a rule to CODING_STANDARDS.md.</pre></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="slide" data-sec="2 · Structuring the work" data-title="Levels of automation">
-  <h2>Levels of automation: only automate what you reach for again and again</h2>
+  <h2>Then automate, but only what you do again and again</h2>
   <div class="stairs">
     <div style="height:38%"><h3>By hand</h3><p>Type it out.</p></div>
     <div style="height:52%"><h3>Saved prompt</h3><p>A snippet you paste.</p></div>
@@ -960,7 +1002,7 @@ Answer the open point, then request review.</pre></div>
     <div style="height:84%"><h3>Hook</h3><p>Runs by itself on an event: tell me when an agent is waiting.</p></div>
     <div style="height:100%"><h3>Bot</h3><p>Works without a session open: a reviewer you request on a pull request.</p></div>
   </div>
-  <p class="small muted" style="margin-top:18px">Skills are personal. Pull them off the shelf when you need them; build one only for something you do over and over.</p>
+  <p class="small" style="margin-top:18px"><b>Start by hand.</b> Once a workflow is comfortable and you notice yourself doing the same step over and over, move that step up a level. <span class="muted">Skills are personal: take them off the shelf when you need them, and build one only for something you repeat.</span></p>
 </section>
 
 <section class="slide" data-sec="2 · Structuring the work" data-title="Shared versus personal">

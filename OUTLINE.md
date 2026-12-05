@@ -45,9 +45,11 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | Understanding → spec → tickets | The vague prompt is replaced by grilling, which gives a written plan. To enact it, the plan is cut into vertical slices with dependencies, one session each; independent slices run in parallel | Five presses: the prompt moves to the top left; it is crossed out and grilling and the plan appear, then the question; tickets drop in; dependencies; sessions |
 | A ticket an agent can build | A work ticket tells an agent, in enough detail to work unattended, what to do and how to know it is done: summary, what to build, acceptance criteria it can check, blocked by, label (ready-for-agent or ready-for-human) | What each section is for on the left; one press shows a mock GitHub issue on the right |
 | Why GitHub | Issues scope the work, pull requests answer them; agents and collaborators read the same thing. Minimum: a markdown task board | Issue to merge chain |
+| Recap: from a prompt to tickets | Pause. Interview first; write the plan down; cut it into work tickets; run each through GitHub. Next: setting up the repo so this is easy | Numbered list |
+| Set up the repo | Glossary (shared language), coding standards (consistency; an agent can draft them), a decisions folder, a predictable folder structure | Repo tree next to four rows |
 | The repo is the memory | A short entry file of pointers beats a long one | Lean file next to a bloated one |
-| Handoffs live on disk | Written before a session ends; the next session starts from the file | Mock handoff file |
-| Levels of automation | By hand, saved prompt, skill, hook, bot. Automate only what you repeat | Staircase |
+| No one right way | Guidelines online are starting points; the setup is something to iterate on. Step out of the analysis and ask the agent to assess the workflow and propose changes that prevent repeated problems | Bullets, an example prompt and what comes back |
+| Levels of automation | Once a workflow is comfortable and a step keeps repeating, automate that step: by hand, saved prompt, skill, hook, bot | Staircase |
 | Shared versus personal | Shared: entry file, standards, glossary, PR template. Personal: orchestrator, skills, notes. First to cut | Two columns with icons |
 
 ### Act 3: How I run it

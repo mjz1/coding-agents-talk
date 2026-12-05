@@ -585,3 +585,13 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .term .qh{color:#fff;font-weight:600}
 .term .rec{color:#fbbf24}
 .term .opt{padding-left:2ch}
+
+/* recap list and the repo tree */
+.recap{list-style:none;padding:0;counter-reset:r;max-width:980px}
+.recap li{counter-increment:r;display:grid;grid-template-columns:64px 1fr;column-gap:8px;margin:0 0 20px}
+.recap li::before{content:counter(r);grid-row:span 2;font-family:var(--serif);font-size:var(--t-xl);line-height:1;font-weight:600;color:var(--accent)}
+.recap b{font-size:var(--t-lead);line-height:1.2}
+.recap span{font-size:var(--t-lg);color:var(--muted)}
+.tree{line-height:1.75!important}
+.tree i{font-style:normal;font-family:var(--sans);color:var(--muted)}
+.tree b{color:var(--accent)}
