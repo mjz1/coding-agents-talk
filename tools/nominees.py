@@ -3,7 +3,7 @@
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 files = sorted(p.name for p in (root / 'assets/nominees').iterdir() if p.suffix in ('.png', '.jpg'))
-used = {p.name for p in (root / 'assets/icons').glob('*.png')} | {'agent-1-light.png'}
+used = {p.name for p in (root / 'assets/icons').glob('*.png')} | {'agent-1-light.png', 'human-3.png'}
 cards = ''.join(f'<figure class="{"u" if f in used else ""}"><img src="assets/nominees/{f}" alt=""><figcaption>{f}{" · in the deck" if f in used else ""}</figcaption></figure>' for f in files)
 (root / 'nominees.html').write_text(f'''<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Icon nominees</title>
 <style>body{{font:15px -apple-system,Helvetica,Arial,sans-serif;background:#f7f5f0;color:#1a1d21;margin:32px}}h1{{font-size:24px;margin:0 0 6px}}p{{color:#5d646d;margin:0 0 24px}}

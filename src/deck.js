@@ -177,6 +177,36 @@ const remote = scene((el, slide) => {
   }
 ]);
 
+/* grilling slide: a round of questions with options and a recommended answer, the answers typed back, a second round, then the spec */
+const grill = scene(el => { el.innerHTML = termHTML(6, 91, true); return {body: el.firstChild}; }, (() => {
+  const say = async (c, t, html, cls = '', ms = 240) => { tl(c.body, html, cls + ' pop'); await t.sleep(ms); };
+  const q = async (c, t, n, text, opts, rec) => {
+    await say(c, t, `<span class="qh">Q${n}. ${text}</span>`); await say(c, t, opts, 'opt');
+    await say(c, t, `<span class="rec">Recommended: ${rec}</span>`, 'opt', 500);
+  };
+  const me = async (c, t, text) => { await t.type(tl(c.body, '', 'in'), text, 30); await t.sleep(300); };
+  return [
+    async (c, t) => {
+      await me(c, t, '/grill-me Find what differs between responders and non-responders.');
+      await say(c, t, '<span class="k">Before any code: three questions. Answer by letter, or in your own words.</span>', '', 500);
+      await q(c, t, 1, 'QC thresholds?', 'a) one global cutoff &nbsp; b) per sample, from each sample\'s distribution &nbsp; c) per patient', 'b. Biopsies differ in quality.');
+      await q(c, t, 2, 'What is the batch key for integration?', 'a) sample &nbsp; b) patient &nbsp; c) sequencing run', 'a, with patient kept as a covariate.');
+      await q(c, t, 3, 'Responders vs non-responders: what is the unit?', 'a) cells &nbsp; b) patients, by pseudobulk', 'b. The sample size is 8 patients, not 60,000 cells.');
+    },
+    async (c, t) => { await me(c, t, '1b. 2a, and keep patient as a covariate. 3b.'); },
+    async (c, t) => {
+      await t.sleep(400); c.body.innerHTML = '';
+      await say(c, t, '<span class="k">Round 1 recorded: 1b · 2a, patient as covariate · 3b. Two follow-ups from your answers:</span>', '', 500);
+      await q(c, t, 4, 'Pseudobulk: minimum cells per patient per cell type?', 'a) 10 &nbsp; b) 30 &nbsp; c) no minimum', 'b. Below that, drop the cell type for that patient.');
+      await q(c, t, 5, 'P07 has a third of the cells of the others.', 'a) keep &nbsp; b) exclude &nbsp; c) flag it, decide after QC', 'c. Excluding now loses 1 of 8 patients.');
+    },
+    async (c, t) => {
+      await me(c, t, '4b. 5c, and show me its QC plots first.');
+      await say(c, t, '<span class="ok">No open questions.</span> Writing docs/spec.md: 5 decisions, each with its reason.', '', 300);
+    }
+  ];
+})());
+
 /* orchestrator slide: briefs go out, a pull request goes to GitHub, one decision comes back to me and its answer returns */
 const dispatch = scene(el => {
   el.querySelectorAll('.pkt').forEach(p => p.remove());
@@ -248,7 +278,7 @@ const SIMS = {
           'A task needs wide reading? Delegate: a subagent reads 40 files in its own window.',
           'Only its answer returns, and the window is discarded. The main session stays fresh.']
   }),
-  board, loopterm, remote, dispatch
+  board, loopterm, remote, dispatch, grill
 };
 
 /* ---------- deck engine ---------- */

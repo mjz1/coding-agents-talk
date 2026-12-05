@@ -11,6 +11,7 @@ handoff-or-delegate
 three-rules-that-follow
 one-big-prompt
 reach-a-shared-understanding-first
+a-grilling-session
 understanding-spec-tickets
 a-ticket-an-agent-can-build
 why-github

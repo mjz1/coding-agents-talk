@@ -1,7 +1,21 @@
-<section class="slide" data-sec="2 · Structuring the work" data-title="Reach a shared understanding first">
-  <h2>Reach a shared understanding first: let the agent interview you</h2>
-  <div class="q"><p><b>Q1.</b> QC thresholds: one global cutoff, or per sample?</p><p class="a">Per sample, based on each sample's own distribution. Biopsies differ in quality.</p></div>
-  <div class="q"><p><b>Q2.</b> What is the batch: sample, patient or sequencing run?</p><p class="a">Sample is the batch key. Patient stays as a covariate for the comparison.</p></div>
-  <div class="q"><p><b>Q3.</b> Responders vs non-responders: compare cells or patients?</p><p class="a">Patients, by pseudobulk. The sample size is 8 patients, not 60,000 cells.</p></div>
-  <p class="note" style="margin-top:6px">Every question comes with a recommended answer. It ends when nothing is left silently assumed. The "grilling" skill is from Matt Pocock.</p>
+<section class="slide" data-sec="2 · Structuring the work" data-title="Reach a shared understanding first" data-steps="4">
+  <h2>Reach a shared understanding before any code</h2>
+  <div class="vmid">
+    <div class="shared">
+      <div class="who"><img src="assets/human.png" alt=""><b>You</b><span>know the biology and what matters</span>
+        <div class="bubs"><p class="bub-s b1">Per sample. Biopsies differ in quality.</p><p class="bub-s b2">Sample. Keep patient as a covariate.</p><p class="bub-s b3">Patients. The sample size is 8.</p></div></div>
+      <div class="plan">
+        <div class="ph">The plan<span class="tag ptag">Written down: docs/spec.md</span></div>
+        <div class="pr p1"><b>QC thresholds</b>Per sample, from each sample's own distribution</div>
+        <div class="pr p2"><b>Batch</b>Sample is the batch key; patient is a covariate</div>
+        <div class="pr p3"><b>Comparison</b>Patients, by pseudobulk: 8 patients, not 60,000 cells</div>
+        <div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="fogq" aria-hidden="true">What exactly are we doing?</div>
+      </div>
+      <div class="who"><img src="assets/agent.png" alt=""><b>Agent</b><span>asks what it would otherwise guess</span>
+        <div class="bubs"><p class="bub-s b1">QC: one global cutoff, or per sample? I recommend per sample.</p><p class="bub-s b2">What is the batch: sample, patient or run? I recommend sample.</p><p class="bub-s b3">Compare cells or patients? I recommend patients.</p></div></div>
+    </div>
+    <p class="mid" style="margin-top:30px;text-align:center"><b>At this stage the agent is a collaborator.</b> The more specific the instructions, the less there is to worry about in what it does.</p>
+    <p class="mid rev r4" style="margin-top:8px;text-align:center;color:var(--accent)">Written down, the plan is what the code gets compared against later.</p>
+  </div>
 </section>

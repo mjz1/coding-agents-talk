@@ -535,6 +535,36 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
   .foot,.bar,.menu{display:none}
   .slide{animation:none!important}
 }
+
+/* shared understanding: you and the agent either side of a plan that starts under fog and clears one answer at a time */
+.shared{display:grid;grid-template-columns:250px 1fr 250px;gap:32px;align-items:start}
+.who{display:flex;flex-direction:column;align-items:center;text-align:center}
+.who img{height:104px;width:auto;margin-bottom:8px}
+.who b{font-size:var(--t-lg)}
+.who>span{font-size:var(--t-sm);color:var(--muted);line-height:1.3}
+.bubs{display:grid;margin-top:14px;width:100%}
+.bub-s{grid-area:1/1;font-size:var(--t-sm);line-height:1.35;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.who:first-child .bub-s{border-color:var(--gate);transition-delay:.9s}
+.ge1:not(.ge2) .b1,.ge2:not(.ge3) .b2,.ge3:not(.ge4) .b3{opacity:1;transform:none}
+.plan{position:relative;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:18px 24px 8px;overflow:hidden;min-height:268px;transition:border-color .6s,box-shadow .6s}
+.ph{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:var(--t-body);font-weight:600;margin-bottom:6px}
+.ptag{font-family:var(--sans,inherit);color:var(--accent);opacity:0;transition:opacity .5s .3s;margin:0}
+.pr{font-size:var(--t-lg);line-height:1.3;padding:10px 0 11px;border-top:1px solid var(--line);filter:blur(7px);opacity:.55;transition:filter .9s 1.2s,opacity .9s 1.2s}
+.pr b{display:block;font-size:var(--t-sm);font-weight:600;color:var(--accent)}
+.ge1 .p1,.ge2 .p2,.ge3 .p3{filter:none;opacity:1}
+.fog{position:absolute;inset:-20%;pointer-events:none;filter:blur(18px);transition:opacity 1.2s 1s}
+.fog i{position:absolute;width:60%;height:70%;border-radius:50%;background:radial-gradient(closest-side,#eceae4f2,#eceae400);animation:fog 16s ease-in-out infinite alternate}
+.fog i:nth-child(1){left:0;top:5%}.fog i:nth-child(2){left:38%;top:22%;animation-duration:21s;animation-direction:alternate-reverse}.fog i:nth-child(3){left:15%;top:45%;animation-duration:26s}
+@keyframes fog{from{transform:translateX(-9%) scale(1)}to{transform:translateX(12%) scale(1.15)}}
+.ge1 .fog{opacity:.66}.ge2 .fog{opacity:.33}.ge3 .fog{opacity:0}
+.fogq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:var(--t-lead);color:var(--muted);transition:opacity .6s}
+.ge1 .fogq{opacity:0}
+.ge4 .plan{border-color:var(--accent);box-shadow:0 0 0 4px #0e6f661f}
+.ge4 .ptag{opacity:1}
+/* grilling session terminal */
+.term .qh{color:#fff;font-weight:600}
+.term .rec{color:#fbbf24}
+.term .opt{padding-left:2ch}
 </style>
 </head>
 <body>
@@ -732,12 +762,32 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="Reach a shared understanding first">
-  <h2>Reach a shared understanding first: let the agent interview you</h2>
-  <div class="q"><p><b>Q1.</b> QC thresholds: one global cutoff, or per sample?</p><p class="a">Per sample, based on each sample's own distribution. Biopsies differ in quality.</p></div>
-  <div class="q"><p><b>Q2.</b> What is the batch: sample, patient or sequencing run?</p><p class="a">Sample is the batch key. Patient stays as a covariate for the comparison.</p></div>
-  <div class="q"><p><b>Q3.</b> Responders vs non-responders: compare cells or patients?</p><p class="a">Patients, by pseudobulk. The sample size is 8 patients, not 60,000 cells.</p></div>
-  <p class="note" style="margin-top:6px">Every question comes with a recommended answer. It ends when nothing is left silently assumed. The "grilling" skill is from Matt Pocock.</p>
+<section class="slide" data-sec="2 · Structuring the work" data-title="Reach a shared understanding first" data-steps="4">
+  <h2>Reach a shared understanding before any code</h2>
+  <div class="vmid">
+    <div class="shared">
+      <div class="who"><img src="assets/human.png" alt=""><b>You</b><span>know the biology and what matters</span>
+        <div class="bubs"><p class="bub-s b1">Per sample. Biopsies differ in quality.</p><p class="bub-s b2">Sample. Keep patient as a covariate.</p><p class="bub-s b3">Patients. The sample size is 8.</p></div></div>
+      <div class="plan">
+        <div class="ph">The plan<span class="tag ptag">Written down: docs/spec.md</span></div>
+        <div class="pr p1"><b>QC thresholds</b>Per sample, from each sample's own distribution</div>
+        <div class="pr p2"><b>Batch</b>Sample is the batch key; patient is a covariate</div>
+        <div class="pr p3"><b>Comparison</b>Patients, by pseudobulk: 8 patients, not 60,000 cells</div>
+        <div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="fogq" aria-hidden="true">What exactly are we doing?</div>
+      </div>
+      <div class="who"><img src="assets/agent.png" alt=""><b>Agent</b><span>asks what it would otherwise guess</span>
+        <div class="bubs"><p class="bub-s b1">QC: one global cutoff, or per sample? I recommend per sample.</p><p class="bub-s b2">What is the batch: sample, patient or run? I recommend sample.</p><p class="bub-s b3">Compare cells or patients? I recommend patients.</p></div></div>
+    </div>
+    <p class="mid" style="margin-top:30px;text-align:center"><b>At this stage the agent is a collaborator.</b> The more specific the instructions, the less there is to worry about in what it does.</p>
+    <p class="mid rev r4" style="margin-top:8px;text-align:center;color:var(--accent)">Written down, the plan is what the code gets compared against later.</p>
+  </div>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="A grilling session" data-sim="grill">
+  <h2>Let the agent interview you: a grilling session</h2>
+  <div class="sim term live" style="height:452px"></div>
+  <p class="note" style="margin-top:12px">Every question comes with options and a recommended answer. It ends when nothing is left silently assumed. The "grilling" skill is from Matt Pocock.</p>
 </section>
 
 <section class="slide" data-sec="2 · Structuring the work" data-title="Understanding → spec → tickets" data-steps="3">
@@ -1316,6 +1366,36 @@ const remote = scene((el, slide) => {
   }
 ]);
 
+/* grilling slide: a round of questions with options and a recommended answer, the answers typed back, a second round, then the spec */
+const grill = scene(el => { el.innerHTML = termHTML(6, 91, true); return {body: el.firstChild}; }, (() => {
+  const say = async (c, t, html, cls = '', ms = 240) => { tl(c.body, html, cls + ' pop'); await t.sleep(ms); };
+  const q = async (c, t, n, text, opts, rec) => {
+    await say(c, t, `<span class="qh">Q${n}. ${text}</span>`); await say(c, t, opts, 'opt');
+    await say(c, t, `<span class="rec">Recommended: ${rec}</span>`, 'opt', 500);
+  };
+  const me = async (c, t, text) => { await t.type(tl(c.body, '', 'in'), text, 30); await t.sleep(300); };
+  return [
+    async (c, t) => {
+      await me(c, t, '/grill-me Find what differs between responders and non-responders.');
+      await say(c, t, '<span class="k">Before any code: three questions. Answer by letter, or in your own words.</span>', '', 500);
+      await q(c, t, 1, 'QC thresholds?', 'a) one global cutoff &nbsp; b) per sample, from each sample\'s distribution &nbsp; c) per patient', 'b. Biopsies differ in quality.');
+      await q(c, t, 2, 'What is the batch key for integration?', 'a) sample &nbsp; b) patient &nbsp; c) sequencing run', 'a, with patient kept as a covariate.');
+      await q(c, t, 3, 'Responders vs non-responders: what is the unit?', 'a) cells &nbsp; b) patients, by pseudobulk', 'b. The sample size is 8 patients, not 60,000 cells.');
+    },
+    async (c, t) => { await me(c, t, '1b. 2a, and keep patient as a covariate. 3b.'); },
+    async (c, t) => {
+      await t.sleep(400); c.body.innerHTML = '';
+      await say(c, t, '<span class="k">Round 1 recorded: 1b · 2a, patient as covariate · 3b. Two follow-ups from your answers:</span>', '', 500);
+      await q(c, t, 4, 'Pseudobulk: minimum cells per patient per cell type?', 'a) 10 &nbsp; b) 30 &nbsp; c) no minimum', 'b. Below that, drop the cell type for that patient.');
+      await q(c, t, 5, 'P07 has a third of the cells of the others.', 'a) keep &nbsp; b) exclude &nbsp; c) flag it, decide after QC', 'c. Excluding now loses 1 of 8 patients.');
+    },
+    async (c, t) => {
+      await me(c, t, '4b. 5c, and show me its QC plots first.');
+      await say(c, t, '<span class="ok">No open questions.</span> Writing docs/spec.md: 5 decisions, each with its reason.', '', 300);
+    }
+  ];
+})());
+
 /* orchestrator slide: briefs go out, a pull request goes to GitHub, one decision comes back to me and its answer returns */
 const dispatch = scene(el => {
   el.querySelectorAll('.pkt').forEach(p => p.remove());
@@ -1387,7 +1467,7 @@ const SIMS = {
           'A task needs wide reading? Delegate: a subagent reads 40 files in its own window.',
           'Only its answer returns, and the window is discarded. The main session stays fresh.']
   }),
-  board, loopterm, remote, dispatch
+  board, loopterm, remote, dispatch, grill
 };
 
 /* ---------- deck engine ---------- */

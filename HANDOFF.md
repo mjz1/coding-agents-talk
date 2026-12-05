@@ -2,7 +2,7 @@
 
 ## Start here
 
-A 33-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed. The owner is reviewing it slide by slide and dictating notes; apply them. The opening (title to the three-acts menu) and act 1 (loop, context window, handoff or delegate, three rules) have been reworked in detail. Act 2, act 3 and the close have had icons added but no detailed review yet: expect the next notes to start at "One big prompt".
+A 34-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed. The owner is reviewing it slide by slide and dictating notes; apply them. The opening (title to the three-acts menu) and act 1 (loop, context window, handoff or delegate, three rules) have been reworked in detail. Act 2, act 3 and the close have had icons added but no detailed review yet. Act 2 has been reviewed up to "A grilling session": expect the next notes to start at "Understanding → spec → tickets".
 
 Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLAUDE.md` has the build, check and preview commands.
 
@@ -41,6 +41,11 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - **The context window**: one bar on a 1M-token scale, curves for performance, speed and cost underneath on the same axis, points appearing below, smart zone introduced on its own step, compaction last.
 - **Handoff or delegate**: same panel; ends with a subagent bar and the example prompt.
 
+- **Handoff or delegate**: four presses. The handoff file sits between sessions 1 and 2; the subagent bar fills, then empties while a small answer segment lands in session 2. Notes inside the bars say why.
+- **One big prompt**: prompt across the top, three presses: "it will return a result", six questions in two columns, the result line.
+- **Reach a shared understanding first**: you (`assets/human.png`) and the agent either side of a plan card under CSS fog; three presses clear one row each with a question and answer bubble, the fourth marks it written down.
+- **A grilling session** (new): simulated terminal (`grill` scene), four presses: round of three questions with options and a recommended answer, typed answers, a follow-up round, spec written.
+
 ## Open points for the owner
 
 - **Live poll results on the survey slide**: asked of the Forms session, not resolved here. A Forms results page needs sign-in and may not embed.
@@ -48,9 +53,10 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - **Keep-warm plugin** on "Stretching usage": the note says it "pings an idle session before its cache expires", which is a guess. Needs its real name and behaviour.
 - **Context window to handoff continuity**: the bar ends at 95k after compaction, then the next slide opens at 800k. Offered to end the context slide back at 800k; no answer yet.
 - **Act 3 name** "How I run it": the owner wants the talk less personal; not yet decided for this section.
+- **Human icon**: `human-3.png` (curly hair, glasses) was picked from four candidates in `nominees.html`; the owner has not confirmed the choice. It is only used on "Reach a shared understanding first" so far, though the owner wants it throughout.
 - **More icons**: title, levels of automation, decision gates, stretching usage and resources are still text-only. `nominees.html` shows every candidate generated so far.
 - **Impeccable Stop hook**: flags three known findings (the shrinking code segment, the blurred CLAUDE.md mock-up, the orange gate labels at 4.3:1 contrast). The first two are intentional; the third is the owner's call. Its launcher script has not been approved to run, so no ignores can be saved.
-- **Timing**: 33 slides with many stepped reveals in 30-40 minutes is tight. "Shared versus personal" and "Small things that help" are the first to cut.
+- **Timing**: 34 slides with many stepped reveals in 30-40 minutes is tight. "Shared versus personal" and "Small things that help" are the first to cut.
 - **PDF fallback**: print styles exist and are untested.
 
 ## Suggested skills

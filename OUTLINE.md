@@ -40,7 +40,8 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | Slide | What it says | Visual |
 |---|---|---|
 | One big prompt | "Analyse this dataset" returns a result, because the agent does not stop to ask, but it silently answers QC, doublets, batch, integration, annotation, comparison. Result: code and figures with no record of what was decided or why | Prompt across the top, six questions in two columns, result line |
-| Reach a shared understanding first | Let the agent interview you, with a recommended answer per question | Mock chat |
+| Reach a shared understanding first | Before any code, you and the agent clear up what is being done, one question at a time. The agent is a collaborator at this stage; the more specific the instructions, the less to worry about in what it does. Written down, the plan is what the code gets compared against later | You and the agent either side of a plan under fog; each press clears one answer; last press marks it written down |
+| A grilling session | What a grilling session looks like: a round of questions, each with options and a recommended answer; answers typed back; a follow-up round; then the spec is written. Skill from Matt Pocock | Simulated terminal, four presses |
 | Understanding → spec → tickets | The analysis becomes small slices with dependencies, one session each | Prompt splitting into a ticket board |
 | A ticket an agent can build | Summary, what to build, acceptance criteria it can check, blocked by; ready-for-agent or ready-for-human | Mock GitHub issue |
 | Why GitHub | Issues scope the work, pull requests answer them; agents and collaborators read the same thing. Minimum: a markdown task board | Issue to merge chain |

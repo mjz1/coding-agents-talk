@@ -527,3 +527,33 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
   .foot,.bar,.menu{display:none}
   .slide{animation:none!important}
 }
+
+/* shared understanding: you and the agent either side of a plan that starts under fog and clears one answer at a time */
+.shared{display:grid;grid-template-columns:250px 1fr 250px;gap:32px;align-items:start}
+.who{display:flex;flex-direction:column;align-items:center;text-align:center}
+.who img{height:104px;width:auto;margin-bottom:8px}
+.who b{font-size:var(--t-lg)}
+.who>span{font-size:var(--t-sm);color:var(--muted);line-height:1.3}
+.bubs{display:grid;margin-top:14px;width:100%}
+.bub-s{grid-area:1/1;font-size:var(--t-sm);line-height:1.35;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.who:first-child .bub-s{border-color:var(--gate);transition-delay:.9s}
+.ge1:not(.ge2) .b1,.ge2:not(.ge3) .b2,.ge3:not(.ge4) .b3{opacity:1;transform:none}
+.plan{position:relative;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:18px 24px 8px;overflow:hidden;min-height:268px;transition:border-color .6s,box-shadow .6s}
+.ph{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:var(--t-body);font-weight:600;margin-bottom:6px}
+.ptag{font-family:var(--sans,inherit);color:var(--accent);opacity:0;transition:opacity .5s .3s;margin:0}
+.pr{font-size:var(--t-lg);line-height:1.3;padding:10px 0 11px;border-top:1px solid var(--line);filter:blur(7px);opacity:.55;transition:filter .9s 1.2s,opacity .9s 1.2s}
+.pr b{display:block;font-size:var(--t-sm);font-weight:600;color:var(--accent)}
+.ge1 .p1,.ge2 .p2,.ge3 .p3{filter:none;opacity:1}
+.fog{position:absolute;inset:-20%;pointer-events:none;filter:blur(18px);transition:opacity 1.2s 1s}
+.fog i{position:absolute;width:60%;height:70%;border-radius:50%;background:radial-gradient(closest-side,#eceae4f2,#eceae400);animation:fog 16s ease-in-out infinite alternate}
+.fog i:nth-child(1){left:0;top:5%}.fog i:nth-child(2){left:38%;top:22%;animation-duration:21s;animation-direction:alternate-reverse}.fog i:nth-child(3){left:15%;top:45%;animation-duration:26s}
+@keyframes fog{from{transform:translateX(-9%) scale(1)}to{transform:translateX(12%) scale(1.15)}}
+.ge1 .fog{opacity:.66}.ge2 .fog{opacity:.33}.ge3 .fog{opacity:0}
+.fogq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:var(--t-lead);color:var(--muted);transition:opacity .6s}
+.ge1 .fogq{opacity:0}
+.ge4 .plan{border-color:var(--accent);box-shadow:0 0 0 4px #0e6f661f}
+.ge4 .ptag{opacity:1}
+/* grilling session terminal */
+.term .qh{color:#fff;font-weight:600}
+.term .rec{color:#fbbf24}
+.term .opt{padding-left:2ch}
