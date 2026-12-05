@@ -339,6 +339,8 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .how{font-size:var(--t-lg);margin:22px 0 0;opacity:0;transition:opacity .5s .9s,margin .5s,font-size .5s}
 .ge1:not(.ge2) .how{font-size:var(--t-lead);margin-top:110px;text-align:center}
 .ge2 .how{transition-delay:0s}
+.slide:not(.ge2) .how .rev{display:none}
+.ge2 .how .rev{animation:noteIn .5s .4s both}
 .ge1 .how{opacity:1}
 .flow{display:flex;align-items:center;justify-content:space-between;flex:1;min-height:0}
 .flow>*{opacity:0;transform:translateY(-14px);transition:opacity .4s,transform .4s}
