@@ -2,7 +2,7 @@
 
 ## Start here
 
-A 36-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed. The owner is reviewing it slide by slide and dictating notes; apply them. Reviewed in detail so far: the opening, act 1, and act 2 up to "Levels of automation". Not yet reviewed in detail: "Shared versus personal", all of act 3 ("The ladder" onwards) and the close. Expect the next notes to start around "Levels of automation" or "Shared versus personal", but the owner also goes back to earlier slides.
+A 37-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed. The owner is reviewing it slide by slide and dictating notes; apply them. Reviewed in detail so far: the opening, act 1, and act 2 up to "Levels of automation". Not yet reviewed in detail: "Shared versus personal", all of act 3 ("The ladder" onwards) and the close. Expect the next notes to start around "Levels of automation" or "Shared versus personal", but the owner also goes back to earlier slides.
 
 Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLAUDE.md` has the build, check and preview commands. `OUTLINE.md` has the content of every slide; `git log` has what changed in each round.
 
@@ -61,13 +61,12 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 
 ## Open points for the owner
 
-- **Live poll results on the survey slide**: asked of the Forms session, not resolved here. A Forms results page needs sign-in and may not embed.
+- **Survey results**: the survey goes out earlier in the day; "What the room said" (after "Quick survey") shows the results. It is a placeholder until `python3 tools/poll.py <Forms export .xlsx or .csv>` is run, then rebuild. The .xlsx reader is untested on a real Forms export (CSV path tested).
 - **Short URL** for the poll: needs a third-party shortener; the owner has not said whether to make one.
-- **Keep-warm plugin** on "Stretching usage": the note says it "pings an idle session before its cache expires", which is a guess. Needs its real name and behaviour.
 - **Context window to handoff continuity**: the bar ends at 95k after compaction, then the next slide opens at 800k. Offered to end the context slide back at 800k; no answer yet.
 - **Act 3 name** "How I run it": the owner wants the talk less personal; not yet decided for this section.
 - **Human icon**: `assets/human.png` is `human-3.png` (curly hair, glasses), picked from four candidates in `nominees.html`; the owner has not confirmed the choice. Used on "Reach a shared understanding first", "Understanding → spec → tickets" and "Why GitHub". The owner wants a human icon throughout; act 3 diagrams (orchestrator, decision gates) do not have it yet.
-- **More icons**: title, levels of automation, decision gates, stretching usage and resources are still text-only. `nominees.html` shows every candidate generated so far.
+- **Icons**: title, levels of automation, decision gates (human icon at each gate), stretching usage and resources now have icons; the owner has not reviewed them. New class names must be checked against `deck.css` first (`.who` and `.pr` are taken).
 - **Orange gate labels** (`ready-for-human`, 4.3:1 contrast): the owner has not said whether to darken them.
 - **Hard decisions**: the owner raised that real analyses still involve hard decisions with no right answer and that the toy example is simple. It is one muted line on the recap for now; the owner was unsure whether it needs more.
 - **"Handoffs live on disk"** is out of `order.txt` but its file is kept; delete it if the owner confirms.

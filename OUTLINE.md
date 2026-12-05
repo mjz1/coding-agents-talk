@@ -18,8 +18,9 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 
 | Slide | What it says | Visual |
 |---|---|---|
-| Title | Using coding agents for computational biology. How they work, how to structure the work, and how to get the most out of them | Title only |
+| Title | Using coding agents for computational biology. How they work, how to structure the work, and how to get the most out of them | Title with a row of icons (helix, clusters, terminal, agent) |
 | Quick survey | Nine quick, anonymous questions | Large QR code, typed link, the nine questions |
+| What the room said | Results of the survey, sent out earlier in the day. Written by `tools/poll.py <Forms export .xlsx or .csv>`; a placeholder until then | Nine small bar charts, top answer highlighted |
 | What this is and isn't | Is: how to get the most out of agents and why, principles for any tool, Claude Code as the example, my daily setup as an example to adapt. Isn't: PHI, policy, safety; a ranking; prompt tricks | Two columns with icons |
 | Code is no longer the bottleneck | Decisions are. Time on methods and code shrinks; deciding, reviewing and understanding take over | Before/now bars on a share-of-time axis, then a head-as-bottleneck graphic |
 | Why structure still matters | Agents produce more than you can keep up with. Option 1: slow down (read everything). Option 2: build structure (you can trust); the talk is the second | Two filling bars, two options, a box on the second |
@@ -49,7 +50,7 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | Set up the repo | Glossary (shared language), coding standards (consistency; an agent can draft them), a decisions folder, a predictable folder structure. Plain markdown and pointers: the agent gets what it needs, when it needs it | Four rows on the left; one press shows an example repo tree on the right with "these are just markdown files and pointers; the agent reads the entry file each time it starts" |
 | The repo is the memory | A short entry file of pointers beats a long one | Lean file next to a bloated one |
 | No one right way | Guidelines online are starting points; the setup is something to iterate on. Step out of the analysis and ask the agent to assess the workflow and propose changes that prevent repeated problems | Bullets, an example prompt and what comes back |
-| Levels of automation | Once a workflow is comfortable and a step keeps repeating, automate that step: by hand, saved prompt, skill, hook, bot | Staircase |
+| Levels of automation | Once a workflow is comfortable and a step keeps repeating, automate that step: by hand, saved prompt, skill, hook, bot | Staircase with an icon on each step |
 | Shared versus personal | Shared: entry file, standards, glossary, PR template. Personal: orchestrator, skills, notes. First to cut | Two columns with icons |
 
 ### Act 3: How I run it
@@ -61,9 +62,9 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | Stage 2: mission control | herdr: a space per repo, a tab per task, working / waiting / done | herdr mock-up |
 | Stage 3: the orchestrator | It dispatches and tracks, never implements. Kit plus private state. 4 to 8 workers | Diagram with moving packets, folder tree |
 | The board | One row per worker, a sweep reports changes, numbered decisions | Board simulation |
-| Decision gates | Where I stay in the loop. Slow down at gates, batch reviews, never run more agents than you can review | Workflow line with gates |
+| Decision gates | Where I stay in the loop. Slow down at gates, batch reviews, never run more agents than you can review | Workflow line with the human icon at each gate; three points with icons |
 | Review and evidence | Self-check, a fresh agent, a bot on request, a person. Every number traces to a script | Four layers and an evidence example |
-| Stretching usage | Fresh session per task, expensive model plans, subagents for wide searches, lean entry file, trim tools, hand off before compaction, the one-hour cache | Two lists and a status line |
+| Stretching usage | Fresh session per task, expensive model plans, subagents for wide searches, lean entry file, trim tools, hand off before compaction, the one-hour cache. Tips: the status line (context used, 5-hour limit left); Cache Tax mod, `/keepwarm 90m` before a break pings the idle session at 50 minutes, warns of the rewrite cost before a cold send, pings cost tokens | Two lists, a status line, two tips with icons |
 | Small things that help | Status line, notifications, dictation. First to cut | Three small mock-ups |
 | The board is the state | Not the session's memory; the orchestrator can be cleared at any time | One statement |
 
@@ -73,7 +74,7 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 |---|---|---|
 | What I'm working on next | A second vendor as reviewer, more orchestration, easier human review | Three small diagrams |
 | Cheat sheet | The talk on one page | Four blocks with icons |
-| Resources and your tricks | Matt Pocock's skills, Claude Code docs, herdr, OpenWhispr. Then: what works for you? | Links |
+| Resources and your tricks | Matt Pocock's skills, Claude Code docs, herdr, OpenWhispr, Cache Tax. Then: what works for you? | Links with icons |
 
 ## Survey questions
 
@@ -94,4 +95,3 @@ Poll tool: Microsoft Forms in Present mode (fallback: Poll Everywhere free plan)
 ## Needed from Matthew
 
 - Optional: real screenshots for "Stage 1: a session per ticket" and "Stage 2: mission control".
-- The keep-warm plugin's name and what it does, for "Stretching usage".

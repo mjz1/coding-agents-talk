@@ -615,3 +615,36 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .ge1 .chain .card:nth-child(1) .by{transition-delay:0.0s}.ge1 .chain .card:nth-child(3) .by{transition-delay:0.3s}.ge1 .chain .card:nth-child(5) .by{transition-delay:0.6s}.ge1 .chain .card:nth-child(7) .by{transition-delay:0.9s}.ge1 .chain .card:nth-child(9) .by{transition-delay:1.2s}
 .chain .card{transition:border-color .4s 1.4s,box-shadow .4s 1.4s}
 .ge1 .chain .card:nth-child(7){border-color:var(--accent);box-shadow:0 0 0 4px #0e6f661f}
+/* icon placements added with the title, levels, gates, usage and resources icons */
+.title-ics{display:flex;gap:34px;margin-bottom:30px}
+.title-ics .ic{width:78px;height:78px}
+.stairs.iced{margin-top:64px}
+.stairs.iced div{position:relative}
+.stairs.iced .ic{position:absolute;top:-62px;left:14px;width:54px;height:54px}
+.rules.tight li{gap:24px;margin-bottom:22px}
+.rules.tight .ic{width:68px;height:68px}
+.rules.tight div{font-size:var(--t-lead)}
+.gates.hum .g::before{width:38px;height:38px;transform:none;background:url(assets/human.png) center/contain no-repeat;margin-bottom:6px}
+.tips{display:grid;grid-template-columns:2fr 3fr;gap:36px;margin-top:14px}
+.tips div{display:flex;align-items:center;gap:16px}
+.tips .ic{width:52px;height:52px}
+.tips p{font-size:var(--t-sm);color:var(--muted);line-height:1.4}
+.tips b{color:var(--ink)}
+.tips a{color:var(--accent);text-decoration:none}
+.tips code{font-family:var(--mono);color:var(--ink)}
+.links.iced{list-style:none;padding:0}
+.links.iced{align-self:center}
+.links.iced li{display:flex;align-items:center;margin-bottom:18px}
+.links.iced .ic.sm{flex:none;margin-right:16px}
+/* survey results (tools/poll.py writes the slide) */
+.pn{font-family:var(--sans,inherit);font-size:var(--t-md);font-weight:400;color:var(--muted);letter-spacing:0;margin-left:14px}
+.poll{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 44px}
+.pq h3{font-size:var(--t-md);margin-bottom:6px;border-top:2px solid var(--ink);padding-top:8px}
+.prow{display:grid;grid-template-columns:132px 1fr 22px;align-items:center;gap:8px;font-size:var(--t-xs);line-height:1.5;color:var(--muted)}
+.prow span{white-space:nowrap}
+.prow i{height:11px;background:#ebe7dd;border-radius:3px;overflow:hidden}
+.prow b{display:block;height:100%;background:#9bbfba;border-radius:3px}
+.prow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.prow.top{color:var(--ink);font-weight:600}
+.prow.top b{background:var(--accent)}
+.poll.empty .prow i{background:repeating-linear-gradient(90deg,#ebe7dd 0 8px,transparent 8px 14px)}

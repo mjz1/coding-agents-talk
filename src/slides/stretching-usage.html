@@ -14,5 +14,8 @@
     </ul>
   </div>
   <div class="status stl" style="margin-top:8px"><span class="cy">~/scrna-toy</span><span class="pu">[worktree-toy-orc-3]</span><span class="ye">[m2?1]</span> <span class="ye">[14:32]</span> <span class="k">│</span> <span class="bl">Opus</span> <span class="k">effort:</span><span class="ma">medium</span> <span class="k">ctx:</span><span class="gr">38%</span> <span class="k">5h-left:</span><span class="gr">61%</span></div>
-  <p class="note" style="margin-top:10px">My status line: the two numbers I watch are context used and how much of the 5-hour limit is left. Tip: a keep-warm plugin pings an idle session before its cache expires.</p>
+  <div class="tips">
+    <div><img class="ic" src="assets/icons/usage-gauge.png" alt=""><p><b>Status line.</b> The two numbers to watch: context used, and how much of the 5-hour limit is left.</p></div>
+    <div><img class="ic" src="assets/icons/usage-warm.png" alt=""><p><b><a href="https://github.com/karanb192/cache-tax">Cache Tax</a>, a Claude Code mod.</b> <code>/keepwarm 90m</code> before a break: it pings the idle session at 50 minutes so the cache stays warm, and shows the rewrite cost before a cold send. Pings cost tokens, so pick a window you will be back within.</p></div>
+  </div>
 </section>

@@ -623,12 +623,46 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .ge1 .chain .card:nth-child(1) .by{transition-delay:0.0s}.ge1 .chain .card:nth-child(3) .by{transition-delay:0.3s}.ge1 .chain .card:nth-child(5) .by{transition-delay:0.6s}.ge1 .chain .card:nth-child(7) .by{transition-delay:0.9s}.ge1 .chain .card:nth-child(9) .by{transition-delay:1.2s}
 .chain .card{transition:border-color .4s 1.4s,box-shadow .4s 1.4s}
 .ge1 .chain .card:nth-child(7){border-color:var(--accent);box-shadow:0 0 0 4px #0e6f661f}
+/* icon placements added with the title, levels, gates, usage and resources icons */
+.title-ics{display:flex;gap:34px;margin-bottom:30px}
+.title-ics .ic{width:78px;height:78px}
+.stairs.iced{margin-top:64px}
+.stairs.iced div{position:relative}
+.stairs.iced .ic{position:absolute;top:-62px;left:14px;width:54px;height:54px}
+.rules.tight li{gap:24px;margin-bottom:22px}
+.rules.tight .ic{width:68px;height:68px}
+.rules.tight div{font-size:var(--t-lead)}
+.gates.hum .g::before{width:38px;height:38px;transform:none;background:url(assets/human.png) center/contain no-repeat;margin-bottom:6px}
+.tips{display:grid;grid-template-columns:2fr 3fr;gap:36px;margin-top:14px}
+.tips div{display:flex;align-items:center;gap:16px}
+.tips .ic{width:52px;height:52px}
+.tips p{font-size:var(--t-sm);color:var(--muted);line-height:1.4}
+.tips b{color:var(--ink)}
+.tips a{color:var(--accent);text-decoration:none}
+.tips code{font-family:var(--mono);color:var(--ink)}
+.links.iced{list-style:none;padding:0}
+.links.iced{align-self:center}
+.links.iced li{display:flex;align-items:center;margin-bottom:18px}
+.links.iced .ic.sm{flex:none;margin-right:16px}
+/* survey results (tools/poll.py writes the slide) */
+.pn{font-family:var(--sans,inherit);font-size:var(--t-md);font-weight:400;color:var(--muted);letter-spacing:0;margin-left:14px}
+.poll{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 44px}
+.pq h3{font-size:var(--t-md);margin-bottom:6px;border-top:2px solid var(--ink);padding-top:8px}
+.prow{display:grid;grid-template-columns:132px 1fr 22px;align-items:center;gap:8px;font-size:var(--t-xs);line-height:1.5;color:var(--muted)}
+.prow span{white-space:nowrap}
+.prow i{height:11px;background:#ebe7dd;border-radius:3px;overflow:hidden}
+.prow b{display:block;height:100%;background:#9bbfba;border-radius:3px}
+.prow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.prow.top{color:var(--ink);font-weight:600}
+.prow.top b{background:var(--accent)}
+.poll.empty .prow i{background:repeating-linear-gradient(90deg,#ebe7dd 0 8px,transparent 8px 14px)}
 </style>
 </head>
 <body>
 <div class="stage">
 
 <section class="slide center" data-sec="Open" data-title="Title">
+  <div class="title-ics stag"><img class="ic" src="assets/icons/title-helix.png" alt=""><img class="ic" src="assets/icons/title-scatter.png" alt=""><img class="ic" src="assets/icons/title-terminal.png" alt=""><img class="ic" src="assets/agent.png" alt=""></div>
   <div class="rule"></div>
   <h1>Using coding agents for computational biology</h1>
   <p class="title-sub">How they work, how to structure the work, and how to get the most out of them</p>
@@ -653,6 +687,21 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
       <li>What frustrates you most?</li>
       <li>What would you most like from this talk?</li>
     </ol>
+  </div>
+</section>
+
+<section class="slide" data-sec="Open" data-title="What the room said">
+  <h2>What the room said <span class="pn">responses are added before the talk</span></h2>
+  <div class="poll stag empty">
+    <div class="pq"><h3>Main way of using AI for code</h3><div class="prow"><span>Chat</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Autocomplete</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Agent in editor</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Agent in terminal</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Several agents</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Don&#x27;t</span><i><b style="width:0%"></b></i><em></em></div></div>
+    <div class="pq"><h3>How often a coding agent</h3><div class="prow"><span>Daily</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Weekly</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Rarely</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Never</span><i><b style="width:0%"></b></i><em></em></div></div>
+    <div class="pq"><h3>More than one agent at once</h3><div class="prow"><span>Yes</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>No</span><i><b style="width:0%"></b></i><em></em></div></div>
+    <div class="pq"><h3>Could explain a context window</h3><div class="prow"><span>Yes</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Roughly</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>No</span><i><b style="width:0%"></b></i><em></em></div></div>
+    <div class="pq"><h3>CLAUDE.md or AGENTS.md in the project</h3><div class="prow"><span>Yes</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>No</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>What&#x27;s that</span><i><b style="width:0%"></b></i><em></em></div></div>
+    <div class="pq"><h3>Starting a big analysis</h3><div class="prow"><span>One big prompt</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Plan first</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Spec or issues</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>No AI</span><i><b style="width:0%"></b></i><em></em></div></div>
+    <div class="pq"><h3>Reviewing agent code</h3><div class="prow"><span>Line by line</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Skim</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Results only</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>No agents</span><i><b style="width:0%"></b></i><em></em></div></div>
+    <div class="pq"><h3>Biggest frustration</h3><div class="prow"><span>Forgets things</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Can&#x27;t trust output</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Out of usage</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Waiting</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Where to start</span><i><b style="width:0%"></b></i><em></em></div></div>
+    <div class="pq"><h3>Most wanted from this talk</h3><div class="prow"><span>How agents work</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Structuring work</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Several agents</span><i><b style="width:0%"></b></i><em></em></div><div class="prow"><span>Saving usage</span><i><b style="width:0%"></b></i><em></em></div></div>
   </div>
 </section>
 
@@ -1030,12 +1079,12 @@ Prefer explicit over implicit. Prefer simple over complex. Prefer readable.</pre
 
 <section class="slide" data-sec="2 · Structuring the work" data-title="Levels of automation">
   <h2>Then automate, but only what you do again and again</h2>
-  <div class="stairs">
-    <div style="height:38%"><h3>By hand</h3><p>Type it out.</p></div>
-    <div style="height:52%"><h3>Saved prompt</h3><p>A snippet you paste.</p></div>
-    <div style="height:68%"><h3>Skill</h3><p>Instructions the agent loads on demand: grilling, PR review, literature search.</p></div>
-    <div style="height:84%"><h3>Hook</h3><p>Runs by itself on an event: tell me when an agent is waiting.</p></div>
-    <div style="height:100%"><h3>Bot</h3><p>Works without a session open: a reviewer you request on a pull request.</p></div>
+  <div class="stairs iced">
+    <div style="height:38%"><img class="ic" src="assets/icons/levels-hand.png" alt=""><h3>By hand</h3><p>Type it out.</p></div>
+    <div style="height:52%"><img class="ic" src="assets/icons/levels-prompt.png" alt=""><h3>Saved prompt</h3><p>A snippet you paste.</p></div>
+    <div style="height:68%"><img class="ic" src="assets/icons/levels-skill.png" alt=""><h3>Skill</h3><p>Instructions the agent loads on demand: grilling, PR review, literature search.</p></div>
+    <div style="height:84%"><img class="ic" src="assets/icons/levels-hook.png" alt=""><h3>Hook</h3><p>Runs by itself on an event: tell me when an agent is waiting.</p></div>
+    <div style="height:100%"><img class="ic" src="assets/icons/levels-bot.png" alt=""><h3>Bot</h3><p>Works without a session open: a reviewer you request on a pull request.</p></div>
   </div>
   <p class="small" style="margin-top:18px"><b>Start by hand.</b> Once a workflow is comfortable and you notice yourself doing the same step over and over, move that step up a level. <span class="muted">Skills are personal: take them off the shelf when you need them, and build one only for something you repeat.</span></p>
 </section>
@@ -1165,7 +1214,8 @@ Prefer explicit over implicit. Prefer simple over complex. Prefer readable.</pre
 
 <section class="slide" data-sec="3 · How I run it" data-title="Decision gates">
   <h2>Decision gates: where I stay in the loop</h2>
-  <div class="gates">
+  <div class="vmid">
+  <div class="gates hum">
     <div class="gs"><span class="p">Idea</span><div class="g none">.</div></div>
     <div class="gs"><span class="p">Grill</span><div class="g">my answers</div></div>
     <div class="gs"><span class="p">Spec</span><div class="g">I approve it</div></div>
@@ -1175,11 +1225,12 @@ Prefer explicit over implicit. Prefer simple over complex. Prefer readable.</pre
     <div class="gs"><span class="p">Merge</span><div class="g">a person merges</div></div>
     <div class="gs"><span class="p">Results</span><div class="g">I interpret them</div></div>
   </div>
-  <ul>
-    <li><b>Slow down at the gates.</b> Understand what happened before saying yes.</li>
-    <li><b>Batch your reviews.</b> Switching between agents is the real cost.</li>
-    <li><b>Never run more agents than you can review.</b></li>
+  <ul class="rules tight">
+    <li><img class="ic" src="assets/icons/gates-barrier.png" alt=""><div><b>Slow down at the gates.</b> Understand what happened before saying yes.</div></li>
+    <li><img class="ic" src="assets/icons/gates-batch.png" alt=""><div><b>Batch your reviews.</b> Switching between agents is the real cost.</div></li>
+    <li><img class="ic" src="assets/icons/gates-scale.png" alt=""><div><b>Never run more agents than you can review.</b></div></li>
   </ul>
+  </div>
 </section>
 
 <section class="slide" data-sec="3 · How I run it" data-title="Review and evidence">
@@ -1217,7 +1268,10 @@ Evidence: evidence/qc_counts_1.py</pre></div>
     </ul>
   </div>
   <div class="status stl" style="margin-top:8px"><span class="cy">~/scrna-toy</span><span class="pu">[worktree-toy-orc-3]</span><span class="ye">[m2?1]</span> <span class="ye">[14:32]</span> <span class="k">│</span> <span class="bl">Opus</span> <span class="k">effort:</span><span class="ma">medium</span> <span class="k">ctx:</span><span class="gr">38%</span> <span class="k">5h-left:</span><span class="gr">61%</span></div>
-  <p class="note" style="margin-top:10px">My status line: the two numbers I watch are context used and how much of the 5-hour limit is left. Tip: a keep-warm plugin pings an idle session before its cache expires.</p>
+  <div class="tips">
+    <div><img class="ic" src="assets/icons/usage-gauge.png" alt=""><p><b>Status line.</b> The two numbers to watch: context used, and how much of the 5-hour limit is left.</p></div>
+    <div><img class="ic" src="assets/icons/usage-warm.png" alt=""><p><b><a href="https://github.com/karanb192/cache-tax">Cache Tax</a>, a Claude Code mod.</b> <code>/keepwarm 90m</code> before a break: it pings the idle session at 50 minutes so the cache stays warm, and shows the rewrite cost before a cold send. Pings cost tokens, so pick a window you will be back within.</p></div>
+  </div>
 </section>
 
 <section class="slide" data-sec="3 · How I run it" data-title="Small things that help">
@@ -1286,14 +1340,15 @@ Evidence: evidence/qc_counts_1.py</pre></div>
 <section class="slide" data-sec="Close" data-title="Resources and your tricks">
   <h2>Resources, and then: what works for you?</h2>
   <div class="cols grow">
-    <ul class="links">
-      <li><a href="https://github.com/mattpocock/skills">Matt Pocock's skills</a> and his videos: grilling, specs, tickets, handoffs</li>
-      <li><a href="https://code.claude.com/docs">Claude Code documentation</a></li>
-      <li><a href="https://herdr.dev">herdr</a>: mission control for agents</li>
-      <li><a href="https://openwhispr.com">OpenWhispr</a>: dictation</li>
-      <li>My orchestrator kit: ask me</li>
+    <ul class="links iced">
+      <li><img class="ic sm" src="assets/icons/res-skills.png" alt=""><div><a href="https://github.com/mattpocock/skills">Matt Pocock's skills</a> and his videos: grilling, specs, tickets, handoffs</div></li>
+      <li><img class="ic sm" src="assets/icons/res-docs.png" alt=""><div><a href="https://code.claude.com/docs">Claude Code documentation</a></div></li>
+      <li><img class="ic sm" src="assets/icons/res-herdr.png" alt=""><div><a href="https://herdr.dev">herdr</a>: mission control for agents</div></li>
+      <li><img class="ic sm" src="assets/icons/res-mic.png" alt=""><div><a href="https://openwhispr.com">OpenWhispr</a>: dictation</div></li>
+      <li><img class="ic sm" src="assets/icons/usage-warm.png" alt=""><div><a href="https://github.com/karanb192/cache-tax">Cache Tax</a>: keeps the prompt cache warm</div></li>
+      <li><img class="ic sm" src="assets/icons/res-kit.png" alt=""><div>My orchestrator kit: ask me</div></li>
     </ul>
-    <div class="blk" style="align-self:center"><p class="ask">Everyone has their own way of working with these tools. What's yours?</p></div>
+    <div class="blk" style="align-self:center"><img class="ic lg" src="assets/icons/res-talk.png" alt=""><p class="ask" style="margin-top:14px">Everyone has their own way of working with these tools. What's yours?</p></div>
   </div>
 </section>
 
