@@ -306,17 +306,22 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .mlegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .hand{background:var(--panel-2);border:1px solid #4ade8066;border-radius:6px;padding:10px 16px;font-family:var(--mono);font-size:var(--t-sm);line-height:1.5;margin:0 0 16px;color:var(--panel-ink)}
 .hand b{color:var(--c-hand)}
+.hand{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}
+.hand em{font-style:normal;color:var(--panel-muted)}
+/* a note inside a bar, after its filled part */
+.mnote{display:none;font-style:normal;align-items:center;padding-left:12px;font-size:var(--t-xs);font-weight:600;color:var(--panel-ink);white-space:nowrap;animation:noteIn .5s .5s both}
+.mnote.on{display:flex}
+@keyframes noteIn{from{opacity:0}}
 .lost{margin-top:18px}
 .lost b{color:var(--gate)}
 
 /* assumptions */
 .prompt{background:var(--panel);color:#fff;border-radius:10px;padding:22px 24px;font-family:var(--mono);font-size:var(--t-lg);line-height:1.45}
 .prompt::before{content:"› ";color:var(--c-instr)}
-.guess{list-style:none;padding:0}
-.guess li{font-size:var(--t-lg);padding:9px 0 10px;margin:0;border-top:1px solid var(--line);opacity:0;transform:translateX(12px);transition:opacity .4s,transform .4s}
-.guess li:first-child{border-top:0;padding-top:0}
+.guess{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-template-columns:1fr 1fr;column-gap:56px}
+.guess li{font-size:var(--t-lg);padding:8px 0 9px;margin:0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
 .guess li b{display:block;font-size:var(--t-sm);font-weight:600;color:var(--gate)}
-.ge1 .guess li{opacity:1;transform:none}
+.ge2 .guess li{opacity:1;transform:none}
 .guess li:nth-child(2){transition-delay:.12s}.guess li:nth-child(3){transition-delay:.24s}.guess li:nth-child(4){transition-delay:.36s}.guess li:nth-child(5){transition-delay:.48s}.guess li:nth-child(6){transition-delay:.6s}
 
 /* chat */
@@ -704,19 +709,17 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
   <h2>Three rules follow, at every level of use</h2>
   <div class="vmid"><ul class="rules">
     <li><img class="ic lg" src="assets/icons/rules-one-task.png" alt=""><div><b class="lead">One task per session.</b><br><span class="muted">A finished task's context is noise for the next one.</span></div></li>
-    <li><img class="ic lg" src="assets/icons/rules-state-on-disk.png" alt=""><div><b class="lead">State lives on disk, not in the chat.</b><br><span class="muted">Issues, handoffs, docs: anything a fresh session can read.</span></div></li>
-    <li><img class="ic lg" src="assets/icons/rules-only-needed.png" alt=""><div><b class="lead">Give it only what it needs.</b><br><span class="muted">Every file, log and connected tool spends context.</span></div></li>
+    <li><img class="ic lg" src="assets/icons/rules-state-on-disk.png" alt=""><div><b class="lead">Write things down in files, not in the chat.</b><br><span class="muted">Decisions, progress and next steps go in issues, handoffs and docs that a fresh session can read.</span></div></li>
+    <li><img class="ic lg" src="assets/icons/rules-only-needed.png" alt=""><div><b class="lead">Keep each session focused.</b><br><span class="muted">It should hold only what its task needs: every file, log and connected tool spends context.</span></div></li>
   </ul></div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="One big prompt" data-steps="2">
+<section class="slide" data-sec="2 · Structuring the work" data-title="One big prompt" data-steps="3">
   <h2>One big prompt makes the agent guess</h2>
-  <div class="cols wide-r grow">
-    <div>
-      <div class="prompt">Analyse this scRNA-seq dataset and find what differs between responders and <span class="nb">non-responders.</span></div>
-      <p class="small muted" style="margin-top:14px">8 patients, tumour biopsies, 10x. scanpy and scVI.</p>
-      <p class="rev r2 mid" style="margin-top:28px"><b style="color:var(--gate)">Result:</b> 2,000 lines and 14 figures, with no way to tell which guesses were wrong.</p>
-    </div>
+  <div class="vmid">
+    <div class="prompt">Analyse this scRNA-seq dataset and find what differs between responders and <span class="nb">non-responders.</span></div>
+    <p class="small muted" style="margin-top:10px">8 patients, tumour biopsies, 10x. scanpy and scVI.</p>
+    <p class="mid" style="margin-top:22px"><span class="rev r1"><b>It will return a result.</b> An agent is eager to work and does not stop to ask.</span> <span class="rev r2">To get there, it answered these for you:</span></p>
     <ul class="guess">
       <li><b>QC</b>One global cutoff for every sample?</li>
       <li><b>Doublets and ambient RNA</b>Handled, or skipped?</li>
@@ -725,6 +728,7 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
       <li><b>Annotation</b>Which reference, at what resolution?</li>
       <li><b>Comparison</b>Cells or patients as the unit?</li>
     </ul>
+    <p class="rev r3 mid" style="margin-top:20px"><b style="color:var(--gate)">Result:</b> 2,000 lines of code and 14 figures, with no record of what was decided, why, or whether it was right.</p>
   </div>
 </section>
 
@@ -1153,7 +1157,7 @@ function meter(el, cfg) {
   el.innerHTML = '<div class="mlog"></div>' + cfg.bars.map((b, i) => (b.before || '') +
     `<div class="mbar${b.mini ? ' mini' : ''}"><div class="mhead"><span>${b.name}</span><span class="mstats">` +
     (b.plain || cfg.points ? '' : 'recall of early details<b class="mrec"></b><u>·</u>cost per turn<b class="mcost"></b><u>·</u>') + '<b class="mpct"></b></span></div>' +
-    `<div class="mwrap"><div class="mtrack">${b.segs.map(s => `<div class="seg c-${s.c}${s.k < 100 ? ' sm' : ''}"><span>${s.l}</span></div>`).join('')}<i class="scan"></i></div>${i === 0 ? scale + (cfg.points ? GRAPH : '') + '<div class="mzone"></div>' : ''}</div></div>` +
+    `<div class="mwrap"><div class="mtrack">${b.segs.map(s => `<div class="seg c-${s.c}${s.k < 100 ? ' sm' : ''}"><span>${s.l}</span></div>`).join('')}${(b.notes || []).map(n => `<em class="mnote">${n.html}</em>`).join('')}<i class="scan"></i></div>${i === 0 ? scale + (cfg.points ? GRAPH : '') + '<div class="mzone"></div>' : ''}</div></div>` +
     (i === 0 ? legend : '')).join('') +
     (cfg.points ? `<ul class="mpts">${cfg.points.map(p => `<li data-from="${p.from}">${p.html}</li>`).join('')}</ul>` : '');
   const bars = [...el.querySelectorAll('.mbar')];
@@ -1168,6 +1172,7 @@ function meter(el, cfg) {
           segEls[j].style.width = on ? s.k / 10 + '%' : '0';
           if (on) total += s.k;
         });
+        bars[i].querySelectorAll('.mnote').forEach((e, j) => { const n = b.notes[j]; e.classList.toggle('on', step >= n.from && (n.until == null || step < n.until)); });
         const shown = step >= (b.from || 0), dim = b.dimAt != null && step >= b.dimAt;
         bars[i].querySelector('.mpct').textContent = total + 'k of 1M tokens';
         bars[i].classList.toggle('off', !shown);
@@ -1368,16 +1373,19 @@ const SIMS = {
   }),
   meter9: el => meter(el, {
     bars: [
-      {name:'Session 1', dimAt:2, segs: session().map(s => ({...s, from:0})), recall: Array(4).fill(['thinning','low'])},
+      {name:'Session 1', dimAt:2, segs: session().map(s => ({...s, from:0})), recall: Array(5).fill(['thinning','low'])},
       {name:'Session 2, fresh', from:2, mini:true,
-       before:'<div class="hand rev r1"><b>HANDOFF.md</b> &nbsp; Start here · What was built · Decided · Open points · Next steps</div>',
-       segs:[{c:'base',l:'System + tools',k:20,from:2},{c:'instr',l:'Instructions',k:5,from:2},{c:'hand',l:'Handoff',k:10,from:2},{c:'req',l:'Request',k:5,from:2},{c:'sub',l:'Answer',k:10,from:3}]},
-      {name:'Subagent: its own window, discarded when it finishes', from:3, mini:true, plain:true,
-       segs:[{c:'base',l:'System + tools',k:20,from:3},{c:'req',l:'Brief',k:5,from:3},{c:'files',l:'40 files read',k:300,from:3}]}],
+       before:'<div class="hand rev r1"><span><b>HANDOFF.md</b> &nbsp; Start here · What was built · Decided · Open points · Next steps</span><em>↑ written · ↓ read first</em></div>',
+       segs:[{c:'base',l:'System + tools',k:20,from:2},{c:'instr',l:'Instructions',k:5,from:2},{c:'hand',l:'Handoff',k:10,from:2},{c:'req',l:'Request',k:5,from:2},{c:'sub',l:'Answer',k:10,from:4}],
+       notes:[{from:2, until:4, html:'← starts from the handoff alone, not the 800k'},{from:4, html:'← only the 10k answer comes back: still fresh'}]},
+      {name:'Subagent: its own window', from:3, mini:true, plain:true,
+       segs:[{c:'base',l:'System + tools',k:20,from:3,until:4},{c:'req',l:'Brief',k:5,from:3,until:4},{c:'files',l:'40 files read',k:300,from:3,until:4}],
+       notes:[{from:3, until:4, html:'← the reading fills this window, not the main session'},{from:4, html:'window discarded: the 325k of reading never reaches the main session'}]}],
     log: ['800k tokens in, and the work is not finished.',
-          'Write a handoff: the agent puts the state in a file.',
-          'A fresh session reads the handoff: 40k tokens, back in the smart zone, cheap turns.',
-          'Or delegate: a subagent reads 40 files in its own window and returns only the answer.']
+          'Write a handoff: the agent writes what a new session needs into a file.',
+          'A fresh session starts from that file alone: 40k tokens, back in the smart zone.',
+          'A task needs wide reading? Delegate: a subagent reads 40 files in its own window.',
+          'Only its answer returns, and the window is discarded. The main session stays fresh.']
   }),
   board, loopterm, remote, dispatch
 };

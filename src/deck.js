@@ -18,7 +18,7 @@ function meter(el, cfg) {
   el.innerHTML = '<div class="mlog"></div>' + cfg.bars.map((b, i) => (b.before || '') +
     `<div class="mbar${b.mini ? ' mini' : ''}"><div class="mhead"><span>${b.name}</span><span class="mstats">` +
     (b.plain || cfg.points ? '' : 'recall of early details<b class="mrec"></b><u>·</u>cost per turn<b class="mcost"></b><u>·</u>') + '<b class="mpct"></b></span></div>' +
-    `<div class="mwrap"><div class="mtrack">${b.segs.map(s => `<div class="seg c-${s.c}${s.k < 100 ? ' sm' : ''}"><span>${s.l}</span></div>`).join('')}<i class="scan"></i></div>${i === 0 ? scale + (cfg.points ? GRAPH : '') + '<div class="mzone"></div>' : ''}</div></div>` +
+    `<div class="mwrap"><div class="mtrack">${b.segs.map(s => `<div class="seg c-${s.c}${s.k < 100 ? ' sm' : ''}"><span>${s.l}</span></div>`).join('')}${(b.notes || []).map(n => `<em class="mnote">${n.html}</em>`).join('')}<i class="scan"></i></div>${i === 0 ? scale + (cfg.points ? GRAPH : '') + '<div class="mzone"></div>' : ''}</div></div>` +
     (i === 0 ? legend : '')).join('') +
     (cfg.points ? `<ul class="mpts">${cfg.points.map(p => `<li data-from="${p.from}">${p.html}</li>`).join('')}</ul>` : '');
   const bars = [...el.querySelectorAll('.mbar')];
@@ -33,6 +33,7 @@ function meter(el, cfg) {
           segEls[j].style.width = on ? s.k / 10 + '%' : '0';
           if (on) total += s.k;
         });
+        bars[i].querySelectorAll('.mnote').forEach((e, j) => { const n = b.notes[j]; e.classList.toggle('on', step >= n.from && (n.until == null || step < n.until)); });
         const shown = step >= (b.from || 0), dim = b.dimAt != null && step >= b.dimAt;
         bars[i].querySelector('.mpct').textContent = total + 'k of 1M tokens';
         bars[i].classList.toggle('off', !shown);
@@ -233,16 +234,19 @@ const SIMS = {
   }),
   meter9: el => meter(el, {
     bars: [
-      {name:'Session 1', dimAt:2, segs: session().map(s => ({...s, from:0})), recall: Array(4).fill(['thinning','low'])},
+      {name:'Session 1', dimAt:2, segs: session().map(s => ({...s, from:0})), recall: Array(5).fill(['thinning','low'])},
       {name:'Session 2, fresh', from:2, mini:true,
-       before:'<div class="hand rev r1"><b>HANDOFF.md</b> &nbsp; Start here · What was built · Decided · Open points · Next steps</div>',
-       segs:[{c:'base',l:'System + tools',k:20,from:2},{c:'instr',l:'Instructions',k:5,from:2},{c:'hand',l:'Handoff',k:10,from:2},{c:'req',l:'Request',k:5,from:2},{c:'sub',l:'Answer',k:10,from:3}]},
-      {name:'Subagent: its own window, discarded when it finishes', from:3, mini:true, plain:true,
-       segs:[{c:'base',l:'System + tools',k:20,from:3},{c:'req',l:'Brief',k:5,from:3},{c:'files',l:'40 files read',k:300,from:3}]}],
+       before:'<div class="hand rev r1"><span><b>HANDOFF.md</b> &nbsp; Start here · What was built · Decided · Open points · Next steps</span><em>↑ written · ↓ read first</em></div>',
+       segs:[{c:'base',l:'System + tools',k:20,from:2},{c:'instr',l:'Instructions',k:5,from:2},{c:'hand',l:'Handoff',k:10,from:2},{c:'req',l:'Request',k:5,from:2},{c:'sub',l:'Answer',k:10,from:4}],
+       notes:[{from:2, until:4, html:'← starts from the handoff alone, not the 800k'},{from:4, html:'← only the 10k answer comes back: still fresh'}]},
+      {name:'Subagent: its own window', from:3, mini:true, plain:true,
+       segs:[{c:'base',l:'System + tools',k:20,from:3,until:4},{c:'req',l:'Brief',k:5,from:3,until:4},{c:'files',l:'40 files read',k:300,from:3,until:4}],
+       notes:[{from:3, until:4, html:'← the reading fills this window, not the main session'},{from:4, html:'window discarded: the 325k of reading never reaches the main session'}]}],
     log: ['800k tokens in, and the work is not finished.',
-          'Write a handoff: the agent puts the state in a file.',
-          'A fresh session reads the handoff: 40k tokens, back in the smart zone, cheap turns.',
-          'Or delegate: a subagent reads 40 files in its own window and returns only the answer.']
+          'Write a handoff: the agent writes what a new session needs into a file.',
+          'A fresh session starts from that file alone: 40k tokens, back in the smart zone.',
+          'A task needs wide reading? Delegate: a subagent reads 40 files in its own window.',
+          'Only its answer returns, and the window is discarded. The main session stays fresh.']
   }),
   board, loopterm, remote, dispatch
 };

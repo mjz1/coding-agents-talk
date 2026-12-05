@@ -298,17 +298,22 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .mlegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .hand{background:var(--panel-2);border:1px solid #4ade8066;border-radius:6px;padding:10px 16px;font-family:var(--mono);font-size:var(--t-sm);line-height:1.5;margin:0 0 16px;color:var(--panel-ink)}
 .hand b{color:var(--c-hand)}
+.hand{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}
+.hand em{font-style:normal;color:var(--panel-muted)}
+/* a note inside a bar, after its filled part */
+.mnote{display:none;font-style:normal;align-items:center;padding-left:12px;font-size:var(--t-xs);font-weight:600;color:var(--panel-ink);white-space:nowrap;animation:noteIn .5s .5s both}
+.mnote.on{display:flex}
+@keyframes noteIn{from{opacity:0}}
 .lost{margin-top:18px}
 .lost b{color:var(--gate)}
 
 /* assumptions */
 .prompt{background:var(--panel);color:#fff;border-radius:10px;padding:22px 24px;font-family:var(--mono);font-size:var(--t-lg);line-height:1.45}
 .prompt::before{content:"› ";color:var(--c-instr)}
-.guess{list-style:none;padding:0}
-.guess li{font-size:var(--t-lg);padding:9px 0 10px;margin:0;border-top:1px solid var(--line);opacity:0;transform:translateX(12px);transition:opacity .4s,transform .4s}
-.guess li:first-child{border-top:0;padding-top:0}
+.guess{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-template-columns:1fr 1fr;column-gap:56px}
+.guess li{font-size:var(--t-lg);padding:8px 0 9px;margin:0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
 .guess li b{display:block;font-size:var(--t-sm);font-weight:600;color:var(--gate)}
-.ge1 .guess li{opacity:1;transform:none}
+.ge2 .guess li{opacity:1;transform:none}
 .guess li:nth-child(2){transition-delay:.12s}.guess li:nth-child(3){transition-delay:.24s}.guess li:nth-child(4){transition-delay:.36s}.guess li:nth-child(5){transition-delay:.48s}.guess li:nth-child(6){transition-delay:.6s}
 
 /* chat */

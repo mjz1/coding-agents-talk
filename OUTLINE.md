@@ -32,14 +32,14 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 |---|---|---|
 | An agent is a loop | Model, tools, context; your prompt starts it, it loops until it answers, then waits | Loop diagram and terminal, auto-playing |
 | The context window | Everything the agent knows, re-read every turn. As it fills, performance drops, turns cost more and are slower. Stay in the smart zone (first 200k of 1M). Compaction frees space but drops detail | Context bar on a token scale, three curves, points |
-| Handoff or delegate | Write a handoff and start a fresh session, or give a subagent the wide search. Example prompt shown | Same panel with a fresh session and a subagent |
-| Three rules that follow | One task per session. State lives on disk. Give it only what it needs | Three rows with icons |
+| Handoff or delegate | Write a handoff and start a fresh session from it, or give a subagent the wide reading: it fills its own window and returns only the answer, so the main session stays fresh. Example prompt shown | Same panel: handoff file between sessions 1 and 2, a subagent bar that fills then empties, notes inside the bars |
+| Three rules that follow | One task per session. Write things down in files, not in the chat. Keep each session focused | Three rows with icons |
 
 ### Act 2: Structuring the work
 
 | Slide | What it says | Visual |
 |---|---|---|
-| One big prompt | "Analyse this dataset" forces the agent to guess QC, batch, annotation, comparisons | Prompt and a list of silent assumptions |
+| One big prompt | "Analyse this dataset" returns a result, because the agent does not stop to ask, but it silently answers QC, doublets, batch, integration, annotation, comparison. Result: code and figures with no record of what was decided or why | Prompt across the top, six questions in two columns, result line |
 | Reach a shared understanding first | Let the agent interview you, with a recommended answer per question | Mock chat |
 | Understanding → spec → tickets | The analysis becomes small slices with dependencies, one session each | Prompt splitting into a ticket board |
 | A ticket an agent can build | Summary, what to build, acceptance criteria it can check, blocked by; ready-for-agent or ready-for-human | Mock GitHub issue |
