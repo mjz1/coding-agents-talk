@@ -128,9 +128,10 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .ge2 .neck{opacity:1}
 .neck svg{display:block;width:100%;height:auto}
 .neck .shape{fill:#1a1d210d;stroke:var(--line);stroke-width:2}
-.neck .pin{fill:#6c747d;font:600 17px var(--mono);text-anchor:middle;dominant-baseline:central}
+.neck .pin{fill:#6c747d;font:600 23px var(--mono);text-anchor:middle;dominant-baseline:central}
 .neck .pout{fill:var(--accent)}
 .neck .pout .o{fill:#fff;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.neck .pout .a{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .neck .pout .k{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ge2 .neck .pout{animation:pflow 14s .5s infinite}
 @keyframes pflow{0%,72%{opacity:1}76%,95%{opacity:0}100%{opacity:1}}
