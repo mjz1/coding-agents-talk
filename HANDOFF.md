@@ -2,7 +2,12 @@
 
 ## Start here
 
-A 37-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed. The owner is reviewing it slide by slide and dictating notes; apply them. Reviewed in detail so far: the opening, act 1, and act 2 up to "Levels of automation". Not yet reviewed in detail: "Shared versus personal", all of act 3 ("The ladder" onwards) and the close. Expect the next notes to start around "Levels of automation" or "Shared versus personal", but the owner also goes back to earlier slides.
+A 37-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed (state as of Saturday 5 Dec 2026, end of the second review session). The owner is reviewing it slide by slide and dictating notes; apply them.
+
+- Reviewed in detail: the opening, act 1, and act 2 up to "Levels of automation".
+- Not yet reviewed in detail: "Shared versus personal", all of act 3 ("The ladder" onwards) and the close. Expect the next notes there, but the owner also goes back to earlier slides.
+- Done on 5 Dec outside the slide-by-slide review: icons on five slides, the bottleneck graphic rework, the new "What the room said" slide and the whole live survey pipeline. The owner has seen a simulation of the live slide and has not yet commented on the new icons.
+- On the day the agent session runs the live survey: follow "Runbook: live survey results on the day" below.
 
 Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLAUDE.md` has the build, check and preview commands. `OUTLINE.md` has the content of every slide; `git log` has what changed in each round.
 
@@ -11,6 +16,7 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - Dictates with OpenWhispr and pastes long notes covering several slides. Expect transcription slips and looped phrases.
 - Make executive decisions and apply changes directly; the owner reviews and cuts afterwards. Propose first only when a request is ambiguous enough that a wrong guess wastes a round.
 - Wants brief replies: what changed per slide, then decisions needed.
+- Corrects mid-turn with short messages; apply the correction to the thing just changed rather than starting over.
 - Reviews in the browser pane while you work, so reload-dependent checks can race with their key presses. Pause animations with `getAnimations()` when you need a stable frame.
 - Default for spawned sessions: Opus 5.5 at medium effort.
 - Refers to slides by number while reviewing ("slide 17"). Resolve the number against `src/order.txt` at that moment, and answer by title.
@@ -33,6 +39,9 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - The menu's act links find their target by `data-title`.
 - `.stag` on a container makes its children arrive one after another when the slide opens. `.need` (and `.need.big`) is the labelled-rows list used for principles.
 - Checking in the pane: it is often hidden while the owner works elsewhere (`document.visibilityState` is "hidden"), and then transitions and animations freeze and screenshots are stale or blank. Inject `*{transition:none!important;animation:none!important}` to see final states, and say so when an animation could not be watched.
+- Before adding a class name, grep `src/deck.css` for it: short names collide (`.who` and `.pr` were already taken and broke two slides).
+- The preview server on port 8765 may be an old process from an earlier session; restart it to pick up changes to `tools/serve.py`.
+- The browser pane blocks new tabs opened by a page (Forms "Open results in Excel" does this); navigate to the target URL directly.
 - `tools/overflow.js` should also skip `.fog` (the fog layer is deliberately larger than its card); add it to the `closest(...)` list when running it.
 - Optional screenshot slots (`img.slot`) replace mock-ups if the file exists in `assets/`.
 
@@ -56,6 +65,10 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - **A ticket an agent can build**: principles on the left, the example issue appears on one press.
 - **Why GitHub**: chain cards arrive one by one; press 1 shows who does each step (planning session with you, fresh build session, a different agent reviews, you merge) and marks the reviewer; press 2 the points and task board.
 - **Recap** (new): four steps arrive one by one; press 1 "Why this works" (low context, less to hold in your head, after the fog); press 2 the hard-decisions line and "Next".
+- **Title**: a row of four icons above the rule (helix, clusters, terminal, agent).
+- **What the room said** (new, after "Quick survey"): nine small bar charts written by `tools/poll.py`, answers sorted biggest first, live during the talk (see the runbook). The owner kept "Quick survey" with its QR for now.
+- **Code is no longer the bottleneck**, graphic: zeros and ones (23px) stream in; the fill inside the head rises and turns from amber to red (only the fill, not the whole head: the owner corrected that); six kinds of result glyph come out (bar, line, scatter, heatmap, document, check).
+- **Levels of automation**: an icon on each step. **Decision gates**: human icon at each gate (owner: fine for now), three points with icons, centred. **Stretching usage**: two tips with icons, the status line and the Cache Tax mod (`/keepwarm`, https://github.com/karanb192/cache-tax). **Resources**: an icon per link, Cache Tax added.
 - **Set up the repo** (new): glossary, coding standards, decisions, folder structure on the left; one press shows an example tree and "these are just markdown files and pointers".
 - **The repo is the memory**: unchanged. **No one right way** (new): iterate on the workflow, with an example prompt and what comes back. **Levels of automation**: retitled "Then automate, but only what you do again and again".
 
@@ -63,6 +76,7 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 
 - **Survey results**: "What the room said" (after "Quick survey") is written by `tools/poll.py` and updates live from the form's summary link; see "On the day" below. Checked against the live form on 5 Dec: all nine questions and their options match `Q` in `tools/poll.py`.
 - **Short URL** for the poll: needs a third-party shortener; the owner has not said whether to make one.
+- **Survey timing**: the owner plans to send the survey earlier in the day and also show it updating live. Not decided: when exactly it goes out, and whether "Quick survey" stays once it has.
 - **Context window to handoff continuity**: the bar ends at 95k after compaction, then the next slide opens at 800k. Offered to end the context slide back at 800k; no answer yet.
 - **Act 3 name** "How I run it": the owner wants the talk less personal; not yet decided for this section.
 - **Human icon**: `assets/human.png` is `human-3.png` (curly hair, glasses), picked from four candidates in `nominees.html`; the owner has not confirmed the choice. Used on "Reach a shared understanding first", "Understanding → spec → tickets" and "Why GitHub". The owner wants a human icon throughout; act 3 diagrams (orchestrator, decision gates) do not have it yet.
@@ -70,7 +84,7 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - **Orange gate labels** (`ready-for-human`, 4.3:1 contrast): the owner has not said whether to darken them.
 - **Hard decisions**: the owner raised that real analyses still involve hard decisions with no right answer and that the toy example is simple. It is one muted line on the recap for now; the owner was unsure whether it needs more.
 - **"Handoffs live on disk"** is out of `order.txt` but its file is kept; delete it if the owner confirms.
-- **Timing**: 36 slides (up from 33) with many stepped reveals in 30-40 minutes is tight. "Shared versus personal" and "Small things that help" are the first to cut.
+- **Timing**: 37 slides (up from 33) with many stepped reveals in 30-40 minutes is tight. "Shared versus personal" and "Small things that help" are the first to cut.
 - **PDF fallback**: print styles exist and are untested.
 
 ## Runbook: live survey results on the day
