@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using coding agents for computational biology</title>
+<style>
+:root{
+  --bg:#f7f5f0; --ink:#1a1d21; --muted:#5d646d; --line:#d9d4c9; --card:#fff;
+  --accent:#0e6f66; --gate:#c2570c; --panel:#12161b; --panel-2:#1b2129; --panel-ink:#d7dde4; --panel-muted:#7f8a96;
+  --c-base:#64748b; --c-instr:#2dd4bf; --c-req:#fbbf24; --c-files:#60a5fa; --c-out:#a78bfa; --c-talk:#f472b6; --c-sum:#94a3b8; --c-hand:#4ade80;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* type scale: every font-size in the deck is one of these steps */
+  --t-mini:12px; --t-xs:14px; --t-sm:16px; --t-md:18px; --t-lg:21px; --t-body:25px; --t-lead:30px; --t-h2:42px; --t-xl:56px; --t-title:66px;
+  /* icons: drawn once, line plus filled head, the same arrow as the loop diagram */
+  --i-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h12' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M13 6.5 22 12l-9 5.5z'/%3E%3C/svg%3E");
+  --i-both:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M11 12h10' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M11 6.5 2 12l9 5.5zM21 6.5 30 12l-9 5.5z'/%3E%3C/svg%3E");
+  --i-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --i-mic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21'/%3E%3C/svg%3E");
+  --s:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0c0e11;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:#0e6f6633}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:var(--bg);overflow:hidden;transform:translate(-50%,-50%) scale(var(--s))}
+.slide{position:absolute;inset:0;padding:54px 80px 64px;display:none;flex-direction:column}
+.slide.on{display:flex}
+/* slide change: the new slide fades in over the old one, so slides that share a layout (the two context slides) change without a jump */
+.slide{background:var(--bg)}
+.slide.out{display:flex;z-index:1}
+.slide.on{z-index:2;animation:slidein .45s ease both}
+@keyframes slidein{from{opacity:0}}
+h1{font-family:var(--serif);font-size:var(--t-title);line-height:1.08;font-weight:600;letter-spacing:-.02em;max-width:1000px}
+h2{font-family:var(--serif);font-size:var(--t-h2);line-height:1.12;font-weight:600;letter-spacing:-.01em;margin-bottom:26px;max-width:1040px;text-wrap:balance}
+p,li{font-size:var(--t-body);line-height:1.4}
+ul,ol{padding-left:1.1em}
+li{margin-bottom:10px}
+li::marker{color:var(--accent)}
+.muted{color:var(--muted)}
+.nb{white-space:nowrap}
+.lead{font-size:var(--t-lead)}
+.mid{font-size:var(--t-lg)}
+.small{font-size:var(--t-md);line-height:1.45}
+.note{font-size:var(--t-sm);color:var(--muted)}
+.grow{flex:1;min-height:0}
+.center{justify-content:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.cols.wide-r{grid-template-columns:5fr 7fr}
+.cols.wide-l{grid-template-columns:7fr 5fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px}
+.card h3{font-size:var(--t-lg);margin-bottom:8px}
+.card p,.card li{font-size:var(--t-lg)}
+/* open column: a rule, a heading, text. White boxes are kept for mock-ups of real things (files, tickets, chats, diagram nodes). */
+.blk{border-top:2px solid var(--ink);padding-top:14px}
+.blk h3{font-size:var(--t-lead);margin-bottom:10px}
+.tag{display:inline-block;font-size:var(--t-xs);font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid currentColor;margin-right:6px}
+.tag.agent{color:var(--accent)} .tag.human{color:var(--gate)} .tag.area{color:var(--muted)}
+.file{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.file .fname{font-family:var(--mono);font-size:var(--t-sm);padding:8px 16px;border-bottom:1px solid var(--line);color:var(--muted);background:#fbfaf7}
+.file pre{font-family:var(--mono);font-size:var(--t-sm);line-height:1.5;padding:14px 16px;white-space:pre-wrap}
+.statement{font-family:var(--serif);font-size:var(--t-xl);line-height:1.12;font-weight:600;letter-spacing:-.015em;text-wrap:balance;max-width:1000px}
+.rev{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.ge1 .rev.r1,.ge2 .rev.r2,.ge3 .rev.r3,.ge4 .rev.r4{opacity:1;transform:none}
+
+/* icons */
+.arr{display:inline-block;flex:none;width:22px;height:22px;color:var(--muted);background:currentColor;-webkit-mask:var(--i-arrow) center/contain no-repeat;mask:var(--i-arrow) center/contain no-repeat;vertical-align:-.2em}
+.arr.back{transform:scaleX(-1)}
+.arr.both{width:30px;-webkit-mask-image:var(--i-both);mask-image:var(--i-both)}
+.chev{display:inline-block;width:14px;height:14px;background:currentColor;-webkit-mask:var(--i-chev) center/contain no-repeat;mask:var(--i-chev) center/contain no-repeat;vertical-align:-2px}
+.chev.prev{transform:scaleX(-1)}
+kbd{font:inherit;display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;padding:0 .35em;border:1px solid var(--line);border-radius:4px;background:var(--card);vertical-align:-.3em}
+kbd .arr{width:1em;height:1em;color:inherit}
+
+/* footer */
+.foot{position:absolute;left:80px;right:80px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font-size:var(--t-xs);color:var(--muted);z-index:5}
+.foot button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:2px 6px;border-radius:4px}
+.foot button:hover{background:#0000000d}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.d{background:var(--accent)}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);transition:width .3s;z-index:5}
+
+/* menu */
+.menu{position:absolute;inset:0;background:var(--bg);z-index:10;padding:44px 80px;display:none;grid-template-columns:repeat(5,1fr);gap:26px}
+.menu.open{display:grid}
+.menu h4{font-size:var(--t-sm);font-weight:600;color:var(--accent);margin-bottom:10px;padding-left:8px}
+.menu a{display:block;font-size:var(--t-sm);line-height:1.3;padding:5px 8px;border-radius:5px;color:var(--ink);text-decoration:none;cursor:pointer}
+.menu a:hover,.menu a.cur{background:#0e6f661a}
+.menu a b{color:var(--muted);font-weight:400;display:inline-block;width:26px;font-variant-numeric:tabular-nums}
+
+/* 1 title */
+.title-sub{font-size:var(--t-lead);color:var(--muted);margin-top:22px}
+.title-meta{font-size:var(--t-md);color:var(--muted);margin-top:56px}
+.rule{width:72px;height:4px;background:var(--accent);margin-bottom:34px}
+
+/* 2 survey */
+.qr{width:380px;height:380px;margin:0 auto;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:var(--t-md);padding:24px;position:relative;overflow:hidden;background:#fff}
+.qs li{font-size:var(--t-body);margin-bottom:8px}
+.qlink{margin-top:14px;line-height:1.2}
+.qlink a{font-family:var(--mono);font-size:var(--t-lg);color:var(--accent);text-decoration:none}
+.slot{display:none}
+.has-img>.slot{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;z-index:2}
+
+/* 4 bars */
+.trow .lab{font-size:var(--t-lg);color:var(--muted)}
+.sbar{display:flex;height:64px;border-radius:8px;overflow:hidden;font-size:var(--t-lg);font-weight:600;color:#fff}
+.sbar span{display:flex;align-items:center;padding-left:16px;white-space:nowrap;overflow:hidden}
+.sbar .w{background:#6c747d} .sbar .d{background:var(--gate)} .sbar .r{background:#4f6272}
+.sbar span{font-size:var(--t-md)}
+.sbar .r{font-size:var(--t-sm);line-height:1.2}
+/* slide 4: the bar and its axis slide down out of "Before", which dims; only then do reading and code shrink and deciding takes the space */
+.tshare{--rh:78px}
+.trow{display:grid;grid-template-columns:90px 1fr;gap:0 18px;align-items:center;height:var(--rh);transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .7s}
+.trow.ax{height:auto;align-items:start}
+.trow.now{opacity:0}
+.trow.now,.trow.ax{transform:translateY(calc(-1*var(--rh)))}
+.ge1 .trow.now{opacity:1}
+.ge1 .trow.now,.ge1 .trow.ax{transform:none}
+.ge1 .trow.before{opacity:.4}
+.sbar.now .r{width:25%}.sbar.now .w{width:45%}
+.sbar.now .r,.sbar.now .w{transition:width 3.4s cubic-bezier(.45,0,.25,1) 1.2s,padding 3.4s 1.2s}
+.sbar.now .d{flex:1}
+.sbar.now b{font-weight:inherit;transition:opacity .6s 2.4s}
+.sbar.now .d b{opacity:0}
+.ge1 .sbar.now .r{width:12%}
+.ge1 .sbar.now .w{width:3%;padding-left:0}
+.ge1 .sbar.now .w b{opacity:0}
+.ge1 .sbar.now .d b{opacity:1;transition-delay:3.6s}
+/* slide 4 graphic: output streams in from the left faster than it can get through one head; the head fills up and starts to shake */
+.neck{position:relative;margin-top:18px;opacity:0;transition:opacity .6s}
+.ge2 .neck{opacity:1}
+.neck svg{display:block;width:100%;height:auto}
+.neck .shape{fill:#1a1d210d;stroke:var(--line);stroke-width:2}
+.neck .pin{fill:#6c747d}
+.neck .pout{fill:var(--accent)}
+.ge2 .neck .pout{animation:pflow 14s .5s infinite}
+@keyframes pflow{0%,72%{opacity:1}76%,95%{opacity:0}100%{opacity:1}}
+.headbox{position:absolute;left:50%;top:-14px;width:196px;height:196px;margin-left:-104px}
+.headbox img{display:block;width:100%;height:100%}
+.hfill{position:absolute;inset:0;-webkit-mask:url(assets/bottleneck.png) center/contain no-repeat;mask:url(assets/bottleneck.png) center/contain no-repeat;mix-blend-mode:multiply}
+.hfill i{position:absolute;left:0;right:0;bottom:14%;height:0;background:#e0603a8c}
+/* one 14s cycle, repeating: fill, tremble, shake hard, burst, come back empty */
+.hd{width:100%;height:100%;position:relative}
+.ge2 .hfill i{animation:hfill 14s .5s infinite}
+@keyframes hfill{0%{height:0;animation-timing-function:cubic-bezier(.3,0,.6,1)}66%,73%{height:72%}74%,100%{height:0}}
+.ge2 .headbox{animation:hshake 14s .5s infinite linear}
+@keyframes hshake{0%,30%{transform:none}30.29%{transform:translate(1px,-1px)}30.86%{transform:translate(-1px,1px)}31.43%{transform:translate(1px,-1px)}32.00%{transform:translate(-1px,1px)}32.56%{transform:translate(1px,-1px)}33.13%{transform:translate(-1px,1px)}33.70%{transform:translate(1px,-1px)}34.27%{transform:translate(-1px,1px)}34.84%{transform:translate(1px,-1px)}35.41%{transform:translate(-1px,1px)}35.98%{transform:translate(1px,-1px)}36.55%{transform:translate(-1px,1px)}37.12%{transform:translate(1px,-1px)}37.70%{transform:translate(-1px,1px)}38.27%{transform:translate(1px,-1px)}38.84%{transform:translate(-1px,1px)}39.41%{transform:translate(1px,-1px)}39.98%{transform:translate(-1px,1px)}40.55%{transform:translate(1px,-1px)}41.12%{transform:translate(-1px,1px)}41.69%{transform:translate(1px,-1px)}42.26%{transform:translate(-1px,1px)}42.83%{transform:translate(1px,-1px)}43.40%{transform:translate(-1px,1px)}43.97%{transform:translate(1px,-1px)}44.54%{transform:translate(-1px,1px)}45.11%{transform:translate(1px,-1px)}45.68%{transform:translate(-1px,1px)}46.25%{transform:translate(1px,-1px)}46.82%{transform:translate(-1px,1px)}47.26%{transform:translate(2.0px,-1.0px) rotate(0.59deg)}47.49%{transform:translate(-2.0px,1.0px) rotate(-0.59deg)}47.73%{transform:translate(1.0px,2.0px) rotate(0.29deg)}48.04%{transform:translate(2.0px,-1.0px) rotate(0.60deg)}48.28%{transform:translate(-2.0px,1.0px) rotate(-0.60deg)}48.51%{transform:translate(1.0px,2.0px) rotate(0.30deg)}48.83%{transform:translate(2.0px,-1.0px) rotate(0.61deg)}49.07%{transform:translate(-2.0px,1.0px) rotate(-0.61deg)}49.30%{transform:translate(1.0px,2.0px) rotate(0.31deg)}49.62%{transform:translate(2.1px,-1.0px) rotate(0.62deg)}49.85%{transform:translate(-2.1px,1.0px) rotate(-0.62deg)}50.09%{transform:translate(1.0px,2.1px) rotate(0.31deg)}50.40%{transform:translate(2.1px,-1.1px) rotate(0.63deg)}50.64%{transform:translate(-2.1px,1.1px) rotate(-0.63deg)}50.87%{transform:translate(1.1px,2.1px) rotate(0.32deg)}51.19%{transform:translate(2.2px,-1.1px) rotate(0.65deg)}51.42%{transform:translate(-2.2px,1.1px) rotate(-0.65deg)}51.66%{transform:translate(1.1px,2.2px) rotate(0.32deg)}51.97%{transform:translate(2.2px,-1.1px) rotate(0.66deg)}52.21%{transform:translate(-2.2px,1.1px) rotate(-0.66deg)}52.44%{transform:translate(1.1px,2.2px) rotate(0.33deg)}52.76%{transform:translate(2.2px,-1.1px) rotate(0.67deg)}53.00%{transform:translate(-2.2px,1.1px) rotate(-0.67deg)}53.23%{transform:translate(1.1px,2.2px) rotate(0.33deg)}53.55%{transform:translate(2.3px,-1.1px) rotate(0.68deg)}53.78%{transform:translate(-2.3px,1.1px) rotate(-0.68deg)}54.02%{transform:translate(1.1px,2.3px) rotate(0.34deg)}54.33%{transform:translate(2.3px,-1.2px) rotate(0.69deg)}54.57%{transform:translate(-2.3px,1.2px) rotate(-0.69deg)}54.80%{transform:translate(1.2px,2.3px) rotate(0.35deg)}55.12%{transform:translate(2.3px,-1.2px) rotate(0.70deg)}55.35%{transform:translate(-2.3px,1.2px) rotate(-0.70deg)}55.59%{transform:translate(1.2px,2.3px) rotate(0.35deg)}55.90%{transform:translate(2.4px,-1.2px) rotate(0.72deg)}56.14%{transform:translate(-2.4px,1.2px) rotate(-0.72deg)}56.37%{transform:translate(1.2px,2.4px) rotate(0.36deg)}56.69%{transform:translate(2.4px,-1.2px) rotate(0.73deg)}56.93%{transform:translate(-2.4px,1.2px) rotate(-0.73deg)}57.16%{transform:translate(1.2px,2.4px) rotate(0.36deg)}57.48%{transform:translate(2.5px,-1.2px) rotate(0.74deg)}57.71%{transform:translate(-2.5px,1.2px) rotate(-0.74deg)}57.95%{transform:translate(1.2px,2.5px) rotate(0.37deg)}58.26%{transform:translate(2.5px,-1.3px) rotate(0.75deg)}58.50%{transform:translate(-2.5px,1.3px) rotate(-0.75deg)}58.73%{transform:translate(1.3px,2.5px) rotate(0.38deg)}59.05%{transform:translate(2.5px,-1.3px) rotate(0.76deg)}59.28%{transform:translate(-2.5px,1.3px) rotate(-0.76deg)}59.52%{transform:translate(1.3px,2.5px) rotate(0.38deg)}59.83%{transform:translate(2.6px,-1.3px) rotate(0.78deg)}60.07%{transform:translate(-2.6px,1.3px) rotate(-0.78deg)}60.30%{transform:translate(1.3px,2.6px) rotate(0.39deg)}60.62%{transform:translate(2.6px,-1.3px) rotate(0.79deg)}60.86%{transform:translate(-2.6px,1.3px) rotate(-0.79deg)}61.09%{transform:translate(1.3px,2.6px) rotate(0.39deg)}61.41%{transform:translate(2.7px,-1.3px) rotate(0.80deg)}61.64%{transform:translate(-2.7px,1.3px) rotate(-0.80deg)}61.88%{transform:translate(1.3px,2.7px) rotate(0.40deg)}62.19%{transform:translate(2.7px,-1.4px) rotate(0.81deg)}62.43%{transform:translate(-2.7px,1.4px) rotate(-0.81deg)}62.66%{transform:translate(1.4px,2.7px) rotate(0.41deg)}62.98%{transform:translate(2.7px,-1.4px) rotate(0.82deg)}63.21%{transform:translate(-2.7px,1.4px) rotate(-0.82deg)}63.45%{transform:translate(1.4px,2.7px) rotate(0.41deg)}63.76%{transform:translate(2.8px,-1.4px) rotate(0.83deg)}64.00%{transform:translate(-2.8px,1.4px) rotate(-0.83deg)}64.23%{transform:translate(1.4px,2.8px) rotate(0.42deg)}64.55%{transform:translate(2.8px,-1.4px) rotate(0.85deg)}64.79%{transform:translate(-2.8px,1.4px) rotate(-0.85deg)}65.02%{transform:translate(1.4px,2.8px) rotate(0.42deg)}65.34%{transform:translate(2.9px,-1.4px) rotate(0.86deg)}65.57%{transform:translate(-2.9px,1.4px) rotate(-0.86deg)}65.81%{transform:translate(1.4px,2.9px) rotate(0.43deg)}66.12%{transform:translate(2.9px,-1.4px) rotate(0.87deg)}66.36%{transform:translate(-2.9px,1.4px) rotate(-0.87deg)}66.59%{transform:translate(1.4px,2.9px) rotate(0.43deg)}66.91%{transform:translate(2.9px,-1.5px) rotate(0.88deg)}67.14%{transform:translate(-2.9px,1.5px) rotate(-0.88deg)}67.38%{transform:translate(1.5px,2.9px) rotate(0.44deg)}67.69%{transform:translate(3.0px,-1.5px) rotate(0.89deg)}67.93%{transform:translate(-3.0px,1.5px) rotate(-0.89deg)}68.16%{transform:translate(1.5px,3.0px) rotate(0.45deg)}68.48%{transform:translate(3.0px,-1.5px) rotate(0.90deg)}68.72%{transform:translate(-3.0px,1.5px) rotate(-0.90deg)}68.95%{transform:translate(1.5px,3.0px) rotate(0.45deg)}69.27%{transform:translate(3.1px,-1.5px) rotate(0.92deg)}69.50%{transform:translate(-3.1px,1.5px) rotate(-0.92deg)}69.74%{transform:translate(1.5px,3.1px) rotate(0.46deg)}70.05%{transform:translate(3.1px,-1.5px) rotate(0.93deg)}70.29%{transform:translate(-3.1px,1.5px) rotate(-0.93deg)}70.52%{transform:translate(1.5px,3.1px) rotate(0.46deg)}70.84%{transform:translate(3.1px,-1.6px) rotate(0.94deg)}71.07%{transform:translate(-3.1px,1.6px) rotate(-0.94deg)}71.31%{transform:translate(1.6px,3.1px) rotate(0.47deg)}72.5%,100%{transform:none}}
+.ge2 .hd{animation:hpop 14s .5s infinite}
+@keyframes hpop{0%,72%{transform:none;opacity:1;filter:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}75.5%{transform:scale(1.9);opacity:0;filter:blur(7px)}76%,90%{transform:scale(.7);opacity:0;filter:none}95%,100%{transform:none;opacity:1}}
+.burst{position:absolute;left:48%;top:40%;width:0;height:0}
+.burst i{position:absolute;left:0;top:0;border-radius:3px;opacity:0}
+.ge2 .burst i{animation:hburst 14s .5s infinite}
+@keyframes hburst{0%,72%{transform:none;opacity:0}72.4%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}80%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:1}84%,100%{transform:translate(var(--dx),calc(var(--dy) + 26px)) rotate(var(--r));opacity:0}}
+.nl{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:2px;font-size:var(--t-sm);color:var(--muted);line-height:1.3}
+.nl span:nth-child(2){text-align:center}.nl span:nth-child(3){text-align:right}
+.nl b{display:block;font-size:var(--t-md);color:var(--ink)}
+/* 5 pace: the first bar fills at once, the second crawls to a fraction; then the two options, then a box round the one we take */
+.fill-fast{animation:fillw 2.8s .4s cubic-bezier(.35,.5,.3,1) both}
+.fill-slow{animation:fillw 7s .4s linear both}
+@keyframes fillw{from{width:0;padding-left:0}}
+.pick{position:relative}
+.pick::after{content:"";position:absolute;inset:-16px -20px;border:2.5px solid var(--accent);border-radius:12px;opacity:0;transform:scale(1.05);transition:opacity .4s,transform .55s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+.ge3 .pick::after{opacity:1;transform:none}
+.pick::before{content:"What we'll do";position:absolute;right:0;top:-31px;z-index:1;padding:5px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:var(--t-sm);font-weight:600;line-height:1;opacity:0;transition:opacity .4s .3s}
+.ge3 .pick::before{opacity:1}
+.rev.dimme{transition:opacity .6s,transform .45s}
+.ge3 .rev.dimme{opacity:.3}
+.goal{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px}
+.goal h3{font-size:var(--t-lead)}
+/* generated icons (assets/icons); every candidate is kept in assets/nominees */
+.ic{display:block;flex:none;width:64px;height:64px;object-fit:contain}
+.ic.lg{width:84px;height:84px}
+.ic.sm{display:inline-block;width:44px;height:44px;margin-right:12px;vertical-align:-12px}
+.gi{display:flex;align-items:center;gap:20px}
+.rules{list-style:none;padding:0}
+.rules li{display:flex;align-items:center;gap:28px;margin-bottom:30px}
+.rules li:last-child{margin-bottom:0}
+.goal p{font-size:var(--t-lg);color:var(--muted)}
+.pace{display:grid;grid-template-columns:350px 1fr;gap:12px 18px;align-items:center}
+.pace .lab{font-size:var(--t-md);color:var(--muted)}
+.pace .sbar{height:46px}
+.pace .sbar span{border-radius:8px}
+.axis{position:relative;height:60px;border-top:1.5px solid var(--muted);margin-top:2px}
+.axis i{position:absolute;top:0;padding-top:10px;font-style:normal;font-size:var(--t-sm);color:var(--muted);transform:translateX(-50%)}
+.axis i::before{content:"";position:absolute;left:50%;top:0;height:6px;border-left:1.5px solid var(--muted)}
+.axis p{position:absolute;left:0;right:0;top:36px;text-align:center;font-size:var(--t-sm);color:var(--muted)}
+.vmid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:28px}
+.vc{align-content:center;padding-bottom:28px}
+
+/* 5 acts */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.act{cursor:pointer;transition:border-color .15s}
+.act:hover{border-color:var(--accent)}
+.act:hover h3{color:var(--accent)}
+.act .n{font-family:var(--serif);font-size:var(--t-xl);color:var(--accent);line-height:1}
+.act h3{margin:10px 0 8px;transition:color .15s}
+.act p{color:var(--muted)}
+.act.rev{transition:opacity .45s,transform .45s,border-color .15s}
+/* a small looping preview under each act, all the same height: a context bar over the loop from the next slide;
+   one task splitting into four, each with its own agent; me, an orchestrator, its workers. An agent is a small terminal. */
+.act{display:flex;flex-direction:column}
+.pv{margin-top:24px;flex:1;min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px}
+/* an agent: a small friendly robot (generated image), bobbing while it works */
+.bot{display:block;flex:none;width:54px;height:auto;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+/* act 3: agents with their own sub-agents */
+.nest{display:flex;gap:10px}
+.grp{display:flex;flex-direction:column;align-items:center;width:80px}
+.grp .bot{width:42px}
+.grp svg.fan{width:80px;height:12px}
+.subs{display:flex;gap:4px}
+.subs .bot{width:24px}
+.pv-tree svg.fan{width:260px}
+.pv-tree .grp svg.fan{width:80px}
+.pv-bar{align-self:stretch;height:30px;background:var(--panel);border-radius:7px;padding:6px 7px}
+.pv-bar i{display:block;height:18px;border-radius:3px;width:8%;animation:mfill 6s cubic-bezier(.4,0,.6,1) infinite;
+  background:linear-gradient(90deg,var(--c-base) 0 28px,var(--c-instr) 28px 42px,var(--c-req) 42px 54px,var(--c-files) 54px 130px,var(--c-out) 130px 205px,var(--c-talk) 205px 400px)}
+@keyframes mfill{0%{width:8%}60%,78%{width:100%}100%{width:8%}}
+.pv-loop{height:132px;width:auto}
+.pv-loop path{fill:none;stroke:var(--accent);stroke-width:6}
+.pv-loop rect{fill:#fff;stroke:var(--line);stroke-width:4;animation:hot4 3.2s infinite}
+.pv-loop rect:nth-of-type(2){animation-delay:.8s}.pv-loop rect:nth-of-type(3){animation-delay:1.6s}.pv-loop rect:nth-of-type(4){animation-delay:2.4s}
+@keyframes hot4{0%,22%{fill:#cfe7e3;stroke:var(--accent)}27%,100%{fill:#fff;stroke:var(--line)}}
+.chip{display:block;flex:none;width:44px;height:30px;border-radius:6px;background:var(--panel);position:relative}
+.chip::before{content:"";position:absolute;left:8px;top:9px;width:7px;height:7px;border-right:2.5px solid var(--c-instr);border-top:2.5px solid var(--c-instr);transform:rotate(45deg)}
+.chip::after{content:"";position:absolute;left:22px;top:8px;width:7px;height:14px;background:#fff;animation:blink 1s steps(1) infinite}
+.pv-tk{align-self:stretch;display:flex;gap:0;animation:mgap 6s infinite}
+.pv-tk i{flex:1;height:54px;background:var(--panel);animation:mtk 6s infinite}
+@keyframes mgap{0%,20%{gap:0}36%,92%{gap:10px}100%{gap:0}}
+@keyframes mtk{0%,20%{background:var(--panel);border-radius:0;box-shadow:none}36%,92%{background:#fff;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line)}100%{background:var(--panel);border-radius:0;box-shadow:none}}
+.pv-ag{align-self:stretch;display:flex;margin-top:-12px;animation:mag 6s infinite}
+.pv-ag span{flex:1;display:flex;flex-direction:column;align-items:center}
+.pv-ag u,.pv-tree u{display:block;width:2px;height:22px;background:var(--muted)}
+@keyframes mag{0%,42%{opacity:0;transform:translateY(-8px)}54%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+.pv-tree{display:flex;flex-direction:column;align-items:center}
+.pv-tree u{height:12px}
+.pv-tree b{width:74px;height:30px;border:2.5px solid var(--accent);border-radius:7px;background:var(--card)}
+.pv-tree svg{display:block;width:180px;height:18px}
+.pv-tree path{fill:none;stroke:var(--muted);stroke-width:2}
+.pv-tree .kids{display:flex;gap:24px}
+.pv-tree .chip:nth-child(2)::after{animation-delay:.3s}.pv-tree .chip:nth-child(3)::after{animation-delay:.6s}
+.me{display:block;position:relative;width:34px;height:34px}
+.me::before{content:"";position:absolute;left:9px;top:0;width:16px;height:16px;border-radius:50%;background:var(--gate)}
+.me::after{content:"";position:absolute;left:1px;top:18px;width:32px;height:16px;border-radius:16px 16px 0 0;background:var(--gate)}
+
+/* 6 loop */
+.loop text{font-family:var(--sans);font-size:var(--t-md);fill:var(--ink)}
+.loop text.rep{font-size:var(--t-sm);fill:var(--muted)}
+.loop rect{fill:#fff;stroke:var(--line);stroke-width:1.5}
+.loop path{fill:none;stroke:var(--accent);stroke-width:2.5}
+
+/* meter (slides 7 to 9): the same panel in the same place on all three, so stepping across them reads as one sequence */
+.ctx h2{white-space:nowrap}
+.sim.meter{background:var(--panel);border-radius:12px;padding:22px 28px;color:var(--panel-ink)}
+.mlog{font-family:var(--mono);font-size:var(--t-md);min-height:27px;margin-bottom:16px;color:#fff;white-space:nowrap}
+.mlog::before{content:"› ";color:var(--c-instr)}
+.mbar{margin-bottom:16px;transition:opacity .5s}
+.mbar:last-child{margin-bottom:0}
+.mbar.off{opacity:0}.mbar.dimmed{opacity:.45}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--t-md);margin-bottom:8px}
+.mstats{font-size:var(--t-sm);color:var(--panel-muted)}
+.mstats b{font-family:var(--mono);font-weight:600;color:#4ade80;margin-left:.35em}
+.mstats b.mid{color:#fbbf24}.mstats b.low{color:#f87171}.mstats b.mpct{color:var(--panel-ink)}
+.mstats u{text-decoration:none;margin:0 .7em;opacity:.5}
+.mtrack{display:flex;position:relative;height:62px;background:var(--panel-2);border-radius:7px;overflow:hidden}
+.mbar.mini .mtrack{height:34px}
+/* token scale under the first bar: a tick every 200k up to 1M, the first 200k marked as the smart zone */
+.mscale{position:relative;height:24px;margin-top:5px;font-size:var(--t-mini);color:var(--panel-muted)}
+.mscale i{position:absolute;top:7px;font-style:normal;transform:translateX(-50%)}
+.mscale i::before{content:"";position:absolute;left:50%;top:-7px;height:5px;border-left:1px solid var(--panel-muted)}
+.mscale em{position:absolute;left:0;top:0;width:20%;padding-top:5px;border-top:2px solid #4ade80;font-style:normal;font-weight:600;color:#4ade80;text-align:center}
+/* under the first bar, on the same axis: three curves that draw as far as the bar is full */
+.mwrap{position:relative}
+.mgraph{position:relative;height:170px;margin-top:2px;border-bottom:1px solid #2a323c}
+.mgraph svg{position:absolute;inset:0;width:100%;height:100%}
+.mgraph path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.gcover{position:absolute;top:0;bottom:0;right:0;left:0;background:var(--panel);transition:left .7s cubic-bezier(.3,.7,.3,1)}
+.mgraph b{position:absolute;left:4px;z-index:1;font-size:13px;font-weight:600;line-height:1}
+/* the smart zone: introduced on its own step, as a band across the bar, the scale and the curves */
+.mzone{position:absolute;left:0;top:0;bottom:0;width:20%;border:2px solid #4ade80;border-radius:7px;background:#4ade8016;opacity:0;transition:opacity .5s;pointer-events:none}
+.mscale em{display:none}
+.mzone::after{content:"Smart zone: stay here";position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);white-space:nowrap;padding:5px 12px;border-radius:999px;background:#4ade80;color:#0c0e11;font-size:var(--t-sm);font-weight:700;line-height:1}
+.mwrap.zone .mzone{opacity:1}
+.mbar:first-of-type{margin-bottom:26px}
+.mpts{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 36px}
+.mpts li{position:relative;padding-left:20px;margin:0;font-size:var(--t-md);line-height:1.35;color:var(--panel-ink);opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.mpts li.on{opacity:1;transform:none}
+.mpts li::before{content:"";position:absolute;left:2px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--c-instr)}
+.mpts b{color:#fff}
+.seg{width:0;transition:width .7s cubic-bezier(.3,.7,.3,1);overflow:hidden;display:flex;align-items:center;white-space:nowrap;font-size:var(--t-xs);font-weight:600;color:#0c0e11}
+.seg span{padding-left:10px}.seg.sm span{display:none}
+.c-base{background:var(--c-base);color:#fff}.c-instr{background:var(--c-instr)}.c-req{background:var(--c-req)}.c-files{background:var(--c-files)}.c-out{background:var(--c-out)}.c-talk{background:var(--c-talk)}.c-hand{background:var(--c-hand)}.c-sub{background:#fb923c}
+.c-sum{background:repeating-linear-gradient(45deg,#94a3b8 0 8px,#7b8798 8px 16px)}
+/* every turn re-reads the whole context: a band sweeps the filled part of the bar on each step */
+.scan{position:absolute;left:0;top:0;bottom:0;overflow:hidden;pointer-events:none}
+.scan::after{content:"";position:absolute;top:0;bottom:0;left:-110px;width:110px;background:linear-gradient(90deg,transparent,#ffffffc0,transparent)}
+.scan.go::after{animation:scan 1.2s .55s cubic-bezier(.4,0,.4,1)}
+@keyframes scan{to{left:100%}}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--t-xs);color:var(--panel-muted);margin-bottom:16px}
+.mlegend:last-child{margin-bottom:0}
+.mlegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hand{background:var(--panel-2);border:1px solid #4ade8066;border-radius:6px;padding:10px 16px;font-family:var(--mono);font-size:var(--t-sm);line-height:1.5;margin:0 0 16px;color:var(--panel-ink)}
+.hand b{color:var(--c-hand)}
+.lost{margin-top:18px}
+.lost b{color:var(--gate)}
+
+/* 11 assumptions */
+.prompt{background:var(--panel);color:#fff;border-radius:10px;padding:22px 24px;font-family:var(--mono);font-size:var(--t-lg);line-height:1.45}
+.prompt::before{content:"› ";color:var(--c-instr)}
+.guess{list-style:none;padding:0}
+.guess li{font-size:var(--t-lg);padding:9px 0 10px;margin:0;border-top:1px solid var(--line);opacity:0;transform:translateX(12px);transition:opacity .4s,transform .4s}
+.guess li:first-child{border-top:0;padding-top:0}
+.guess li b{display:block;font-size:var(--t-sm);font-weight:600;color:var(--gate)}
+.ge1 .guess li{opacity:1;transform:none}
+.guess li:nth-child(2){transition-delay:.12s}.guess li:nth-child(3){transition-delay:.24s}.guess li:nth-child(4){transition-delay:.36s}.guess li:nth-child(5){transition-delay:.48s}.guess li:nth-child(6){transition-delay:.6s}
+
+/* 12 chat */
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin-bottom:12px}
+.q p{font-size:var(--t-lg)}
+.q .a{color:var(--accent);font-size:var(--t-md);margin-top:4px}
+.q .a::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.4em;background:currentColor;-webkit-mask:var(--i-arrow) center/contain no-repeat;mask:var(--i-arrow) center/contain no-repeat;vertical-align:-.16em}
+
+/* 13 board of tickets */
+.split-sim{position:relative;height:400px}
+.mega{position:absolute;left:50%;top:120px;width:620px;transform:translateX(-50%);transition:opacity .4s,transform .5s}
+.ge1 .mega{opacity:0;transform:translateX(-50%) scale(.9);pointer-events:none}
+.flow{display:flex;align-items:center;justify-content:space-between;height:100%;opacity:0;transition:opacity .5s .2s}
+.ge1 .flow{opacity:1}
+.col{display:flex;flex-direction:column;gap:14px}
+.tk{width:132px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:var(--t-sm);line-height:1.25;transition:border-color .3s,box-shadow .3s}
+.tk b{display:block;color:var(--muted);font-size:var(--t-xs);font-weight:600}
+.tk .st{display:block;margin-top:8px;font-size:var(--t-mini);font-weight:600;opacity:0;transition:opacity .4s;color:var(--muted)}
+.tk .st.ready{color:var(--accent)}
+.ge2 .tk .st{opacity:1}
+.tk .ss{display:block;margin-top:5px;font-family:var(--mono);font-size:var(--t-mini);color:var(--muted);opacity:0;transition:opacity .4s}
+.ge3 .tk .ss{opacity:1}
+.ge3 .tk.par{border-color:var(--accent);box-shadow:0 0 0 3px #0e6f6622}
+
+/* 14 issue */
+.issue{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 26px}
+.issue h3{font-size:var(--t-body);margin-bottom:8px}
+.issue h3 span{color:var(--muted);font-weight:400}
+.issue h4{font-size:var(--t-sm);font-weight:600;color:var(--muted);margin:14px 0 4px}
+.issue p,.issue li{font-size:var(--t-md);line-height:1.4}
+.issue ul{list-style:none;padding:0}.issue li{margin-bottom:3px}
+.issue li::before{content:"";display:inline-block;width:.78em;height:.78em;border:1.5px solid var(--muted);border-radius:3px;margin-right:.55em;vertical-align:-.06em}
+
+/* 15 flow */
+.chain{display:flex;align-items:stretch;gap:10px}
+.chain .card{flex:1;padding:16px 18px}
+.chain .card h3{font-size:var(--t-lg)}.chain .card p{font-size:var(--t-md);color:var(--muted)}
+.chain .arr{align-self:center}
+
+/* 16 */
+.bloat{position:relative;height:300px}
+.bloat pre{filter:blur(2.2px);opacity:.55;font-size:10px;line-height:1.35;height:100%;overflow:hidden} /* off-scale on purpose: blurred texture, not text to read */
+.bloat .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--t-lg);font-weight:600;color:var(--gate)}
+
+/* 18 stairs: steps standing on a ground line */
+.stairs{display:flex;align-items:flex-end;gap:14px;height:330px;border-bottom:2px solid var(--ink)}
+.stairs div{flex:1;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:14px 16px}
+.stairs h3{font-size:var(--t-lg);margin-bottom:6px}
+.stairs p{font-size:var(--t-md);color:var(--muted);line-height:1.35}
+
+/* 20 ladder */
+.ladder{display:flex;flex-direction:column-reverse;gap:9px;counter-reset:rung}
+.ladder div{counter-increment:rung;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:10px 18px 10px 14px;font-size:var(--t-lg);width:330px}
+.ladder div::before{content:counter(rung);display:inline-block;width:1.25em;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.ladder div:nth-child(2){margin-left:36px}.ladder div:nth-child(3){margin-left:72px}.ladder div:nth-child(4){margin-left:108px}.ladder div:nth-child(5){margin-left:144px}.ladder div:nth-child(6){margin-left:180px}
+.ladder div span{float:right;font-size:var(--t-xs);color:var(--muted);margin-top:5px}
+/* "you are here": set live from the survey by clicking a rung or pressing 1 to 6 (0 clears) */
+.ladder div{position:relative;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.ladder div.here{border-color:var(--accent);box-shadow:0 0 0 3px #0e6f6622}
+.youare{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font-style:normal;font-size:var(--t-sm);font-weight:600;color:var(--accent)}
+.youare .arr{color:inherit;margin-right:6px}
+.has-here .rung-hint{visibility:hidden}
+
+/* 21 phone */
+.phone{width:262px;height:440px;border-radius:34px;background:#111;padding:12px;margin:0 auto;position:relative}
+.phone .scr{background:#fff;border-radius:24px;height:100%;padding:14px 12px;display:flex;flex-direction:column;gap:9px;font-size:var(--t-xs);line-height:1.35;position:relative;overflow:hidden}
+.phone .hd{font-weight:700;font-size:var(--t-xs);border-bottom:1px solid var(--line);padding-bottom:8px;display:flex;justify-content:space-between}
+.phone .hd i{font-style:normal;color:var(--gate);font-weight:600;font-size:var(--t-mini)}
+.bub{padding:8px 11px;border-radius:13px;max-width:88%}
+.bub.ag{background:#f0eee8;align-self:flex-start}.bub.me{background:var(--accent);color:#fff;align-self:flex-end}
+.phone .inp{margin-top:auto;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted)}
+.mock{font-size:var(--t-xs);color:var(--muted);text-align:center;margin-top:8px}
+
+/* 22 herdr */
+.win{background:var(--panel);border-radius:11px;overflow:hidden;color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-xs);position:relative;height:370px;display:grid;grid-template-columns:230px 1fr}
+.win .side{background:#0d1014;padding:16px 14px;border-right:1px solid #232a33}
+.win .sp{color:var(--panel-muted);font-size:var(--t-mini);margin:12px 0 6px;padding-left:8px}
+.win .sp:first-child{margin-top:0}
+.win .tab{padding:6px 8px;border-radius:5px;display:flex;justify-content:space-between;align-items:center}
+.win .tab.sel{background:#1f2630}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.working{background:#60a5fa;animation:pulse 1.2s infinite}.dot.waiting{background:#fbbf24}.dot.done{background:#4ade80}
+@keyframes pulse{50%{opacity:.3}}
+.win .main{padding:18px 20px;line-height:1.6}
+.legend3{display:flex;gap:22px;font-size:var(--t-sm);color:var(--muted);margin-top:12px}
+
+/* 23 orchestrator */
+.wk .node{white-space:nowrap}
+.orc{display:grid;grid-template-columns:90px 30px 150px 22px 1fr 30px 100px;align-items:center;gap:6px;margin-bottom:6px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 10px;text-align:center;font-size:var(--t-md);font-weight:600}
+.node.o{border-color:var(--accent);border-width:2px}
+.node small{display:block;font-weight:400;font-size:var(--t-xs);color:var(--muted);margin-top:3px}
+.wk{display:flex;flex-direction:column;gap:7px}
+.wk .node{font-size:var(--t-sm);padding:7px 8px;font-family:var(--mono);font-weight:500}
+
+/* 24 board */
+.sim.board{background:var(--panel);border-radius:12px;padding:20px 26px;color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-sm);line-height:1.55;height:400px}
+.board .cmd{color:#fff}.board .cmd::before{content:"› ";color:var(--c-instr)}
+.board .out{color:var(--panel-muted);margin-bottom:12px;min-height:26px}
+.board table{border-collapse:collapse;width:100%;margin-bottom:14px}
+.board th{text-align:left;font-weight:500;color:var(--panel-muted);font-size:var(--t-xs);padding:4px 10px 6px 0;border-bottom:1px solid #2a323c}
+.board td{padding:6px 10px 6px 0;border-bottom:1px solid #1e252d;white-space:nowrap}
+.board tr.chg td{animation:flash 1.4s}
+@keyframes flash{0%{background:#2dd4bf33}100%{background:transparent}}
+.s-working{color:#60a5fa}.s-done{color:#4ade80}.s-decision{color:#fbbf24}.s-blocked{color:var(--panel-muted)}
+.board .dec{background:#fbbf2412;border:1px solid #fbbf244d;border-radius:6px;padding:8px 14px}
+.board .dec b{color:#fbbf24}
+
+/* 25 gates */
+.gates{display:grid;grid-template-columns:repeat(8,1fr);gap:0;position:relative;margin:10px 0 26px}
+.gates::before{content:"";position:absolute;left:5%;right:5%;top:23px;height:2px;background:var(--line)}
+.gs{text-align:center;position:relative}
+.gs .p{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:var(--t-md);font-weight:600;position:relative}
+.gs .g{margin-top:14px;font-size:var(--t-sm);color:var(--gate);line-height:1.3;min-height:60px}
+.gs .g::before{content:"";display:block;width:16px;height:16px;background:var(--gate);transform:rotate(45deg);margin:0 auto 12px}
+.gs .g.none{visibility:hidden}
+
+/* 26 layers */
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 16px}
+.layer .n{font-family:var(--serif);font-size:var(--t-lead);color:var(--accent);line-height:1}
+.layer h3{font-size:var(--t-lg)}.layer p{font-size:var(--t-md);color:var(--muted);line-height:1.35}
+
+/* 27 status line */
+.status{font-family:var(--mono);font-size:var(--t-md);background:var(--panel);color:var(--panel-ink);border-radius:8px;padding:12px 18px;display:flex;gap:22px;flex-wrap:wrap}
+.status .k{color:var(--panel-muted)}
+
+/* 28 small mock-ups: one under each column, tops aligned across the row */
+.acts.mocks{row-gap:0}
+.acts.mocks .blk{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+.mk{margin-top:28px;align-self:start}
+.mk.has-img{background:none;border:0;box-shadow:none;padding:0}
+.mk.has-img>:not(.slot){display:none}
+.mk.has-img>.slot{position:static;width:100%;height:auto;max-height:230px;object-position:left top;background:none;border-radius:8px}
+.term{background:var(--panel);color:var(--panel-ink);border-radius:8px;overflow:hidden;font-family:var(--mono);font-size:var(--t-sm);line-height:1.5}
+.term .ln{padding:12px 16px}
+.term .ln.in::before{content:"› ";color:var(--c-instr)}
+.term .sl{display:flex;justify-content:space-between;gap:16px;padding:8px 16px;background:var(--panel-2);font-size:var(--t-xs)}
+.term .k{color:var(--panel-muted)}
+/* status line as my script prints it: starship-style left side, then model, effort, context, 5-hour limit */
+.stl{display:block;white-space:nowrap}
+.term .sl.stl{display:block;padding:8px 14px}
+.stl .k{color:var(--panel-muted)}
+.stl .cy{color:#5fd7e6;font-weight:600}.stl .pu{color:#c9a0f5;font-weight:600}.stl .ye{color:#fbbf24;font-weight:600}
+.stl .bl{color:#7aa7d9}.stl .ma{color:#c49ac0}.stl .gr{color:#7cc797}
+.mic{display:inline-block;width:1.1em;height:1.1em;margin-right:.3em;background:currentColor;-webkit-mask:var(--i-mic) center/contain no-repeat;mask:var(--i-mic) center/contain no-repeat;vertical-align:-.2em}
+.notif{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 8px 20px -10px #1a1d2140}
+.notif .nh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:var(--t-sm);font-weight:600;margin-bottom:4px}
+.notif .nh .dot{margin-right:.45em}
+.notif .nh span:last-child{font-size:var(--t-xs);font-weight:400;color:var(--muted)}
+.notif p{font-size:var(--t-sm);line-height:1.4}
+
+/* 30 small diagrams, one under each column */
+.dg{margin-top:28px;align-self:start}
+.dg .node{font-size:var(--t-sm);padding:9px 6px}
+.dg-row{display:grid;grid-template-columns:1fr 22px auto 22px 1fr;align-items:center;gap:6px}
+.dg-row .node:nth-child(3){padding-left:12px;padding-right:12px}
+.dg-tree .node.o{width:190px;margin:0 auto}
+.dg-tree svg{display:block;width:100%;height:22px}
+.dg-tree path{fill:none;stroke:var(--muted);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.dg-tree .kids{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dg .row{display:flex;justify-content:space-between;gap:12px;padding:6px 16px;font-family:var(--mono);font-size:var(--t-xs);border-top:1px solid var(--line)}
+.dg .fname+.row{border-top:0}
+.dg .row span:last-child{color:var(--muted)}
+.dg .row span.ok{color:var(--accent)}
+
+/* stepped scenes (slides 6, 21, 23): a live terminal, the link to the phone, packets on the orchestrator diagram */
+.term.live{display:flex;flex-direction:column}
+.term .tb{flex:1;padding:12px 16px;overflow:hidden}
+.term .tl{min-height:1.5em}
+.term .tl.in{color:#fff}
+.term .tl.in::before{content:"› ";color:var(--c-instr)}
+.term .ok{color:#4ade80}
+.caret::after{content:"";display:inline-block;width:.55em;height:1.05em;background:currentColor;vertical-align:-.18em;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pop{animation:pop .4s cubic-bezier(.16,1,.3,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.loop rect{transition:fill .25s,stroke .25s}
+.loop rect.hot{fill:#e3f1ef;stroke:var(--accent)}
+.loop rect.you{stroke:var(--gate)}
+.loop rect.you.hot{fill:#fbe9dc;stroke:var(--gate)}
+.phone{transition:opacity .6s}
+.phone.off{opacity:.3}
+.phone .inp.typing{color:var(--ink)}
+.rclink{flex:1;position:relative;height:40px;margin:0 10px 124px -40px}
+.rclink i{position:absolute;left:0;top:30px;height:2px;width:0;background:var(--accent);transition:width .7s cubic-bezier(.16,1,.3,1)}
+.rclink.on i{width:100%}
+.rclink span{position:absolute;left:0;right:0;top:0;text-align:center;font-size:var(--t-xs);font-weight:600;color:var(--accent);opacity:0;transition:opacity .4s .3s}
+.rclink.on span{opacity:1}
+.orc{position:relative}
+.wk .dot{margin:0 .35em;vertical-align:.05em}
+.wk .dot:not(.working,.waiting,.done){background:var(--line)}
+.pkt{position:absolute;left:0;top:0;z-index:2;background:var(--accent);color:#fff;font-size:var(--t-mini);font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none}
+.pkt.q{background:#a84a08}
+
+/* 31 cheat */
+.cheat{display:grid;grid-template-columns:1fr 1fr;gap:30px 48px}
+.cheat h3{font-size:var(--t-body);color:var(--accent);margin-bottom:8px}
+.cheat li{font-size:var(--t-lg);margin-bottom:5px;line-height:1.35}
+
+/* 32 */
+.links a{color:var(--accent);text-decoration:none;border-bottom:1px solid #0e6f6655}
+.links li{font-size:var(--t-lg)}
+p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  .stage{position:static;transform:none;height:auto;overflow:visible}
+  .slide{display:flex;position:relative;width:1280px;height:720px;page-break-after:always;inset:auto}
+  .foot,.bar,.menu{display:none}
+  .slide{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- ================= OPEN ================= -->
+<section class="slide center" data-sec="Open" data-title="Title">
+  <div class="rule"></div>
+  <h1>Using coding agents for computational biology</h1>
+  <p class="title-sub">How they work, how to structure the work, and how to get the most out of them</p>
+  <p class="title-meta">Matthew Zatzman · Lab meeting · 7 December 2026</p>
+</section>
+
+<section class="slide" data-sec="Open" data-title="Quick survey">
+  <h2>Nine quick, anonymous questions</h2>
+  <div class="cols wide-r grow" style="align-items:center;padding-bottom:12px">
+    <div style="text-align:center">
+      <div class="qr"><img class="slot" src="assets/poll-qr.png" alt="">QR code goes here<br>(poll link pending)</div>
+      <p class="qlink"><a href="https://forms.cloud.microsoft/r/YVH4rtCybg">forms.cloud.microsoft/r/YVH4rtCybg</a></p>
+    </div>
+    <ol class="qs">
+      <li>How do you mainly use AI for code?</li>
+      <li>How often do you use a coding agent?</li>
+      <li>Have you run more than one agent at once?</li>
+      <li>Could you explain what a context window is?</li>
+      <li>Does your project have a CLAUDE.md or AGENTS.md?</li>
+      <li>How do you start a big analysis?</li>
+      <li>Do you review the code an agent writes?</li>
+      <li>What frustrates you most?</li>
+      <li>What would you most like from this talk?</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" data-sec="Open" data-title="What this is and isn't">
+  <h2>What this talk is, and what it isn't</h2>
+  <div class="cols grow vc">
+    <div class="blk">
+      <h3 style="color:var(--accent)"><img class="ic sm" src="assets/icons/isnt-tour.png" alt="">It is</h3>
+      <ul>
+        <li>How to get the most out of coding agents, and why those practices work</li>
+        <li>Principles that apply to any agent tool, not to one product</li>
+        <li>Claude Code as the worked example throughout</li>
+        <li>The setup I use every day, shown as a concrete example to adapt</li>
+      </ul>
+    </div>
+    <div class="blk">
+      <h3 style="color:var(--gate)"><img class="ic sm" src="assets/icons/isnt-not-ranking.png" alt="">It isn't</h3>
+      <ul>
+        <li>PHI, policy or agent safety: important, covered elsewhere, and assumed to be followed</li>
+        <li>A ranking of models or vendors</li>
+        <li>A list of prompt tricks</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="Open" data-title="Code is no longer the bottleneck" data-steps="2">
+  <h2>Code is no longer the bottleneck. Decisions are.</h2>
+  <div class="vmid">
+    <div class="tshare">
+      <div class="trow before"><div class="lab">Before</div>
+        <div class="sbar"><span class="r" style="width:25%">Methods,<br>literature</span><span class="w" style="width:45%">Writing code</span><span class="d" style="width:30%">Deciding, reviewing</span></div></div>
+      <div class="trow now"><div class="lab">Now</div>
+        <div class="sbar now"><span class="r">Methods,<br>literature</span><span class="w"><b>Writing code</b></span><span class="d">Deciding, reviewing<b>, understanding what happened</b></span></div></div>
+      <div class="trow ax"><div></div>
+        <div class="axis" aria-hidden="true"><i style="left:0">0</i><i style="left:25%">25%</i><i style="left:50%">50%</i><i style="left:75%">75%</i><i style="left:100%">100%</i><p>Share of the time spent on an analysis (illustrative, not measured)</p></div></div>
+    </div>
+    <div class="neck" aria-hidden="true">
+      <svg viewBox="0 0 1400 210">
+        <path class="shape" d="M0 6C380 6 560 70 700 74C840 78 1100 50 1400 50V152C1100 152 840 124 700 128C560 132 380 204 0 204Z"/>
+        <circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.00s" repeatCount="indefinite" path="M0 28C360 28 540 76 700 80"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.33s" repeatCount="indefinite" path="M0 28C360 28 540 76 700 80"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.67s" repeatCount="indefinite" path="M0 28C360 28 540 76 700 80"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.00s" repeatCount="indefinite" path="M0 28C360 28 540 76 700 80"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.33s" repeatCount="indefinite" path="M0 28C360 28 540 76 700 80"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.67s" repeatCount="indefinite" path="M0 28C360 28 540 76 700 80"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.00s" repeatCount="indefinite" path="M0 28C360 28 540 76 700 80"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.33s" repeatCount="indefinite" path="M0 28C360 28 540 76 700 80"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.67s" repeatCount="indefinite" path="M0 28C360 28 540 76 700 80"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.17s" repeatCount="indefinite" path="M0 62C360 62 540 82 700 86"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.50s" repeatCount="indefinite" path="M0 62C360 62 540 82 700 86"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.84s" repeatCount="indefinite" path="M0 62C360 62 540 82 700 86"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.17s" repeatCount="indefinite" path="M0 62C360 62 540 82 700 86"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.50s" repeatCount="indefinite" path="M0 62C360 62 540 82 700 86"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.84s" repeatCount="indefinite" path="M0 62C360 62 540 82 700 86"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.17s" repeatCount="indefinite" path="M0 62C360 62 540 82 700 86"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.50s" repeatCount="indefinite" path="M0 62C360 62 540 82 700 86"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.84s" repeatCount="indefinite" path="M0 62C360 62 540 82 700 86"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.34s" repeatCount="indefinite" path="M0 96C360 96 540 88 700 92"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.67s" repeatCount="indefinite" path="M0 96C360 96 540 88 700 92"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.01s" repeatCount="indefinite" path="M0 96C360 96 540 88 700 92"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.34s" repeatCount="indefinite" path="M0 96C360 96 540 88 700 92"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.67s" repeatCount="indefinite" path="M0 96C360 96 540 88 700 92"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.01s" repeatCount="indefinite" path="M0 96C360 96 540 88 700 92"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.34s" repeatCount="indefinite" path="M0 96C360 96 540 88 700 92"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.67s" repeatCount="indefinite" path="M0 96C360 96 540 88 700 92"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-3.01s" repeatCount="indefinite" path="M0 96C360 96 540 88 700 92"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.51s" repeatCount="indefinite" path="M0 130C360 130 540 94 700 98"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.84s" repeatCount="indefinite" path="M0 130C360 130 540 94 700 98"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.18s" repeatCount="indefinite" path="M0 130C360 130 540 94 700 98"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.51s" repeatCount="indefinite" path="M0 130C360 130 540 94 700 98"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.84s" repeatCount="indefinite" path="M0 130C360 130 540 94 700 98"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.18s" repeatCount="indefinite" path="M0 130C360 130 540 94 700 98"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.51s" repeatCount="indefinite" path="M0 130C360 130 540 94 700 98"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.84s" repeatCount="indefinite" path="M0 130C360 130 540 94 700 98"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-3.18s" repeatCount="indefinite" path="M0 130C360 130 540 94 700 98"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.68s" repeatCount="indefinite" path="M0 164C360 164 540 100 700 104"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.01s" repeatCount="indefinite" path="M0 164C360 164 540 100 700 104"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.35s" repeatCount="indefinite" path="M0 164C360 164 540 100 700 104"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.68s" repeatCount="indefinite" path="M0 164C360 164 540 100 700 104"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.01s" repeatCount="indefinite" path="M0 164C360 164 540 100 700 104"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.35s" repeatCount="indefinite" path="M0 164C360 164 540 100 700 104"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.68s" repeatCount="indefinite" path="M0 164C360 164 540 100 700 104"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-3.01s" repeatCount="indefinite" path="M0 164C360 164 540 100 700 104"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-3.35s" repeatCount="indefinite" path="M0 164C360 164 540 100 700 104"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-0.85s" repeatCount="indefinite" path="M0 190C360 190 540 104 700 108"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.18s" repeatCount="indefinite" path="M0 190C360 190 540 104 700 108"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.52s" repeatCount="indefinite" path="M0 190C360 190 540 104 700 108"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-1.85s" repeatCount="indefinite" path="M0 190C360 190 540 104 700 108"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.18s" repeatCount="indefinite" path="M0 190C360 190 540 104 700 108"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.52s" repeatCount="indefinite" path="M0 190C360 190 540 104 700 108"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-2.85s" repeatCount="indefinite" path="M0 190C360 190 540 104 700 108"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-3.18s" repeatCount="indefinite" path="M0 190C360 190 540 104 700 108"/></circle><circle class="pin" r="5"><animateMotion dur="3.0s" begin="-3.52s" repeatCount="indefinite" path="M0 190C360 190 540 104 700 108"/></circle>
+        <circle class="pout" r="6"><animateMotion dur="4.2s" begin="-0.00s" repeatCount="indefinite" path="M700 100C900 100 1100 74 1400 74"/></circle><circle class="pout" r="6"><animateMotion dur="4.2s" begin="-1.40s" repeatCount="indefinite" path="M700 100C900 100 1100 74 1400 74"/></circle><circle class="pout" r="6"><animateMotion dur="4.2s" begin="-2.80s" repeatCount="indefinite" path="M700 100C900 100 1100 74 1400 74"/></circle><circle class="pout" r="6"><animateMotion dur="4.2s" begin="-0.47s" repeatCount="indefinite" path="M700 100C900 100 1100 101 1400 101"/></circle><circle class="pout" r="6"><animateMotion dur="4.2s" begin="-1.87s" repeatCount="indefinite" path="M700 100C900 100 1100 101 1400 101"/></circle><circle class="pout" r="6"><animateMotion dur="4.2s" begin="-3.27s" repeatCount="indefinite" path="M700 100C900 100 1100 101 1400 101"/></circle><circle class="pout" r="6"><animateMotion dur="4.2s" begin="-0.93s" repeatCount="indefinite" path="M700 100C900 100 1100 128 1400 128"/></circle><circle class="pout" r="6"><animateMotion dur="4.2s" begin="-2.33s" repeatCount="indefinite" path="M700 100C900 100 1100 128 1400 128"/></circle><circle class="pout" r="6"><animateMotion dur="4.2s" begin="-3.73s" repeatCount="indefinite" path="M700 100C900 100 1100 128 1400 128"/></circle>
+      </svg>
+      <div class="headbox"><div class="hd"><img src="assets/bottleneck.png" alt=""><div class="hfill"><i></i></div></div><div class="burst"><i style="--dx:118px;--dy:-9px;--r:-18deg;background:#c2570c;width:10px;height:8px"></i><i style="--dx:107px;--dy:24px;--r:61deg;background:#e8935c;width:9px;height:13px"></i><i style="--dx:53px;--dy:76px;--r:46deg;background:#1a1d21;width:11px;height:9px"></i><i style="--dx:38px;--dy:88px;--r:-166deg;background:#0e6f66;width:9px;height:8px"></i><i style="--dx:-44px;--dy:77px;--r:108deg;background:#f0b48a;width:13px;height:9px"></i><i style="--dx:-89px;--dy:66px;--r:-62deg;background:#c2570c;width:9px;height:12px"></i><i style="--dx:-178px;--dy:42px;--r:214deg;background:#e8935c;width:9px;height:7px"></i><i style="--dx:-136px;--dy:-14px;--r:-22deg;background:#1a1d21;width:11px;height:8px"></i><i style="--dx:-140px;--dy:-35px;--r:-175deg;background:#0e6f66;width:13px;height:13px"></i><i style="--dx:-84px;--dy:-117px;--r:-217deg;background:#f0b48a;width:9px;height:11px"></i><i style="--dx:-19px;--dy:-100px;--r:171deg;background:#c2570c;width:11px;height:8px"></i><i style="--dx:30px;--dy:-116px;--r:0deg;background:#e8935c;width:10px;height:8px"></i><i style="--dx:70px;--dy:-83px;--r:188deg;background:#1a1d21;width:7px;height:7px"></i><i style="--dx:129px;--dy:-71px;--r:-77deg;background:#0e6f66;width:11px;height:11px"></i></div></div>
+      <div class="nl"><span><b>Agent output</b>code, figures, numbers</span><span><b style="color:var(--gate)">Your attention</b>deciding, reviewing, understanding</span><span><b style="color:var(--accent)">What we want</b>robust results, papers</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="Open" data-title="Why structure still matters" data-steps="3">
+  <h2>Agents produce more than you can keep up with</h2>
+  <div class="vmid">
+    <div class="pace">
+      <div class="lab">What an agent produces in an afternoon</div><div class="sbar"><span class="w fill-fast" style="width:100%">Code, figures, numbers, conclusions</span></div>
+      <div class="lab">What you can read and verify carefully</div><div class="sbar"><span class="d fill-slow" style="width:16%"></span></div>
+    </div>
+    <p class="note" style="margin-top:8px">Illustrative.</p>
+    <div class="cols" style="margin-top:44px">
+      <div class="blk rev r1 dimme"><h3>Slow down and read everything</h3><p>Sound, but it takes back the time you saved.</p></div>
+      <div class="blk rev r2 pick"><h3 style="color:var(--accent)">Or build structure you can trust</h3><p>Scoped tasks, decisions written down, checks the agent runs itself, review at fixed points. Keep the speed, and keep what good science needs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="Open" data-title="The goal" data-steps="4">
+  <h2>The goal has not changed</h2>
+  <div class="vmid">
+    <div class="goal">
+      <div class="blk rev r1 gi"><img class="ic" src="assets/icons/goal-robust.png" alt=""><div><h3>Robust science</h3><p>Conclusions that hold up when someone else looks.</p></div></div>
+      <div class="blk rev r2 gi"><img class="ic" src="assets/icons/goal-reproducible.png" alt=""><div><h3>Reproducible analyses</h3><p>Rerun it and get the same numbers.</p></div></div>
+      <div class="blk rev r3 gi"><img class="ic" src="assets/icons/goal-code.png" alt=""><div><h3>Correct code</h3><p>Tested, reviewed, and readable by the next person.</p></div></div>
+      <div class="blk rev r4 gi"><img class="ic" src="assets/icons/goal-patients.png" alt=""><div><h3 style="color:var(--accent)">Results that benefit patients</h3><p>The reason for all of it.</p></div></div>
+    </div>
+    <p class="rev r4" style="margin-top:36px;transition-delay:.5s">Agents are a means to this. Every practice in this talk is judged against it.</p>
+  </div>
+</section>
+
+<section class="slide" data-sec="Open" data-title="Menu" data-steps="2">
+  <h2>Three acts</h2>
+  <div class="vmid">
+    <div class="acts">
+      <div class="blk act" data-go="An agent is a loop"><div class="n">1</div><h3>How agents work</h3><p>The context window, why long sessions get worse, and what follows from that.</p>
+        <div class="pv" aria-hidden="true"><div class="pv-bar"><i></i></div>
+          <svg class="pv-loop" viewBox="-20 10 500 380"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent);stroke:none"/></marker></defs>
+            <path d="M300.4 67.6A150 150 0 0 1 374.2 158.7" marker-end="url(#ah2)"/><path d="M374.2 241.3A150 150 0 0 1 300.4 332.4" marker-end="url(#ah2)"/>
+            <path d="M159.6 332.4A150 150 0 0 1 85.8 241.3" marker-end="url(#ah2)"/><path d="M85.8 158.7A150 150 0 0 1 159.6 67.6" marker-end="url(#ah2)"/>
+            <rect x="135" y="27" width="190" height="46" rx="10"/><rect x="285" y="177" width="190" height="46" rx="10"/><rect x="135" y="327" width="190" height="46" rx="10"/><rect x="-15" y="177" width="190" height="46" rx="10"/></svg></div></div>
+      <div class="blk act rev r1" data-go="One big prompt"><div class="n">2</div><h3>Structuring the work</h3><p>Shared understanding, tickets, a repo that remembers, handoffs, automation.</p>
+        <div class="pv" aria-hidden="true"><div class="pv-tk"><i></i><i></i><i></i><i></i></div><div class="pv-ag"><span><u></u><img class="bot" style="animation-delay:0.0s" src="assets/agent.png" alt=""></span><span><u></u><img class="bot" style="animation-delay:-0.4s" src="assets/agent.png" alt=""></span><span><u></u><img class="bot" style="animation-delay:-0.8s" src="assets/agent.png" alt=""></span><span><u></u><img class="bot" style="animation-delay:-1.2s" src="assets/agent.png" alt=""></span></div></div></div>
+      <div class="blk act rev r2" data-go="The ladder"><div class="n">3</div><h3>How I run it</h3><p>From one session per ticket to an orchestrator with a board.</p>
+        <div class="pv" aria-hidden="true"><div class="pv-tree"><span class="me"></span><u></u><b></b>
+          <svg class="fan" viewBox="0 0 260 18" aria-hidden="true"><path d="M130 0V9M40 18V9H220V18M130 9V18"/></svg>
+          <div class="nest"><div class="grp"><img class="bot" style="animation-delay:0.0s" src="assets/agent.png" alt=""><svg class="fan" viewBox="0 0 80 12" aria-hidden="true"><path d="M40 0V6M12 12V6H68V12M40 6V12"/></svg><div class="subs"><img class="bot sub" style="animation-delay:-0.0s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-0.61s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-1.22s" src="assets/agent.png" alt=""></div></div><div class="grp"><img class="bot" style="animation-delay:-0.5s" src="assets/agent.png" alt=""><svg class="fan" viewBox="0 0 80 12" aria-hidden="true"><path d="M40 0V6M12 12V6H68V12M40 6V12"/></svg><div class="subs"><img class="bot sub" style="animation-delay:-0.37s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-0.98s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-1.5899999999999999s" src="assets/agent.png" alt=""></div></div><div class="grp"><img class="bot" style="animation-delay:-1.0s" src="assets/agent.png" alt=""><svg class="fan" viewBox="0 0 80 12" aria-hidden="true"><path d="M40 0V6M12 12V6H68V12M40 6V12"/></svg><div class="subs"><img class="bot sub" style="animation-delay:-0.74s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-1.35s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-1.96s" src="assets/agent.png" alt=""></div></div></div></div></div></div>
+    </div>
+    <p class="note" style="margin-top:26px">Press <kbd>M</kbd> at any time for the full slide menu.</p>
+  </div>
+</section>
+
+<!-- ================= ACT 1 ================= -->
+<section class="slide" data-sec="1 · How agents work" data-title="An agent is a loop" data-sim="loopterm">
+  <h2>An agent is a loop: model, tools, context</h2>
+  <div class="cols grow" style="align-items:center">
+    <svg class="loop" viewBox="-20 -66 500 456" width="460" height="420">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent);stroke:none"/></marker></defs>
+      <path d="M300.4 67.6A150 150 0 0 1 374.2 158.7" marker-end="url(#ah)"/>
+      <path d="M374.2 241.3A150 150 0 0 1 300.4 332.4" marker-end="url(#ah)"/>
+      <path d="M159.6 332.4A150 150 0 0 1 85.8 241.3" marker-end="url(#ah)"/>
+      <path d="M85.8 158.7A150 150 0 0 1 159.6 67.6" marker-end="url(#ah)"/>
+      <rect x="135" y="27" width="190" height="46" rx="8"/><text x="230" y="56" text-anchor="middle">Read the context</text>
+      <rect x="285" y="177" width="190" height="46" rx="8"/><text x="380" y="206" text-anchor="middle">Decide the next step</text>
+      <rect x="135" y="327" width="190" height="46" rx="8"/><text x="230" y="356" text-anchor="middle">Act: use a tool</text>
+      <rect x="-15" y="177" width="190" height="46" rx="8"/><text x="80" y="206" text-anchor="middle">Observe the result</text>
+      <text class="rep" x="230" y="206" text-anchor="middle">repeat</text>
+      <path d="M230 -12V23" marker-end="url(#ah)"/>
+      <rect class="you" x="165" y="-58" width="130" height="46" rx="8"/><text x="230" y="-29" text-anchor="middle">Your prompt</text>
+    </svg>
+    <div>
+      <ul>
+        <li><b>Model:</b> decides the next step.</li>
+        <li><b>Tools:</b> read files, run commands, search, talk to GitHub.</li>
+        <li><b>Context:</b> everything it can see right now.</li>
+        <li><b>You:</b> a prompt starts it. It loops until it has an answer, then waits for the next prompt.</li>
+        <li class="muted" style="list-style:none;margin-top:14px">It has no memory beyond the context.</li>
+      </ul>
+      <div class="sim term live" style="margin-top:14px;height:232px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide ctx" data-sec="1 · How agents work" data-title="The context window" data-sim="meter8">
+  <h2>The context window: why long sessions get worse</h2>
+  <div class="sim meter"></div>
+  <p class="note" style="margin-top:12px">Token counts and curves are illustrative.</p>
+</section>
+
+<section class="slide ctx" data-sec="1 · How agents work" data-title="Handoff or delegate" data-sim="meter9">
+  <h2>The fix: write a handoff, or delegate</h2>
+  <div class="sim meter"></div>
+  <p class="small rev r1" style="margin-top:16px"><b>What you type:</b> <span style="font-family:var(--mono);font-size:var(--t-sm)">"Write a handoff I can pick up in a new session, and give me the prompt to paste into a fresh one."</span><br><span class="muted">A handoff skill turns this into one command; the plain sentence works just as well.</span></p>
+</section>
+
+<section class="slide" data-sec="1 · How agents work" data-title="Three rules that follow">
+  <h2>Three rules follow, at every level of use</h2>
+  <div class="vmid"><ul class="rules">
+    <li><img class="ic lg" src="assets/icons/rules-one-task.png" alt=""><div><b class="lead">One task per session.</b><br><span class="muted">A finished task's context is noise for the next one.</span></div></li>
+    <li><img class="ic lg" src="assets/icons/rules-state-on-disk.png" alt=""><div><b class="lead">State lives on disk, not in the chat.</b><br><span class="muted">Issues, handoffs, docs: anything a fresh session can read.</span></div></li>
+    <li><img class="ic lg" src="assets/icons/rules-only-needed.png" alt=""><div><b class="lead">Give it only what it needs.</b><br><span class="muted">Every file, log and connected tool spends context.</span></div></li>
+  </ul></div>
+</section>
+
+<!-- ================= ACT 2 ================= -->
+<section class="slide" data-sec="2 · Structuring the work" data-title="One big prompt" data-steps="2">
+  <h2>One big prompt makes the agent guess</h2>
+  <div class="cols wide-r grow">
+    <div>
+      <div class="prompt">Analyse this scRNA-seq dataset and find what differs between responders and <span class="nb">non-responders.</span></div>
+      <p class="small muted" style="margin-top:14px">8 patients, tumour biopsies, 10x. scanpy and scVI.</p>
+      <p class="rev r2 mid" style="margin-top:28px"><b style="color:var(--gate)">Result:</b> 2,000 lines and 14 figures, with no way to tell which guesses were wrong.</p>
+    </div>
+    <ul class="guess">
+      <li><b>QC</b>One global cutoff for every sample?</li>
+      <li><b>Doublets and ambient RNA</b>Handled, or skipped?</li>
+      <li><b>Batch</b>Sample, patient or sequencing run?</li>
+      <li><b>Integration</b>Which method, which covariates?</li>
+      <li><b>Annotation</b>Which reference, at what resolution?</li>
+      <li><b>Comparison</b>Cells or patients as the unit?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="Reach a shared understanding first">
+  <h2>Reach a shared understanding first: let the agent interview you</h2>
+  <div class="q"><p><b>Q1.</b> QC thresholds: one global cutoff, or per sample?</p><p class="a">Per sample, based on each sample's own distribution. Biopsies differ in quality.</p></div>
+  <div class="q"><p><b>Q2.</b> What is the batch: sample, patient or sequencing run?</p><p class="a">Sample is the batch key. Patient stays as a covariate for the comparison.</p></div>
+  <div class="q"><p><b>Q3.</b> Responders vs non-responders: compare cells or patients?</p><p class="a">Patients, by pseudobulk. The sample size is 8 patients, not 60,000 cells.</p></div>
+  <p class="note" style="margin-top:6px">Every question comes with a recommended answer. It ends when nothing is left silently assumed. The "grilling" skill is from Matt Pocock.</p>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="Understanding → spec → tickets" data-steps="3">
+  <h2>Understanding becomes a spec, the spec becomes tickets</h2>
+  <div class="split-sim">
+    <div class="mega prompt">Analyse this scRNA-seq dataset and find what differs between responders and <span class="nb">non-responders.</span></div>
+    <div class="flow">
+      <div class="col"><div class="tk"><b>#1</b>QC per sample<span class="st ready">ready</span><span class="ss">session 1</span></div></div><span class="arr" aria-hidden="true"></span>
+      <div class="col"><div class="tk"><b>#2</b>Doublets, ambient RNA<span class="st">blocked by #1</span><span class="ss">session 2</span></div></div><span class="arr" aria-hidden="true"></span>
+      <div class="col"><div class="tk"><b>#3</b>Normalize, integrate<span class="st">blocked by #2</span><span class="ss">session 3</span></div></div><span class="arr" aria-hidden="true"></span>
+      <div class="col"><div class="tk"><b>#4</b>Cluster<span class="st">blocked by #3</span><span class="ss">session 4</span></div></div><span class="arr" aria-hidden="true"></span>
+      <div class="col"><div class="tk"><b>#5</b>Annotate<span class="st">blocked by #4</span><span class="ss">session 5</span></div></div><span class="arr" aria-hidden="true"></span>
+      <div class="col">
+        <div class="tk par"><b>#6</b>Composition<span class="st">blocked by #5</span><span class="ss">session 6</span></div>
+        <div class="tk par"><b>#7</b>Differential expression<span class="st">blocked by #5</span><span class="ss">session 7</span></div>
+      </div><span class="arr" aria-hidden="true"></span>
+      <div class="col"><div class="tk"><b>#8</b>Figures<span class="st">blocked by #6, #7</span><span class="ss">session 8</span></div></div>
+    </div>
+  </div>
+  <p class="small muted">Each ticket is small enough for one session. Where tickets don't depend on each other, the sessions run in parallel.</p>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="A ticket an agent can build">
+  <h2>A ticket an agent can build</h2>
+  <div class="cols wide-l grow">
+    <div class="issue">
+      <h3>QC: per-sample thresholds for the 8 biopsies <span>#1</span></h3>
+      <span class="tag area">area:qc</span><span class="tag agent">ready-for-agent</span>
+      <h4>Summary</h4><p>Filter low-quality cells with thresholds set per sample, and report what was removed.</p>
+      <h4>What to build</h4><p>A QC step that computes per-sample cutoffs and writes a table of cells kept and dropped.</p>
+      <h4>Acceptance criteria</h4>
+      <ul><li>The QC test passes on the fixture sample</li><li>No sample loses more than half its cells without a flag</li><li>The report opens with a summary</li></ul>
+      <h4>Blocked by</h4><p>Nothing.</p>
+    </div>
+    <div>
+      <p class="mid" style="margin-bottom:16px">The first criterion is a check the agent can run itself.</p>
+      <p class="mid" style="margin-bottom:10px"><span class="tag agent">ready-for-agent</span><br>Can be built unattended.</p>
+      <p class="mid"><span class="tag human">ready-for-human</span><br>Needs your judgement first.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="Why GitHub">
+  <h2>GitHub is a good structure for agents, even when you work alone</h2>
+  <div class="chain">
+    <div class="card"><h3>Issue</h3><p>Scopes the work.</p></div><span class="arr" aria-hidden="true"></span>
+    <div class="card"><h3>Session</h3><p>One issue, one branch.</p></div><span class="arr" aria-hidden="true"></span>
+    <div class="card"><h3>Pull request</h3><p>Answers the issue.</p></div><span class="arr" aria-hidden="true"></span>
+    <div class="card"><h3>Review</h3><p>Agent, bot, person.</p></div><span class="arr" aria-hidden="true"></span>
+    <div class="card"><h3>Merge</h3><p>A person decides.</p></div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+    <ul>
+      <li>Agents can read and write issues and pull requests directly.</li>
+      <li>Collaborators read the same thing the agents do.</li>
+    </ul>
+    <div class="file"><div class="fname">TASKS.md · the minimum</div><pre>- [x] #1 QC per sample
+- [ ] #2 Doublets, ambient RNA   ← in progress
+- [ ] #3 Normalize, integrate    (blocked by #2)</pre></div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="The repo is the memory">
+  <h2>The repo is the memory. Keep the entry file to pointers.</h2>
+  <div class="cols grow">
+    <div class="file"><div class="fname">AGENTS.md · 12 lines · loaded into every session</div><pre># scrna-toy
+Tumour biopsy scRNA-seq, 8 patients. scanpy + scVI.
+
+- Read GLOSSARY.md before using a term.
+- Decisions live in docs/decisions/. Say so
+  before overriding one.
+- Verify any claim about the data against
+  the data itself.
+- Check changes against CODING_STANDARDS.md.
+- Tasks are GitHub issues, one area label each.
+- Personal notes go in CLAUDE.local.md.</pre></div>
+    <div>
+      <div class="file bloat"><div class="fname">CLAUDE.md · 1,400 lines</div><pre>## Project overview
+This project analyses single cell data from tumour biopsies collected across
+several cohorts. The pipeline was originally written in 2023 and has been
+extended several times. Please make sure to always follow the conventions.
+## Conventions
+Always use snake_case. Never use camelCase. Always write docstrings. Always
+add type hints. Never commit to main. Always run the tests. Always check the
+output. Remember that the old loader is deprecated but still used in places.
+## History
+In March we changed the QC thresholds. In April we changed them back. In May
+we tried a different integration method. The results are in the old folder.
+## More conventions
+Use the new plotting helper. Do not use the old plotting helper except where
+the old plotting helper is still needed. See the notebook from last year.
+## Notes to self
+TODO check whether the doublet step still runs. TODO ask about the reference.
+## Even more conventions
+Prefer explicit over implicit. Prefer simple over complex. Prefer readable.</pre><div class="over">Loaded into every session.<br>Half of it stale.</div></div>
+      <p class="small muted" style="margin-top:12px">Detail lives in the glossary, decision records and coding standards, read only when needed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="Handoffs live on disk">
+  <h2>Handoffs live on disk</h2>
+  <div class="cols wide-l grow">
+    <div class="file"><div class="fname">handoffs/active/2026-12-04_integration.md</div><pre><b>## Start here</b>
+Integration runs; one open question on covariates.
+<b>## State on GitHub</b>
+Issue #3 assigned. Draft PR #13, checks green.
+<b>## What was built</b>
+scVI integration step and its test.
+<b>## Decided by the owner</b>
+Sample is the batch key (4 Dec).
+<b>## Open points</b>
+Include sequencing run as a covariate?
+<b>## Jobs running</b>
+None.
+<b>## Next steps</b>
+Answer the open point, then request review.</pre></div>
+    <ul>
+      <li>Written before a session ends, or as it nears its limit.</li>
+      <li>The next session starts from the file, not from the old chat.</li>
+      <li>Issues scope the work. Pull requests answer them. <b>Handoffs carry the state in between.</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="Levels of automation">
+  <h2>Levels of automation: only automate what you reach for again and again</h2>
+  <div class="stairs">
+    <div style="height:38%"><h3>By hand</h3><p>Type it out.</p></div>
+    <div style="height:52%"><h3>Saved prompt</h3><p>A snippet you paste.</p></div>
+    <div style="height:68%"><h3>Skill</h3><p>Instructions the agent loads on demand: grilling, PR review, literature search.</p></div>
+    <div style="height:84%"><h3>Hook</h3><p>Runs by itself on an event: tell me when an agent is waiting.</p></div>
+    <div style="height:100%"><h3>Bot</h3><p>Works without a session open: a reviewer you request on a pull request.</p></div>
+  </div>
+  <p class="small muted" style="margin-top:18px">Skills are personal. Pull them off the shelf when you need them; build one only for something you do over and over.</p>
+</section>
+
+<section class="slide" data-sec="2 · Structuring the work" data-title="Shared versus personal">
+  <h2>Share the rules where everyone touches the same code. The rest is taste.</h2>
+  <div class="cols grow">
+    <div class="blk"><h3 style="color:var(--accent)"><img class="ic sm" src="assets/icons/share-shared.png" alt="">Shared by everyone, any tool</h3>
+      <ul><li>The entry file</li><li>Coding standards and glossary</li><li>Pull request template and labels</li><li>Evidence for every number</li></ul></div>
+    <div class="blk"><h3 style="color:var(--gate)"><img class="ic sm" src="assets/icons/share-personal.png" alt="">Personal</h3>
+      <ul><li>Your orchestrator, if you want one</li><li>Your skills and saved prompts</li><li>Branch naming, local notes</li><li>Which tool you use</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= ACT 3 ================= -->
+<section class="slide" data-sec="3 · How I run it" data-title="The ladder">
+  <h2>The ladder: same principles on every rung</h2>
+  <div class="cols wide-l grow" style="align-items:center">
+    <div>
+      <div class="ladder">
+        <div>Chat <span>1 conversation</span></div>
+        <div>Agent in the editor</div>
+        <div>Desktop app</div>
+        <div>Terminal</div>
+        <div>Parallel sessions</div>
+        <div>Orchestrator <span>4 to 8 agents</span></div>
+      </div>
+      <p class="note rung-hint" style="margin-top:16px">From the survey: click a rung, or press 1 to 6.</p>
+    </div>
+    <ul>
+      <li>Step up when the rung you're on feels comfortable.</li>
+      <li>Each step up means more agents, and more decisions per hour.</li>
+      <li>However you want to work is possible: the agent can set up the environment for you.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-sec="3 · How I run it" data-stage="Stage 1" data-title="Stage 1: a session per ticket" data-sim="remote">
+  <h2>A session per ticket, steered from wherever I am</h2>
+  <div class="cols wide-l grow" style="align-items:stretch">
+    <div style="display:flex;flex-direction:column;justify-content:space-between">
+      <ul>
+        <li>One ticket, one session, one worktree: its own copy of the repo on its own branch.</li>
+        <li>Sessions run on the server. Remote Control lets me read and answer from my phone or the desktop app.</li>
+        <li>Most of my answers are a sentence, often dictated.</li>
+      </ul>
+      <div class="sim term live" style="height:232px;margin-bottom:28px"></div>
+    </div>
+    <div style="display:flex;align-items:flex-end">
+      <div class="rclink" aria-hidden="true"><span>Remote Control</span><i></i></div>
+      <div>
+        <div class="phone"><div class="scr"><img class="slot" src="assets/remote-control.png" alt="">
+          <div class="hd">toy-qc-1 <i></i></div>
+          <div class="msgs" style="display:contents"></div>
+          <div class="inp">Reply…</div>
+        </div></div>
+        <p class="mock">Mock-up</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="3 · How I run it" data-stage="Stage 2" data-title="Stage 2: mission control">
+  <h2>Mission control: see every agent's state at a glance</h2>
+  <div class="cols wide-l grow">
+    <div>
+      <div class="win"><img class="slot" src="assets/herdr.png" alt="">
+        <div class="side">
+          <div class="sp">scrna-toy</div>
+          <div class="tab">#1 qc <span class="dot done"></span></div>
+          <div class="tab sel">#2 doublets <span class="dot waiting"></span></div>
+          <div class="tab">#3 integrate <span class="dot working"></span></div>
+          <div class="sp">another-repo</div>
+          <div class="tab">#40 docs <span class="dot working"></span></div>
+        </div>
+        <div class="main">
+          <span class="dim" style="color:var(--panel-muted)">scrna-toy › #2 doublets</span><br><br>
+          <span class="dot done"></span> Ran the doublet tests: 6 passed<br>
+          <span class="dot waiting"></span> Sample P07 has 18% predicted doublets;<br>&nbsp;&nbsp;the others have 4 to 7%.<br><br>
+          &nbsp;&nbsp;Waiting: threshold per sample,<br>&nbsp;&nbsp;or the default?
+        </div>
+      </div>
+      <div class="legend3"><span><span class="dot working"></span> working</span><span><span class="dot waiting"></span> waiting for me</span><span><span class="dot done"></span> done</span><span style="margin-left:auto">Mock-up of herdr</span></div>
+    </div>
+    <ul>
+      <li>A space per repo, a tab per task.</li>
+      <li>Agents keep running when the app is closed.</li>
+      <li>Reaches other machines over SSH, and has phone apps.</li>
+      <li>I only look at the amber ones.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-sec="3 · How I run it" data-stage="Stage 3" data-title="Stage 3: the orchestrator" data-sim="dispatch">
+  <h2>The orchestrator dispatches and tracks. It never implements.</h2>
+  <div class="cols wide-l grow">
+    <div>
+      <div class="orc sim">
+        <div class="node">Me</div><span class="arr both" aria-hidden="true"></span>
+        <div class="node o">Orchestrator<small>reads the board</small></div><span class="arr" aria-hidden="true"></span>
+        <div class="wk"><div class="node">toy-orc-1<span class="dot"></span>#1</div><div class="node">toy-orc-2<span class="dot"></span>#2</div><div class="node">toy-orc-3<span class="dot"></span>#3</div></div><span class="arr both" aria-hidden="true"></span>
+        <div class="node">GitHub<small>issues, PRs</small></div>
+      </div>
+      <ul style="margin-top:22px">
+        <li>One worker per ticket, each in its own worktree.</li>
+        <li>Usually 4 to 8 workers at once, on a mid-effort model.</li>
+        <li>Near 400k tokens, a worker writes a handoff and a fresh one continues.</li>
+      </ul>
+    </div>
+    <div class="file"><div class="fname">The setup is files</div><pre><b>kit/</b>               shareable
+  CHARTER.md       role, approvals
+  RULES.md         for every worker
+  BRIEF_TEMPLATE.md
+  HANDOFFS.md
+  board.py         edits the board
+<b>state/</b>             private
+  BOARD.md         a row per worker
+  LOCAL.md         my standing answers
+  DONE.md  logs/</pre></div>
+  </div>
+</section>
+
+<section class="slide" data-sec="3 · How I run it" data-stage="Stage 3" data-title="The board" data-sim="board">
+  <h2>The board: one row per worker, decisions numbered</h2>
+  <div class="sim board"></div>
+  <p class="note" style="margin-top:12px">A sweep prints only what changed. I answer a decision in a few characters. Step with <kbd aria-label="right arrow"><span class="arr"></span></kbd>.</p>
+</section>
+
+<section class="slide" data-sec="3 · How I run it" data-title="Decision gates">
+  <h2>Decision gates: where I stay in the loop</h2>
+  <div class="gates">
+    <div class="gs"><span class="p">Idea</span><div class="g none">.</div></div>
+    <div class="gs"><span class="p">Grill</span><div class="g">my answers</div></div>
+    <div class="gs"><span class="p">Spec</span><div class="g">I approve it</div></div>
+    <div class="gs"><span class="p">Tickets</span><div class="g none">.</div></div>
+    <div class="gs"><span class="p">Build</span><div class="g">pushes, cluster jobs</div></div>
+    <div class="gs"><span class="p">Review</span><div class="g">I read the PR</div></div>
+    <div class="gs"><span class="p">Merge</span><div class="g">a person merges</div></div>
+    <div class="gs"><span class="p">Results</span><div class="g">I interpret them</div></div>
+  </div>
+  <ul>
+    <li><b>Slow down at the gates.</b> Understand what happened before saying yes.</li>
+    <li><b>Batch your reviews.</b> Switching between agents is the real cost.</li>
+    <li><b>Never run more agents than you can review.</b></li>
+  </ul>
+</section>
+
+<section class="slide" data-sec="3 · How I run it" data-title="Review and evidence">
+  <h2>Review in layers, and every number traces to a script</h2>
+  <div class="cols grow">
+    <div class="layers">
+      <div class="layer"><div class="n">1</div><div><h3>Self-check</h3><p>The author checks its change against the coding standards.</p></div></div>
+      <div class="layer"><div class="n">2</div><div><h3>A fresh agent</h3><p>One that didn't write the code reviews it before every push.</p></div></div>
+      <div class="layer"><div class="n">3</div><div><h3>A bot, on request</h3><p>Runs on the cluster, so it can run the code on real data. A path map says what it may approve and what needs a person.</p></div></div>
+      <div class="layer" style="border-color:var(--gate)"><div class="n" style="color:var(--gate)">4</div><div><h3>A person</h3><p>Always for specs, decisions, standards and anything substantial.</p></div></div>
+    </div>
+    <div>
+      <div class="file"><div class="fname">Pull request #11</div><pre>After QC, 41,280 of 60,112 cells remain.
+
+Evidence: evidence/qc_counts_1.py</pre></div>
+      <p class="mid" style="margin-top:20px">Any number or conclusion in a pull request comes with the script that produced it. Rerun it, get the same number.</p>
+      <p class="small muted" style="margin-top:12px">Verification, human gates and reproducibility are what keep the science sound.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sec="3 · How I run it" data-title="Stretching usage">
+  <h2>Stretching usage</h2>
+  <div class="cols grow">
+    <ul>
+      <li>A fresh session per task.</li>
+      <li>The expensive model plans; cheaper workers execute.</li>
+      <li>Subagents for wide searches: you keep the answer, not the file dumps.</li>
+    </ul>
+    <ul>
+      <li>A lean entry file.</li>
+      <li>Disconnect tools you aren't using: each one costs context in every session.</li>
+      <li>Hand off before the session compacts.</li>
+      <li>The prompt cache stays warm for an hour, so re-reading context is cheap. Past the hour, the next turn pays full price for all of it.</li>
+    </ul>
+  </div>
+  <div class="status stl" style="margin-top:8px"><span class="cy">~/scrna-toy</span><span class="pu">[worktree-toy-orc-3]</span><span class="ye">[m2?1]</span> <span class="ye">[14:32]</span> <span class="k">│</span> <span class="bl">Opus</span> <span class="k">effort:</span><span class="ma">medium</span> <span class="k">ctx:</span><span class="gr">38%</span> <span class="k">5h-left:</span><span class="gr">61%</span></div>
+  <p class="note" style="margin-top:10px">My status line: the two numbers I watch are context used and how much of the 5-hour limit is left. Tip: a keep-warm plugin pings an idle session before its cache expires.</p>
+</section>
+
+<section class="slide" data-sec="3 · How I run it" data-title="Small things that help">
+  <h2>Small things that help</h2>
+  <div class="acts mocks">
+    <div class="blk"><h3>A status line</h3><p>Context used and limit left, always visible, so a handoff is a choice and not a surprise.</p>
+      <div class="term mk"><img class="slot" src="assets/status-line.png" alt="">
+        <div class="ln"><span class="k">toy-qc-1</span><br>QC done, 8 samples. Tests pass.</div>
+        <div class="sl stl"><span class="cy">~/scrna-toy</span><span class="pu">[toy-qc-1]</span><span class="ye">[m2?1]</span> <span class="ye">[14:32]</span> <span class="k">│</span><br><span class="bl">Opus</span> <span class="k">effort:</span><span class="ma">high</span> <span class="k">ctx:</span><span class="gr">72%</span> <span class="k">5h-left:</span><span class="gr">34%</span></div>
+      </div></div>
+    <div class="blk"><h3>Notifications</h3><p>A ping when an agent needs input, so I'm not watching terminals.</p>
+      <div class="notif mk"><img class="slot" src="assets/notification.png" alt="">
+        <div class="nh"><span><span class="dot waiting"></span>Claude Code</span><span>now</span></div>
+        <p><b>scrna-toy · #2 doublets</b><br>Claude is waiting for your input</p>
+      </div></div>
+    <div class="blk"><h3>Dictation</h3><p>Talking is faster than typing and gives the agent more context. Awkward in a shared office.</p>
+      <div class="term mk"><img class="slot" src="assets/dictation.png" alt="">
+        <div class="ln in">Per-sample threshold for P07, the default for the rest. P07 was overloaded, so its doublet rate is real. Keep the sample and note that in the handoff.</div>
+        <div class="sl"><span><span class="mic" aria-hidden="true"></span>OpenWhispr</span><span class="k">dictated</span></div>
+      </div></div>
+  </div>
+  <p class="note" style="margin-top:14px">Mock-ups, toy content.</p>
+</section>
+
+<section class="slide center" data-sec="3 · How I run it" data-title="The board is the state">
+  <p class="statement">The board is the state, not the session's memory.</p>
+  <p style="margin-top:30px;max-width:900px" class="muted">I can clear the orchestrator at any time and lose nothing. It is act 1, applied to itself.</p>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="slide" data-sec="Close" data-title="What I'm working on next">
+  <h2>What I'm working on next</h2>
+  <div class="acts mocks">
+    <div class="blk"><h3>Cross-agent work</h3><p>A second vendor's agent as an independent reviewer. No <span class="nb">lock-in:</span> the leader may change, and the principles carry over.</p>
+      <div class="dg dg-row">
+        <div class="node">Vendor A<small>writes</small></div><span class="arr" aria-hidden="true"></span>
+        <div class="node">PR</div><span class="arr back" aria-hidden="true"></span>
+        <div class="node">Vendor B<small>reviews</small></div>
+      </div></div>
+    <div class="blk"><h3>More orchestration</h3><p>An orchestrator per repo under a master, with mission control across machines.</p>
+      <div class="dg dg-tree">
+        <div class="node o">Master</div>
+        <svg viewBox="0 0 348 22" preserveAspectRatio="none" aria-hidden="true"><path d="M174 0V11M55 22V11H293V22M174 11V22"/></svg>
+        <div class="kids"><div class="node">scrna-toy<small>orchestrator</small></div><div class="node">repo B<small>orchestrator</small></div><div class="node">repo C<small>orchestrator</small></div></div>
+      </div></div>
+    <div class="blk"><h3>Easier human review</h3><p>Automate the boring parts. Report sites and dashboards to share; alone, a local server of rendered notebooks to click through.</p>
+      <div class="dg file">
+        <div class="fname">localhost:8000 · notebooks</div>
+        <div class="row"><span>01_qc.html</span><span class="ok">reviewed</span></div>
+        <div class="row"><span>02_doublets.html</span><span class="ok">reviewed</span></div>
+        <div class="row"><span>03_integration.html</span><span>to review</span></div>
+      </div></div>
+  </div>
+  <p style="margin-top:30px;max-width:1000px">These practices are older than agents: break the work down, write things down, review at the right moments. Agents make them cheap to follow.</p>
+</section>
+
+<section class="slide" data-sec="Close" data-title="Cheat sheet">
+  <h2>The talk on one page</h2>
+  <div class="cheat">
+    <div class="blk"><h3><img class="ic sm" src="assets/icons/cheat-loop.png" alt="">How agents work</h3><ul><li>Context is finite, and it's all the agent knows.</li><li>One task per session.</li><li>State on disk, not in the chat.</li></ul></div>
+    <div class="blk"><h3><img class="ic sm" src="assets/icons/cheat-tickets.png" alt="">Structure the work</h3><ul><li>Get interviewed before anything is built.</li><li>Small tickets with a check the agent can run.</li><li>A short entry file that points to the rest.</li></ul></div>
+    <div class="blk"><h3><img class="ic sm" src="assets/icons/cheat-ladder.png" alt="">Run it</h3><ul><li>Climb the ladder one rung at a time.</li><li>Hand off before the session compacts.</li><li>Never run more agents than you can review.</li></ul></div>
+    <div class="blk"><h3><img class="ic sm" src="assets/icons/cheat-science.png" alt="">Keep the science sound</h3><ul><li>Slow down at decision gates.</li><li>Review by something that didn't write it.</li><li>Every number traces to a script.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-sec="Close" data-title="Resources and your tricks">
+  <h2>Resources, and then: what works for you?</h2>
+  <div class="cols grow">
+    <ul class="links">
+      <li><a href="https://github.com/mattpocock/skills">Matt Pocock's skills</a> and his videos: grilling, specs, tickets, handoffs</li>
+      <li><a href="https://code.claude.com/docs">Claude Code documentation</a></li>
+      <li><a href="https://herdr.dev">herdr</a>: mission control for agents</li>
+      <li><a href="https://openwhispr.com">OpenWhispr</a>: dictation</li>
+      <li>My orchestrator kit: ask me</li>
+    </ul>
+    <div class="blk" style="align-self:center"><p class="ask">Everyone has their own way of working with these tools. What's yours?</p></div>
+  </div>
+</section>
+
+<div class="foot"><button id="secbtn" title="Menu (M)"></button><div class="dots" id="dots"></div><span><button id="prevb" title="Back" aria-label="Back"><span class="chev prev"></span></button><span id="count"></span><button id="nextb" title="Next" aria-label="Next"><span class="chev"></span></button></span></div>
+<div class="bar" id="bar"></div>
+<div class="menu" id="menu"></div>
+</div>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const stage = $('.stage');
+const slides = [...document.querySelectorAll('.slide')];
+const steps = slides.map(() => 0);
+let cur = 0;
+
+/* ---------- simulation A: the context meter ----------
+   The same panel on both context slides: narration line, first bar with a token scale, legend, then anything extra.
+   Sizes are in thousands of tokens against a 1M window. Every turn re-reads the whole context, so cost per turn follows the fill. */
+const CAT = {base:'System + tools', instr:'Instructions', req:'Request', files:'Files', out:'Output', talk:'Conversation', sum:'Summary', hand:'Handoff', sub:'Subagent answer'};
+const GRAPH = '<div class="mgraph"><svg viewBox="0 0 1000 122" preserveAspectRatio="none" aria-hidden="true">' +
+  '<path d="M0 18L200 18C450 20 700 70 1000 112" stroke="#4ade80"/><path d="M0 44L1000 92" stroke="#60a5fa"/><path d="M0 112L1000 8" stroke="#fbbf24"/></svg>' +
+  '<div class="gcover"></div><b style="top:2%;color:#4ade80">performance</b><b style="top:23%;color:#60a5fa">speed</b><b style="top:72%;color:#fbbf24">cost per turn</b></div>';
+function meter(el, cfg) {
+  const legend = `<div class="mlegend">${Object.keys(CAT).map(c => `<span><i class="c-${c}"></i>${CAT[c]}</span>`).join('')}</div>`;
+  const scale = '<div class="mscale"><em>smart zone</em>' + [0, 200, 400, 600, 800, 1000].map(k => `<i style="left:${k / 10}%">${k === 1000 ? '1M' : k ? k + 'k' : '0'}</i>`).join('') + '</div>';
+  el.innerHTML = '<div class="mlog"></div>' + cfg.bars.map((b, i) => (b.before || '') +
+    `<div class="mbar${b.mini ? ' mini' : ''}"><div class="mhead"><span>${b.name}</span><span class="mstats">` +
+    (b.plain || cfg.points ? '' : 'recall of early details<b class="mrec"></b><u>·</u>cost per turn<b class="mcost"></b><u>·</u>') + '<b class="mpct"></b></span></div>' +
+    `<div class="mwrap"><div class="mtrack">${b.segs.map(s => `<div class="seg c-${s.c}${s.k < 100 ? ' sm' : ''}"><span>${s.l}</span></div>`).join('')}<i class="scan"></i></div>${i === 0 ? scale + (cfg.points ? GRAPH : '') + '<div class="mzone"></div>' : ''}</div></div>` +
+    (i === 0 ? legend : '')).join('') +
+    (cfg.points ? `<ul class="mpts">${cfg.points.map(p => `<li data-from="${p.from}">${p.html}</li>`).join('')}</ul>` : '');
+  const bars = [...el.querySelectorAll('.mbar')];
+  return {
+    max: cfg.log.length - 1,
+    render(step) {
+      cfg.bars.forEach((b, i) => {
+        let total = 0;
+        const segEls = bars[i].querySelectorAll('.seg');
+        b.segs.forEach((s, j) => {
+          const on = step >= (s.from || 0) && (s.until == null || step < s.until);
+          segEls[j].style.width = on ? s.k / 10 + '%' : '0';
+          if (on) total += s.k;
+        });
+        const shown = step >= (b.from || 0), dim = b.dimAt != null && step >= b.dimAt;
+        bars[i].querySelector('.mpct').textContent = total + 'k of 1M tokens';
+        bars[i].classList.toggle('off', !shown);
+        bars[i].classList.toggle('dimmed', dim);
+        const r = bars[i].querySelector('.mrec');
+        if (r) {
+          const [txt, cls] = (b.recall && b.recall[step]) || ['sharp', ''];
+          r.textContent = txt; r.className = 'mrec ' + cls;
+          const x = Math.max(1, Math.round(total / 80)), c = bars[i].querySelector('.mcost');
+          c.textContent = x + '×'; c.className = 'mcost ' + (x >= 6 ? 'low' : x >= 4 ? 'mid' : '');
+        }
+        const scan = bars[i].querySelector('.scan');
+        scan.classList.remove('go'); scan.style.width = total / 10 + '%';
+        if (shown && !dim && !still) { void scan.offsetWidth; scan.classList.add('go'); }
+        if (i === 0 && cfg.points) $('.gcover', el).style.left = total / 10 + '%';
+      });
+      $('.mwrap', el).classList.toggle('zone', step >= (cfg.zoneFrom || 0));
+      el.querySelectorAll('.mpts li').forEach(li => li.classList.toggle('on', step >= +li.dataset.from));
+      $('.mlog', el).textContent = cfg.log[step];
+    }
+  };
+}
+
+/* ---------- simulation C: the orchestrator's board ---------- */
+function board(el) {
+  const R = (w, t, s, wait, next, chg) => ({w, t, s, wait, next, chg});
+  const S = [
+    {cmd:'/orchestrator', out:'read LOCAL.md, BOARD.md, CHARTER.md · sweep: nothing changed',
+     rows:[R('toy-orc-1','#1 QC','working','','build, test first'), R('toy-orc-2','#2 Doublets','working','','build, test first'), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')]},
+    {cmd:'sweep', out:'2 changes',
+     rows:[R('toy-orc-1','#1 QC','done','review','PR #11 open, bot requested',1), R('toy-orc-2','#2 Doublets','decision','me: D1','',1), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')],
+     dec:'<b>D1</b> · toy-orc-2 · P07 has 18% predicted doublets; the others have 4 to 7%.<br>&nbsp;&nbsp;a) remove with the default threshold&nbsp;&nbsp; b) set the threshold per sample&nbsp;&nbsp; c) flag P07 and stop'},
+    {cmd:'D1 b', out:'D1 → b · sent to toy-orc-2 · logged with today\'s date',
+     rows:[R('toy-orc-1','#1 QC','done','review','PR #11 open, bot requested'), R('toy-orc-2','#2 Doublets','working','','per-sample threshold',1), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')]},
+    {cmd:'sweep', out:'3 changes · #1 and #2 merged, rows retired · toy-orc-3 launched',
+     rows:[R('toy-orc-3','#3 Integrate','working','','build, test first',1), R('toy-orc-4','#4 Cluster','blocked','#3','launch when #3 merges',1)]}
+  ];
+  return {
+    max: S.length - 1,
+    render(step) {
+      const d = S[step];
+      el.innerHTML = `<div class="cmd">${d.cmd}</div><div class="out">${d.out}</div>` +
+        '<table><tr><th>Worker</th><th>Ticket</th><th>State</th><th>Waiting on</th><th>Next</th></tr>' +
+        d.rows.map(r => `<tr class="${r.chg ? 'chg' : ''}"><td>${r.w}</td><td>${r.t}</td><td class="s-${r.s}">${r.s}</td><td>${r.wait || '·'}</td><td>${r.next || '·'}</td></tr>`).join('') +
+        '</table>' + (d.dec ? `<div class="dec">${d.dec}</div>` : '<div class="out">No open decisions.</div>');
+    }
+  };
+}
+
+/* ---------- stepped scenes (slides 6, 21, 23) ----------
+   Each right-arrow plays one beat. Landing on a later step (going back, the menu, printing) shows the earlier beats already finished. */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let still = calm;
+function scene(setup, beats, auto) {
+  return el => {
+    let run = null, last = -1;
+    const slide = el.closest('.slide');
+    return {
+      max: auto ? 0 : beats.length - 1,
+      render(step) {
+        if (run) run.dead = true;
+        const me = run = {dead: false};
+        const animate = !still && (auto || step === 0 || step === last + 1);
+        last = step;
+        let c = setup(el, slide);
+        const t = {fast: true};
+        t.sleep = ms => new Promise((res, rej) => t.fast ? res() : setTimeout(() => me.dead || slides[cur] !== slide ? rej(0) : res(), ms));
+        t.type = async (node, text, ms = 24) => {
+          if (t.fast) { node.append(text); return; }
+          node.classList.add('caret');
+          for (const ch of text) { node.append(ch); await t.sleep(ms); }
+          node.classList.remove('caret');
+        };
+        (async () => {
+          if (auto) {   /* plays every beat by itself and starts over, until the slide is left */
+            t.fast = !animate;
+            for (;;) {
+              for (const b of beats) { await b(c, t); await t.sleep(700); }
+              if (t.fast) break;
+              await t.sleep(2800); c = setup(el, slide);
+            }
+          } else for (let k = 0; k <= step; k++) { t.fast = !(animate && k === step); await beats[k](c, t); }
+        })().catch(() => {});
+      }
+    };
+  };
+}
+const tl = (body, html, cls = '') => { const d = document.createElement('div'); d.className = 'tl ' + cls; d.innerHTML = html; body.append(d); body.scrollTop = body.scrollHeight; return d; };
+const termHTML = (ctx, left, effort) => '<div class="tb"></div><div class="sl stl"><span class="cy">~/scrna-toy</span><span class="pu">[toy-qc-1]</span> <span class="k">│</span> <span class="bl">Opus</span> ' +
+  (effort ? '<span class="k">effort:</span><span class="ma">high</span> ' : '') + `<span class="k">ctx:</span><span class="gr" data-ctx>${ctx}%</span> <span class="k">5h-left:</span><span class="gr">${left}%</span></div>`;
+const runTool = async (c, t, name, arg, res) => {
+  const l = tl(c.body, `<span class="dot working"></span> <span class="k">${name}</span> ${arg} `);
+  await t.sleep(600);
+  l.firstChild.className = 'dot done'; if (res) l.insertAdjacentHTML('beforeend', res);
+};
+
+/* loop slide: a prompt, the loop turns once per tool call, an answer, then the next prompt. Plays by itself and repeats. */
+const loopTurn = async (c, t, name, arg, res, ctx) => {
+  const hot = i => c.rects.forEach((r, j) => r.classList.toggle('hot', i === j));
+  hot(0); await t.sleep(280); hot(1); await t.sleep(280); hot(2);
+  await runTool(c, t, name, arg, res);
+  hot(3); c.ctx.textContent = ctx + '%'; await t.sleep(380); hot(-1);
+};
+const ask = async (c, t, text) => { c.you.classList.add('hot'); await t.type(tl(c.body, '', 'in'), text); await t.sleep(350); c.you.classList.remove('hot'); };
+const loopterm = scene((el, slide) => {
+  el.innerHTML = termHTML(9, 82, false);
+  const rects = [...slide.querySelectorAll('.loop rect:not(.you)')], you = slide.querySelector('.loop rect.you');
+  [...rects, you].forEach(r => r.classList.remove('hot'));
+  return {body: el.firstChild, ctx: el.querySelector('[data-ctx]'), rects, you};
+}, [
+  async (c, t) => { await ask(c, t, 'Run QC on the 8 toy samples'); },
+  async (c, t) => { await loopTurn(c, t, 'Read', 'config/qc.yaml', '', 12); await loopTurn(c, t, 'Bash', 'python src/qc.py --samples 8', '', 21); await loopTurn(c, t, 'Bash', 'pytest tests/test_qc.py', '<span class="ok">6 passed</span>', 25); },
+  async (c, t) => { await t.type(tl(c.body, ''), 'QC done. 41,280 of 60,112 cells remain.', 14); await t.sleep(900); },
+  async (c, t) => { await ask(c, t, 'Plot cells kept per sample'); },
+  async (c, t) => { await loopTurn(c, t, 'Read', 'results/qc.tsv', '', 28); await loopTurn(c, t, 'Write', 'figures/qc_kept.png', '', 31); },
+  async (c, t) => { await t.type(tl(c.body, ''), 'Saved figures/qc_kept.png.', 14); }
+], true);
+
+/* slide 21: the session waits in the terminal, the phone picks it up, the answer lands back in the same session */
+const ASK = 'QC is done for all 8 samples. Tests pass. Push the branch and open a pull request?';
+const remote = scene((el, slide) => {
+  el.innerHTML = termHTML(31, 78, true);
+  const c = {body: el.firstChild, link: slide.querySelector('.rclink'), phone: slide.querySelector('.phone')};
+  c.state = c.phone.querySelector('.hd i'); c.msgs = c.phone.querySelector('.msgs'); c.inp = c.phone.querySelector('.inp');
+  c.link.classList.remove('on'); c.phone.classList.add('off');
+  c.state.textContent = ''; c.msgs.innerHTML = ''; c.inp.textContent = 'Reply…'; c.inp.classList.remove('typing', 'caret');
+  c.bub = (cls, text) => c.msgs.insertAdjacentHTML('beforeend', `<div class="bub ${cls} pop">${text}</div>`);
+  return c;
+}, [
+  async (c, t) => { await t.type(tl(c.body, ''), ASK, 12); c.wait = tl(c.body, '<span class="dot waiting"></span> <span class="k">waiting for you</span>'); },
+  async (c, t) => { c.link.classList.add('on'); await t.sleep(500); c.phone.classList.remove('off'); c.state.textContent = 'waiting for you'; c.bub('ag', ASK); },
+  async (c, t) => {
+    c.inp.textContent = ''; c.inp.classList.add('typing');
+    await t.type(c.inp, 'Yes, and request the bot.', 45); await t.sleep(350);
+    c.inp.textContent = 'Reply…'; c.inp.classList.remove('typing'); c.bub('me', 'Yes, and request the bot.'); c.state.textContent = '';
+    await t.sleep(500); c.wait.remove(); tl(c.body, 'Yes, and request the bot.', 'in');
+  },
+  async (c, t) => {
+    await runTool(c, t, 'Bash', 'git push -u origin toy-qc-1'); await runTool(c, t, 'Bash', 'gh pr create');
+    await t.type(tl(c.body, ''), 'PR #11 is open. Review requested.', 14); c.bub('ag', 'PR #11 is open. Review requested.');
+  }
+]);
+
+/* slide 23: briefs go out, a pull request goes to GitHub, one decision comes back to me and its answer returns */
+const dispatch = scene(el => {
+  el.querySelectorAll('.pkt').forEach(p => p.remove());
+  const nodes = [...el.querySelectorAll('.node')];   /* document order: me, orchestrator, three workers, github */
+  const c = {el, me: nodes[0], o: nodes[1], w: nodes.slice(2, 5), gh: nodes[5], dots: [...el.querySelectorAll('.wk .dot')]};
+  c.dots.forEach(d => d.className = 'dot');
+  return c;
+}, (() => {
+  const send = async (c, t, from, to, text, cls = '') => {
+    if (t.fast) return;
+    const p = document.createElement('div'); p.className = 'pkt ' + cls; p.textContent = text; c.el.append(p);
+    const at = n => `translate(${n.offsetLeft + n.offsetWidth / 2}px,${n.offsetTop + n.offsetHeight / 2}px) translate(-50%,-50%)`;
+    await p.animate([{transform: at(from), opacity: 0}, {opacity: 1, offset: .15}, {opacity: 1, offset: .85}, {transform: at(to), opacity: 0}], {duration: 1000, easing: 'cubic-bezier(.4,0,.2,1)'}).finished;
+    p.remove();
+  };
+  return [
+    async () => {},
+    async (c, t) => {
+      await send(c, t, c.me, c.o, 'start');
+      await Promise.all(c.w.map(async (w, i) => { await t.sleep(i * 220); await send(c, t, c.o, w, 'brief'); c.dots[i].className = 'dot working'; }));
+    },
+    async (c, t) => {
+      await send(c, t, c.w[0], c.gh, 'PR #11'); c.dots[0].className = 'dot done'; await t.sleep(300);
+      c.dots[1].className = 'dot waiting';
+      await send(c, t, c.w[1], c.o, 'D1?', 'q'); await send(c, t, c.o, c.me, 'D1?', 'q');
+    },
+    async (c, t) => { await send(c, t, c.me, c.o, 'D1 b'); await send(c, t, c.o, c.w[1], 'b'); c.dots[1].className = 'dot working'; }
+  ];
+})());
+
+const session = until => [
+  {c:'base', l:'System + tools', k:20}, {c:'instr', l:'Instructions', k:5},
+  {c:'req', l:'Request', k:5, from:1, until}, {c:'files', l:'Files', k:45, from:1, until},
+  {c:'out', l:'Output', k:45, from:2, until}, {c:'talk', l:'Conversation', k:30, from:2, until},
+  {c:'files', l:'More files', k:100, from:3, until}, {c:'out', l:'More output', k:80, from:3, until},
+  {c:'out', l:'Failed attempts', k:230, from:4, until}, {c:'talk', l:'More conversation', k:240, from:5, until}];
+const SIMS = {
+  meter8: el => meter(el, {
+    zoneFrom: 6,
+    bars: [{name:'One session', segs: [...session(7), {c:'sum', l:'Summary', k:70, from:7}]}],
+    points: [
+      {from:2, html:'<b>Every turn re-reads the whole context.</b>'},
+      {from:3, html:'<b>Performance drops:</b> early details get missed.'},
+      {from:4, html:'<b>Each turn costs more</b> and takes longer.'},
+      {from:6, html:'<b style="color:#4ade80">Stay in the smart zone:</b> cheaper, faster, sharper.'},
+      {from:7, html:'<b>Compaction frees space</b> but drops detail.'}],
+    log: ['Before you type anything: system prompt, connected tools, project instructions.',
+          'Your request: "run QC on the 8 biopsies". It reads the loader and the config.',
+          'It runs QC and the whole log lands in context. You discuss thresholds.',
+          'A second task in the same session: "also fix the plotting bug".',
+          'Failed attempts, and their error output, stay in context.',
+          'An hour in: 800k tokens, re-read on every single turn.',
+          'Ideally most of the work happens in the first 200k: the smart zone.',
+          'The usual answer is compaction: the session is replaced by a summary of itself.']
+  }),
+  meter9: el => meter(el, {
+    bars: [
+      {name:'Session 1', dimAt:2, segs: session().map(s => ({...s, from:0})), recall: Array(4).fill(['thinning','low'])},
+      {name:'Session 2, fresh', from:2, mini:true,
+       before:'<div class="hand rev r1"><b>HANDOFF.md</b> &nbsp; Start here · What was built · Decided · Open points · Next steps</div>',
+       segs:[{c:'base',l:'System + tools',k:20,from:2},{c:'instr',l:'Instructions',k:5,from:2},{c:'hand',l:'Handoff',k:10,from:2},{c:'req',l:'Request',k:5,from:2},{c:'sub',l:'Answer',k:10,from:3}]},
+      {name:'Subagent: its own window, discarded when it finishes', from:3, mini:true, plain:true,
+       segs:[{c:'base',l:'System + tools',k:20,from:3},{c:'req',l:'Brief',k:5,from:3},{c:'files',l:'40 files read',k:300,from:3}]}],
+    log: ['800k tokens in, and the work is not finished.',
+          'Write a handoff: the agent puts the state in a file.',
+          'A fresh session reads the handoff: 40k tokens, back in the smart zone, cheap turns.',
+          'Or delegate: a subagent reads 40 files in its own window and returns only the answer.']
+  }),
+  board, loopterm, remote, dispatch
+};
+
+/* ---------- deck engine ---------- */
+slides.forEach(s => {
+  s._max = +(s.dataset.steps || 0);
+  const f = SIMS[s.dataset.sim];
+  if (f) { const c = f($('.sim', s)); s._max = c.max; s._render = c.render; }
+});
+function apply(i) {
+  const s = slides[i];
+  for (let k = 1; k <= s._max; k++) s.classList.toggle('ge' + k, steps[i] >= k);
+  if (s._render) s._render(steps[i]);
+}
+function foot() {
+  const s = slides[cur];
+  $('#secbtn').textContent = s.dataset.sec + (s.dataset.stage ? ' · ' + s.dataset.stage : '');
+  $('#count').textContent = ` ${cur + 1} / ${slides.length} `;
+  $('#bar').style.width = ((cur + 1) / slides.length * 100) + '%';
+  $('#dots').innerHTML = s._max ? Array.from({length: s._max + 1}, (_, k) => `<i class="${k <= steps[cur] ? 'd' : ''}"></i>`).join('') : '';
+  document.querySelectorAll('.menu a').forEach((a, i) => a.classList.toggle('cur', i === cur));
+}
+function go(i, atEnd) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach(x => x.classList.remove('out'));
+  const old = slides[cur];
+  old.classList.remove('on');
+  if (i !== cur && !still) { old.classList.add('out'); setTimeout(() => old.classList.remove('out'), 480); }
+  cur = i; steps[i] = atEnd ? slides[i]._max : 0;
+  apply(i); slides[i].classList.add('on'); foot();
+  history.replaceState(null, '', '#' + (i + 1));
+}
+function next() { if (steps[cur] < slides[cur]._max) { steps[cur]++; apply(cur); foot(); } else if (cur < slides.length - 1) go(cur + 1); }
+function prev() { if (steps[cur] > 0) { steps[cur]--; apply(cur); foot(); } else if (cur > 0) go(cur - 1, true); }
+
+/* menu */
+const menu = $('#menu');
+const secs = [...new Set(slides.map(s => s.dataset.sec))];
+menu.innerHTML = secs.map(sec => `<div><h4>${sec}</h4>` +
+  slides.map((s, i) => s.dataset.sec === sec ? `<a data-i="${i}"><b>${i + 1}</b>${s.dataset.title}</a>` : '').join('') + '</div>').join('');
+const toggleMenu = on => menu.classList.toggle('open', on);
+menu.addEventListener('click', e => { const a = e.target.closest('a'); if (a) go(+a.dataset.i); toggleMenu(false); });
+$('#secbtn').onclick = () => toggleMenu();
+$('#prevb').onclick = prev; $('#nextb').onclick = next;
+document.querySelectorAll('[data-go]').forEach(el => el.onclick = () => go(slides.findIndex(s => s.dataset.title === el.dataset.go)));
+
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === 'Escape') return toggleMenu(false);
+  if (k === 'm' || k === 'M') return toggleMenu();
+  if (menu.classList.contains('open')) return;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(slides.length - 1);
+  else if (k === 'r' || k === 'R') { steps[cur] = 0; apply(cur); foot(); }
+  else if (slides[cur] === ladderSlide && /^[0-6]$/.test(k)) setRung(+k);
+  else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+});
+
+/* slide 20: "you are here", set live from the survey. Click a rung or press 1 to 6; 0 clears. Kept across reloads. */
+const rungs = [...document.querySelectorAll('.ladder div')];
+const ladderSlide = rungs[0].closest('.slide');
+const youare = document.createElement('em');
+youare.className = 'youare';
+youare.innerHTML = '<i class="arr back" aria-hidden="true"></i>Most of us';
+function setRung(n) {
+  rungs.forEach((r, i) => r.classList.toggle('here', i === n - 1));
+  ladderSlide.classList.toggle('has-here', n > 0);
+  if (n > 0) rungs[n - 1].appendChild(youare); else youare.remove();
+  try { n > 0 ? localStorage.setItem('deck.rung', n) : localStorage.removeItem('deck.rung'); } catch (e) {}
+}
+rungs.forEach((r, i) => r.onclick = () => setRung(r.classList.contains('here') ? 0 : i + 1));
+try { setRung(+localStorage.getItem('deck.rung') || 0); } catch (e) {}
+
+/* optional real screenshots: drop a file into assets/ and it replaces the mock-up */
+document.querySelectorAll('img.slot').forEach(img => {
+  const ok = () => img.parentElement.classList.add('has-img');
+  if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok);
+});
+
+const fit = () => stage.style.setProperty('--s', Math.min(innerWidth / 1280, innerHeight / 720));
+addEventListener('resize', fit); fit();
+addEventListener('beforeprint', () => { still = true; slides.forEach((s, i) => { steps[i] = s._max; apply(i); }); });
+addEventListener('afterprint', () => { still = calm; });
+addEventListener('hashchange', () => { const n = +location.hash.slice(1); if (n && n - 1 !== cur) go(n - 1); });
+window.deck = {go, next, prev, slides};
+go((+location.hash.slice(1) || 1) - 1);
+})();
+</script>
+</body>
+</html>
