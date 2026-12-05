@@ -53,7 +53,7 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | Levels of automation | Once a workflow is comfortable and a step keeps repeating, automate that step: by hand, saved prompt, skill, hook, bot | Staircase with an icon on each step |
 | Shared versus personal | Shared: entry file, standards, glossary, PR template. Personal: orchestrator, skills, notes. First to cut | Two columns with icons |
 
-### Act 3: How I run it
+### Act 3: Orchestrating agents
 
 | Slide | What it says | Visual |
 |---|---|---|
