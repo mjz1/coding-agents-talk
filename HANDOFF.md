@@ -84,8 +84,10 @@ The owner has asked the agent session to run this on the day (Monday 7 Dec 2026)
 - `tools/poll.py`: the question list `Q` (headings, the form's option texts, short labels), the tally, and the slide generator. `tools/poll_watch.py`: the watcher. `tools/serve.py`: the server.
 - Do not use the OneDrive workbook (`Coding agents_ quick survey.xlsx`) for live results: it lagged 85 s with Excel for the web open and did not update at all with it closed.
 
+**Rehearsal.** `python3 -u tools/poll_watch.py --simulate 18 60` feeds made-up answers from 18 people over 60 seconds through the same path (the slide says "simulated"), holds for a minute, then restores the built-in slide. It touches nothing in Forms.
+
 **Before the survey is sent out (owner's yes needed for step 1).**
-1. Delete the test responses: four were submitted on 5 Dec. Forms, Responses, "...", Delete all responses. This cannot be undone, so confirm with the owner first, and never do it once real responses are in.
+1. Delete any test responses (the form was reset to 0 on 5 Dec; only needed if more tests are submitted). Forms, Responses, "...", Delete all responses. This cannot be undone, so confirm with the owner first, and never do it once real responses are in.
 2. Check the link answers: `python3 tools/poll.py "$(cat poll-link.txt)"` prints the count per question. A line starting `!` lists answers that match no option, meaning the form was reworded: fix the option text in `Q` in `tools/poll.py`. Then `git checkout src/slides/what-the-room-said.html` if this was only a check.
 3. If the form's questions or options are edited in Forms, `Q` must be edited to match (same order, same option wording), then step 2 again.
 

@@ -2,6 +2,7 @@
 """Keep "What the room said" live during the talk.
   tools/poll_watch.py                      reads the summary link saved in poll-link.txt (one line, not in git)
   tools/poll_watch.py <summary link URL>   Forms: Responses > ... > Share a summary link; answers show within a few seconds
+  tools/poll_watch.py --simulate [people, default 18] [seconds, default 60]   made-up answers arriving over time, to rehearse; touches nothing in Forms
   tools/poll_watch.py <Forms results .xlsx or .csv> [seconds between checks, default 2]   slow: OneDrive lags a minute or more
 Re-tallies the file (with tools/poll.py's logic) whenever it changes and writes poll-live.json next to deck.html.
 While that slide is on screen, the deck served by tools/serve.py fetches the JSON every few seconds and moves the bars.
@@ -52,7 +53,51 @@ def watch_web(url, every=3):
         out.unlink(missing_ok=True)
         print(f'{stamp()} stopped; removed {out.name}')
 
+def simulate(people=18, seconds=60):
+    """Made-up respondents arriving at random moments, through the same JSON the slide reads. The slide says "simulated"."""
+    import random
+    rnd = random.Random()
+    multi, ranked = {0, 6}, {7, 8}  # as in the form: questions 1 and 7 are choose-any, 8 and 9 are ranked (and optional)
+    lean = [[rnd.uniform(.3, 3) for _ in o] for _, o in Q]  # this room's leanings, so the charts are not flat
+    counts = [[0] * len(o) for _, o in Q]; pos = [[[] for _ in o] for _, o in Q]
+    def res():
+        out = []
+        for qi, (_, o) in enumerate(Q):
+            if qi in ranked:
+                k = len(o); ps = pos[qi]
+                out.append(('ranked · bar = points, number = average position', [sum(k - p + 1 for p in x) for x in ps], [f'{sum(x) / len(x):.1f}' if x else '' for x in ps]))
+            else:
+                out.append(('choose any' if qi in multi else '', counts[qi][:], [str(v) for v in counts[qi]]))
+        return out
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    print(f'{stamp()} simulating {people} people over {seconds:g}s -> {out.name}', flush=True)
+    try:
+        write(live(res(), 0, '0 responses · simulated'))
+        for n in range(1, people + 1):
+            time.sleep(rnd.expovariate(people / seconds))
+            for qi, (_, o) in enumerate(Q):
+                idx = list(range(len(o)))
+                if qi in ranked:
+                    if rnd.random() < .75:
+                        order = sorted(idx, key=lambda j: -lean[qi][j] * rnd.uniform(.4, 1.6))
+                        for place, j in enumerate(order): pos[qi][j].append(place + 1)
+                elif qi in multi:
+                    for j in set(rnd.choices(idx[:-1], lean[qi][:-1], k=rnd.randint(1, 3))): counts[qi][j] += 1
+                else:
+                    counts[qi][rnd.choices(idx, lean[qi])[0]] += 1
+            write(live(res(), n, f'{n} responses · simulated'))
+            print(f'{stamp()} {n} responses (+1)', flush=True)
+        print(f'{stamp()} everyone has answered; holding for 60s, then removing {out.name}', flush=True)
+        time.sleep(60)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        out.unlink(missing_ok=True)
+        print(f'{stamp()} stopped; removed {out.name}')
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == '--simulate':
+        return simulate(*(float(x) if '.' in x else int(x) for x in sys.argv[2:4]))
     link = root / 'poll-link.txt'
     arg = sys.argv[1] if len(sys.argv) > 1 else (link.read_text().strip() if link.exists() else '')
     if not arg: sys.exit(__doc__)
