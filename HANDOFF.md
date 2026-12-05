@@ -75,6 +75,8 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 
 ## On the day: live survey results
 
+**Measured 5 Dec: the OneDrive route is too slow for live use.** The workbook `Coding agents_ quick survey.xlsx` now exists in OneDrive and the real export parses with no `!` lines, but a response took about 85 s to reach the Mac with the workbook open in Excel for the web, and did not arrive in 5 minutes with it closed. The owner needs under about 15 s, so another data source is needed (candidate: the form's summary link; not yet examined, sharing it needs the owner's OK). The watcher and slide below work with any file that updates. Three test responses are in the form and need deleting before the survey goes out.
+
 The watcher re-tallies the Forms results workbook as OneDrive syncs it and writes `poll-live.json`; while "What the room said" is on screen the deck fetches that file every 3 seconds and the bars slide to the new values.
 
 Once, before the day (needs the owner, signed in to Forms):
