@@ -70,6 +70,41 @@ def tally(rows, unknown=None):
             out.append(('choose any' if many else '', c, [str(v) for v in c]))
     return out, len(body)
 
+def web(url, what='agg'):
+    """Read the form's summary link (Forms: Responses > ... > Share a summary link) without signing in.
+    what='form' gives the questions and their options, 'agg' the current counts (updates within seconds of a response)."""
+    import json, urllib.parse, urllib.request
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+    base = f"https://forms.cloud.microsoft/formapi/api/analysisForms('{q['id'][0]}')"
+    path = '/GetAggregateSurveyData' if what == 'agg' else '?$expand=questions($expand=choices)'
+    req = urllib.request.Request(base + path, headers={'AnalyzerToken': q['AnalyzerToken'][0], 'Accept': 'application/json'})
+    return json.load(urllib.request.urlopen(req, timeout=10))
+
+def tally_web(form, agg, unknown=None):
+    """The same result as tally(), from the summary link's data. Questions are taken in the form's order."""
+    import json
+    qs = sorted(form['questions'], key=lambda q: q['order'])
+    data = {v['columnPropertyName']: v for v in agg['value']}
+    n = next((v['summaryData']['count'] for v in agg['value'] if v['aggregationDataType'] == 'summaryData'), 0)
+    if len(qs) != len(Q): raise ValueError(f'the form has {len(qs)} questions, tools/poll.py lists {len(Q)}')
+    out = []
+    for (title, opts), fq in zip(Q, qs):
+        keys = [norm(a) for a, _ in opts]
+        d = data.get(fq['id'], {})
+        if fq['type'] == 'Question.Ranking':  # Borda points for the bar, average position as the number
+            name = {c['id']: norm(c['displayText']) for c in fq['choices']}
+            got = {name.get(r['id'], str(r['id'])): r['rankingCount'] for r in d.get('rankingData') or []}
+            pts = [sum((len(keys) - rc['rank'] + 1) * rc['count'] for rc in got.get(k, [])) for k in keys]
+            avg = [(sum(rc['rank'] * rc['count'] for rc in got.get(k, [])), sum(rc['count'] for rc in got.get(k, []))) for k in keys]
+            out.append(('ranked · bar = points, number = average position', pts, [f'{s / c:.1f}' if c else '' for s, c in avg]))
+        else:
+            got = {norm(c['id']): c['count'] for c in d.get('formChoiceData') or []}
+            c = [got.get(k, 0) for k in keys]
+            out.append(('choose any' if json.loads(fq.get('questionInfo') or '{}').get('ChoiceType') == 2 else '', c, [str(v) for v in c]))
+        odd = sorted(k for k in got if k not in keys)
+        if odd and unknown is not None: unknown[title] = odd
+    return out, n
+
 def bars(res):
     """Per question: (kind, [(label, bar width %, number shown, is top)])."""
     out = []
@@ -107,6 +142,8 @@ if __name__ == '__main__':
     unknown = {}
     if arg == '--demo':
         random.seed(4); counts = [('', c, [str(v) for v in c]) for c in ([random.randint(0, 9) for _ in o] for _, o in Q)]; n = 14; note = 'made-up numbers, layout check only'
+    elif arg.startswith('http'):
+        counts, n = tally_web(web(arg, 'form'), web(arg), unknown); note = f'{n} responses'
     elif arg:
         counts, n = tally(rows_of(Path(arg)), unknown); note = f'{n} responses'
     else:
