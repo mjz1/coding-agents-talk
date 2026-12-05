@@ -20,7 +20,7 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 |---|---|---|
 | Title | Using coding agents for computational biology. How they work, how to structure the work, and how to get the most out of them | Title with a row of icons (helix, clusters, terminal, agent) |
 | Quick survey | Nine quick, anonymous questions | Large QR code, typed link, the nine questions |
-| What the room said | Results of the survey, sent out earlier in the day. Written by `tools/poll.py <Forms export .xlsx or .csv>`; a placeholder until then | Nine small bar charts, top answer highlighted |
+| What the room said | Results of the survey, sent out earlier in the day. Written by `tools/poll.py <Forms export .xlsx or .csv>`; a placeholder until then. Updates live during the talk when `tools/poll_watch.py` runs (see HANDOFF, On the day) | Nine small bar charts, top answer highlighted; bars slide to new values as answers arrive |
 | What this is and isn't | Is: how to get the most out of agents and why, principles for any tool, Claude Code as the example, my daily setup as an example to adapt. Isn't: PHI, policy, safety; a ranking; prompt tricks | Two columns with icons |
 | Code is no longer the bottleneck | Decisions are. Time on methods and code shrinks; deciding, reviewing and understanding take over | Before/now bars on a share-of-time axis, then a head-as-bottleneck graphic: zeros and ones stream in, the fill rises and turns from amber to red, charts, documents and checks come out |
 | Why structure still matters | Agents produce more than you can keep up with. Option 1: slow down (read everything). Option 2: build structure (you can trust); the talk is the second | Two filling bars, two options, a box on the second |
@@ -80,7 +80,7 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 
 All nine are in for now; cut later.
 
-1. Main way you use AI for code: chat / editor autocomplete / agent in the editor / agent in the terminal / several agents in parallel / I don't
+1. Main way you use AI for code (choose any): chat / editor autocomplete / agent in the editor / agent in the terminal / agent in a desktop app / several agents in parallel / I don't
 2. How often do you use a coding agent: daily / weekly / rarely / never
 3. Have you run more than one agent at once: yes / no
 4. Could you explain what a context window is and what happens when it fills: yes / roughly / no

@@ -61,7 +61,7 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 
 ## Open points for the owner
 
-- **Survey results**: the survey goes out earlier in the day; "What the room said" (after "Quick survey") shows the results. It is a placeholder until `python3 tools/poll.py <Forms export .xlsx or .csv>` is run, then rebuild. The .xlsx reader is untested on a real Forms export (CSV path tested).
+- **Survey results**: "What the room said" (after "Quick survey") is written by `tools/poll.py` and can update live during the talk; see "On the day" below. The .xlsx reader is tested on a stdlib-built workbook in Forms' column layout, not yet on a real Forms export. The form was revised on 4 Dec (Q1 and Q7 choose any, Q1 gained "Agent in a desktop app", Q6 reworded, Q8 and Q9 ranked): `Q` in `tools/poll.py` has the new Q1 option, but the Q6 and other option wordings were not re-checked against the live form. `poll.py` and the watcher print `!` lines for answers that match no option; fix `Q` if any appear.
 - **Short URL** for the poll: needs a third-party shortener; the owner has not said whether to make one.
 - **Context window to handoff continuity**: the bar ends at 95k after compaction, then the next slide opens at 800k. Offered to end the context slide back at 800k; no answer yet.
 - **Act 3 name** "How I run it": the owner wants the talk less personal; not yet decided for this section.
@@ -72,6 +72,26 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - **"Handoffs live on disk"** is out of `order.txt` but its file is kept; delete it if the owner confirms.
 - **Timing**: 36 slides (up from 33) with many stepped reveals in 30-40 minutes is tight. "Shared versus personal" and "Small things that help" are the first to cut.
 - **PDF fallback**: print styles exist and are untested.
+
+## On the day: live survey results
+
+The watcher re-tallies the Forms results workbook as OneDrive syncs it and writes `poll-live.json`; while "What the room said" is on screen the deck fetches that file every 3 seconds and the bars slide to the new values.
+
+Once, before the day (needs the owner, signed in to Forms):
+1. In Forms, open the survey, Responses tab, **Open results in Excel**. This creates a workbook named after the form in OneDrive, which Forms keeps updating. On 5 Dec there was no such workbook in `~/Library/CloudStorage/OneDrive-MemorialSloanKetteringCancerCenter`.
+2. Find it locally: `ls -t ~/Library/CloudStorage/OneDrive-MemorialSloanKetteringCancerCenter/*.xlsx | head -3`. In Finder, right-click it and choose **Always Keep on This Device**, so it is not an online-only placeholder.
+3. Measure the lag: start the watcher (below), submit one response from a phone, note the time, and read the time on the watcher's next `N responses (+1)` line. Nobody has measured this yet. If nothing arrives after a few minutes, open the workbook in Excel for the web once (Forms may only push to it then) and measure again. Delete the test response in Forms afterwards.
+
+During the talk, two terminals in the deck folder:
+```
+python3 tools/poll_watch.py ~/Library/CloudStorage/OneDrive-MemorialSloanKetteringCancerCenter/<form name>.xlsx
+python3 tools/serve.py
+```
+Then open http://localhost:8765/deck.html. The watcher prints one line per change: time, response count, the leading answer per question. A `!` line means answers that match no option (a reworded option): the slide still runs, those answers are not counted.
+
+What the slide shows: with the watcher running, the subtitle reads "N responses · live". Without it (watcher stopped, workbook not syncing, or `deck.html` opened as a file) the slide keeps what was built in: "responses are added before the talk" with empty striped bars, or the numbers from the last `poll.py` bake. Nothing errors either way. Ctrl-C on the watcher deletes `poll-live.json`; a reload then shows the built-in state.
+
+Fallback: download the responses (Responses tab, Open results in Excel, or Download a copy), then `python3 tools/poll.py <file> && python3 tools/build.py` to bake the numbers in. Do this shortly before the talk anyway, so the built-in state is recent if live updating fails. Last resort (needs internet): open the form's summary link (Responses, Share a summary link) in a browser tab and reload it; it showed new responses within about 2 s when tested on 4 Dec.
 
 ## Suggested skills
 

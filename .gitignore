@@ -1,3 +1,5 @@
 .DS_Store
 .impeccable/
 __pycache__/
+poll-live.json
+poll-live.tmp

@@ -354,6 +354,40 @@ function setRung(n) {
 rungs.forEach((r, i) => r.onclick = () => setRung(r.classList.contains('here') ? 0 : i + 1));
 try { setRung(+localStorage.getItem('deck.rung') || 0); } catch (e) {}
 
+/* survey results: while "What the room said" is on screen, fetch poll-live.json (tools/poll_watch.py) every few seconds
+   and move the bars. Opened from file://, or no watcher, or anything odd: keep what was built in, silently. */
+const pollSlide = slides.find(s => s.dataset.title === 'What the room said');
+if (pollSlide && location.protocol.startsWith('http')) {
+  const cards = [...pollSlide.querySelectorAll('.pq')];
+  let last = '', tick = 0;
+  const show = d => {
+    if (!d || !Array.isArray(d.qs) || d.qs.length !== cards.length) return;
+    d.qs.forEach((q, i) => {
+      const rows = cards[i].querySelectorAll('.prow');
+      if (!q.w || q.w.length !== rows.length) return;
+      rows.forEach((r, j) => {
+        r.classList.toggle('top', !!q.top[j]);
+        r.querySelector('b').style.width = (+q.w[j] || 0) + '%';
+        r.querySelector('em').textContent = q.labs[j];
+      });
+      const h = cards[i].querySelector('h3');
+      let k = h.querySelector('small');
+      if (q.kind && !k) { k = document.createElement('small'); h.appendChild(k); }
+      if (k) q.kind ? k.textContent = q.kind : k.remove();
+    });
+    pollSlide.querySelector('.poll').classList.toggle('empty', !d.n);
+    pollSlide.querySelector('.pn').textContent = d.note;
+  };
+  setInterval(() => {
+    if (slides[cur] !== pollSlide) return (tick = 0);
+    if (tick++ % 3) return;  // on arrival, then every 3 s
+    fetch('poll-live.json', {cache: 'no-store'})
+      .then(r => r.status === 200 ? r.text() : '')
+      .then(t => { if (t && t !== last) { show(JSON.parse(t)); last = t; } })
+      .catch(() => {});
+  }, 1000);
+}
+
 /* optional real screenshots: drop a file into assets/ and it replaces the mock-up */
 document.querySelectorAll('img.slot').forEach(img => {
   const ok = () => img.parentElement.classList.add('has-img');
