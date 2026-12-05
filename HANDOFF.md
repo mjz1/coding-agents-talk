@@ -2,9 +2,9 @@
 
 ## Start here
 
-A 36-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed. The owner is reviewing it slide by slide and dictating notes; apply them. The opening (title to the three-acts menu) and act 1 (loop, context window, handoff or delegate, three rules) have been reworked in detail. Act 2, act 3 and the close have had icons added but no detailed review yet. Act 2 has been reviewed up to "Levels of automation": expect the next notes to start at "Shared versus personal".
+A 36-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed. The owner is reviewing it slide by slide and dictating notes; apply them. Reviewed in detail so far: the opening, act 1, and act 2 up to "Levels of automation". Not yet reviewed in detail: "Shared versus personal", all of act 3 ("The ladder" onwards) and the close. Expect the next notes to start around "Levels of automation" or "Shared versus personal", but the owner also goes back to earlier slides.
 
-Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLAUDE.md` has the build, check and preview commands.
+Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLAUDE.md` has the build, check and preview commands. `OUTLINE.md` has the content of every slide; `git log` has what changed in each round.
 
 ## How the owner works
 
@@ -13,6 +13,9 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - Wants brief replies: what changed per slide, then decisions needed.
 - Reviews in the browser pane while you work, so reload-dependent checks can race with their key presses. Pause animations with `getAnimations()` when you need a stable frame.
 - Default for spawned sessions: Opus 5.5 at medium effort.
+- Refers to slides by number while reviewing ("slide 17"). Resolve the number against `src/order.txt` at that moment, and answer by title.
+- Often asks for: stepped reveals, principles on the left with the example on the right (revealed on a press), larger text, content centred vertically, and the act 1 principles (scoped sessions, low context, independent review) repeated where they apply.
+- The Impeccable Stop hook fires after every turn. Agreed with the owner: do not run its launcher or save ignores; triage in one line, raise a finding only if it is new and real; one design pass over the whole deck at the end.
 
 ## Constraints
 
@@ -28,6 +31,9 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - Steps: a slide with `data-steps="n"` gets classes `ge1`..`gen` as the presenter advances; `.rev.r1`..`.r4` reveal on those. A slide with `data-sim` is driven by a simulation in `deck.js` (`meter`, `board`, and `scene` for stepped or auto-looping scenes).
 - Slide changes cross-fade: the old slide stays under the new one for half a second.
 - The menu's act links find their target by `data-title`.
+- `.stag` on a container makes its children arrive one after another when the slide opens. `.need` (and `.need.big`) is the labelled-rows list used for principles.
+- Checking in the pane: it is often hidden while the owner works elsewhere (`document.visibilityState` is "hidden"), and then transitions and animations freeze and screenshots are stale or blank. Inject `*{transition:none!important;animation:none!important}` to see final states, and say so when an animation could not be watched.
+- `tools/overflow.js` should also skip `.fog` (the fog layer is deliberately larger than its card); add it to the `closest(...)` list when running it.
 - Optional screenshot slots (`img.slot`) replace mock-ups if the file exists in `assets/`.
 
 ## State of the reworked slides
@@ -48,7 +54,10 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 
 - **Understanding → spec → tickets**: five presses. The dark "Vague prompt" box moves to the top left, is greyed and crossed out as grilling and the plan appear, then the question, tickets, dependencies, sessions.
 - **A ticket an agent can build**: principles on the left, the example issue appears on one press.
-- **Rest of act 2**, in order: Why GitHub, Recap (new), Set up the repo (new: tree, glossary, coding standards, decisions), The repo is the memory, No one right way (new: iterate on the workflow), Levels of automation, Shared versus personal. "Handoffs live on disk" was dropped from `order.txt` at the owner's request; its file is still in `src/slides/`.
+- **Why GitHub**: chain cards arrive one by one; press 1 shows who does each step (planning session with you, fresh build session, a different agent reviews, you merge) and marks the reviewer; press 2 the points and task board.
+- **Recap** (new): four steps arrive one by one; press 1 "Why this works" (low context, less to hold in your head, after the fog); press 2 the hard-decisions line and "Next".
+- **Set up the repo** (new): glossary, coding standards, decisions, folder structure on the left; one press shows an example tree and "these are just markdown files and pointers".
+- **The repo is the memory**: unchanged. **No one right way** (new): iterate on the workflow, with an example prompt and what comes back. **Levels of automation**: retitled "Then automate, but only what you do again and again".
 
 ## Open points for the owner
 
@@ -57,10 +66,12 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - **Keep-warm plugin** on "Stretching usage": the note says it "pings an idle session before its cache expires", which is a guess. Needs its real name and behaviour.
 - **Context window to handoff continuity**: the bar ends at 95k after compaction, then the next slide opens at 800k. Offered to end the context slide back at 800k; no answer yet.
 - **Act 3 name** "How I run it": the owner wants the talk less personal; not yet decided for this section.
-- **Human icon**: `human-3.png` (curly hair, glasses) was picked from four candidates in `nominees.html`; the owner has not confirmed the choice. It is only used on "Reach a shared understanding first" so far, though the owner wants it throughout.
+- **Human icon**: `assets/human.png` is `human-3.png` (curly hair, glasses), picked from four candidates in `nominees.html`; the owner has not confirmed the choice. Used on "Reach a shared understanding first", "Understanding → spec → tickets" and "Why GitHub". The owner wants a human icon throughout; act 3 diagrams (orchestrator, decision gates) do not have it yet.
 - **More icons**: title, levels of automation, decision gates, stretching usage and resources are still text-only. `nominees.html` shows every candidate generated so far.
-- **Impeccable Stop hook**: flags three known findings (the shrinking code segment, the blurred CLAUDE.md mock-up, the orange gate labels at 4.3:1 contrast). The first two are intentional; the third is the owner's call. Its launcher script has not been approved to run, so no ignores can be saved.
-- **Timing**: 36 slides with many stepped reveals in 30-40 minutes is tight. "Shared versus personal" and "Small things that help" are the first to cut.
+- **Orange gate labels** (`ready-for-human`, 4.3:1 contrast): the owner has not said whether to darken them.
+- **Hard decisions**: the owner raised that real analyses still involve hard decisions with no right answer and that the toy example is simple. It is one muted line on the recap for now; the owner was unsure whether it needs more.
+- **"Handoffs live on disk"** is out of `order.txt` but its file is kept; delete it if the owner confirms.
+- **Timing**: 36 slides (up from 33) with many stepped reveals in 30-40 minutes is tight. "Shared versus personal" and "Small things that help" are the first to cut.
 - **PDF fallback**: print styles exist and are untested.
 
 ## Suggested skills
