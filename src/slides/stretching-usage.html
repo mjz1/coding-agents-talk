@@ -1,0 +1,18 @@
+<section class="slide" data-sec="3 · How I run it" data-title="Stretching usage">
+  <h2>Stretching usage</h2>
+  <div class="cols grow">
+    <ul>
+      <li>A fresh session per task.</li>
+      <li>The expensive model plans; cheaper workers execute.</li>
+      <li>Subagents for wide searches: you keep the answer, not the file dumps.</li>
+    </ul>
+    <ul>
+      <li>A lean entry file.</li>
+      <li>Disconnect tools you aren't using: each one costs context in every session.</li>
+      <li>Hand off before the session compacts.</li>
+      <li>The prompt cache stays warm for an hour, so re-reading context is cheap. Past the hour, the next turn pays full price for all of it.</li>
+    </ul>
+  </div>
+  <div class="status stl" style="margin-top:8px"><span class="cy">~/scrna-toy</span><span class="pu">[worktree-toy-orc-3]</span><span class="ye">[m2?1]</span> <span class="ye">[14:32]</span> <span class="k">│</span> <span class="bl">Opus</span> <span class="k">effort:</span><span class="ma">medium</span> <span class="k">ctx:</span><span class="gr">38%</span> <span class="k">5h-left:</span><span class="gr">61%</span></div>
+  <p class="note" style="margin-top:10px">My status line: the two numbers I watch are context used and how much of the 5-hour limit is left. Tip: a keep-warm plugin pings an idle session before its cache expires.</p>
+</section>

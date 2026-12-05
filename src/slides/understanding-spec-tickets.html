@@ -1,0 +1,19 @@
+<section class="slide" data-sec="2 · Structuring the work" data-title="Understanding → spec → tickets" data-steps="3">
+  <h2>Understanding becomes a spec, the spec becomes tickets</h2>
+  <div class="split-sim">
+    <div class="mega prompt">Analyse this scRNA-seq dataset and find what differs between responders and <span class="nb">non-responders.</span></div>
+    <div class="flow">
+      <div class="col"><div class="tk"><b>#1</b>QC per sample<span class="st ready">ready</span><span class="ss">session 1</span></div></div><span class="arr" aria-hidden="true"></span>
+      <div class="col"><div class="tk"><b>#2</b>Doublets, ambient RNA<span class="st">blocked by #1</span><span class="ss">session 2</span></div></div><span class="arr" aria-hidden="true"></span>
+      <div class="col"><div class="tk"><b>#3</b>Normalize, integrate<span class="st">blocked by #2</span><span class="ss">session 3</span></div></div><span class="arr" aria-hidden="true"></span>
+      <div class="col"><div class="tk"><b>#4</b>Cluster<span class="st">blocked by #3</span><span class="ss">session 4</span></div></div><span class="arr" aria-hidden="true"></span>
+      <div class="col"><div class="tk"><b>#5</b>Annotate<span class="st">blocked by #4</span><span class="ss">session 5</span></div></div><span class="arr" aria-hidden="true"></span>
+      <div class="col">
+        <div class="tk par"><b>#6</b>Composition<span class="st">blocked by #5</span><span class="ss">session 6</span></div>
+        <div class="tk par"><b>#7</b>Differential expression<span class="st">blocked by #5</span><span class="ss">session 7</span></div>
+      </div><span class="arr" aria-hidden="true"></span>
+      <div class="col"><div class="tk"><b>#8</b>Figures<span class="st">blocked by #6, #7</span><span class="ss">session 8</span></div></div>
+    </div>
+  </div>
+  <p class="small muted">Each ticket is small enough for one session. Where tickets don't depend on each other, the sessions run in parallel.</p>
+</section>

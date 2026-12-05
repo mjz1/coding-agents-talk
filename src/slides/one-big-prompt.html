@@ -1,0 +1,18 @@
+<section class="slide" data-sec="2 · Structuring the work" data-title="One big prompt" data-steps="2">
+  <h2>One big prompt makes the agent guess</h2>
+  <div class="cols wide-r grow">
+    <div>
+      <div class="prompt">Analyse this scRNA-seq dataset and find what differs between responders and <span class="nb">non-responders.</span></div>
+      <p class="small muted" style="margin-top:14px">8 patients, tumour biopsies, 10x. scanpy and scVI.</p>
+      <p class="rev r2 mid" style="margin-top:28px"><b style="color:var(--gate)">Result:</b> 2,000 lines and 14 figures, with no way to tell which guesses were wrong.</p>
+    </div>
+    <ul class="guess">
+      <li><b>QC</b>One global cutoff for every sample?</li>
+      <li><b>Doublets and ambient RNA</b>Handled, or skipped?</li>
+      <li><b>Batch</b>Sample, patient or sequencing run?</li>
+      <li><b>Integration</b>Which method, which covariates?</li>
+      <li><b>Annotation</b>Which reference, at what resolution?</li>
+      <li><b>Comparison</b>Cells or patients as the unit?</li>
+    </ul>
+  </div>
+</section>

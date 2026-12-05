@@ -1,0 +1,28 @@
+<section class="slide" data-sec="3 · How I run it" data-stage="Stage 3" data-title="Stage 3: the orchestrator" data-sim="dispatch">
+  <h2>The orchestrator dispatches and tracks. It never implements.</h2>
+  <div class="cols wide-l grow">
+    <div>
+      <div class="orc sim">
+        <div class="node">Me</div><span class="arr both" aria-hidden="true"></span>
+        <div class="node o">Orchestrator<small>reads the board</small></div><span class="arr" aria-hidden="true"></span>
+        <div class="wk"><div class="node">toy-orc-1<span class="dot"></span>#1</div><div class="node">toy-orc-2<span class="dot"></span>#2</div><div class="node">toy-orc-3<span class="dot"></span>#3</div></div><span class="arr both" aria-hidden="true"></span>
+        <div class="node">GitHub<small>issues, PRs</small></div>
+      </div>
+      <ul style="margin-top:22px">
+        <li>One worker per ticket, each in its own worktree.</li>
+        <li>Usually 4 to 8 workers at once, on a mid-effort model.</li>
+        <li>Near 400k tokens, a worker writes a handoff and a fresh one continues.</li>
+      </ul>
+    </div>
+    <div class="file"><div class="fname">The setup is files</div><pre><b>kit/</b>               shareable
+  CHARTER.md       role, approvals
+  RULES.md         for every worker
+  BRIEF_TEMPLATE.md
+  HANDOFFS.md
+  board.py         edits the board
+<b>state/</b>             private
+  BOARD.md         a row per worker
+  LOCAL.md         my standing answers
+  DONE.md  logs/</pre></div>
+  </div>
+</section>

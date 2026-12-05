@@ -1,0 +1,336 @@
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const stage = $('.stage');
+const slides = [...document.querySelectorAll('.slide')];
+const steps = slides.map(() => 0);
+let cur = 0;
+
+/* ---------- simulation A: the context meter ----------
+   The same panel on both context slides: narration line, first bar with a token scale, legend, then anything extra.
+   Sizes are in thousands of tokens against a 1M window. Every turn re-reads the whole context, so cost per turn follows the fill. */
+const CAT = {base:'System + tools', instr:'Instructions', req:'Request', files:'Files', out:'Output', talk:'Conversation', sum:'Summary', hand:'Handoff', sub:'Subagent answer'};
+const GRAPH = '<div class="mgraph"><svg viewBox="0 0 1000 122" preserveAspectRatio="none" aria-hidden="true">' +
+  '<path d="M0 18L200 18C450 20 700 70 1000 112" stroke="#4ade80"/><path d="M0 44L1000 92" stroke="#60a5fa"/><path d="M0 112L1000 8" stroke="#fbbf24"/></svg>' +
+  '<div class="gcover"></div><b style="top:2%;color:#4ade80">performance</b><b style="top:23%;color:#60a5fa">speed</b><b style="top:72%;color:#fbbf24">cost per turn</b></div>';
+function meter(el, cfg) {
+  const legend = `<div class="mlegend">${Object.keys(CAT).map(c => `<span><i class="c-${c}"></i>${CAT[c]}</span>`).join('')}</div>`;
+  const scale = '<div class="mscale"><em>smart zone</em>' + [0, 200, 400, 600, 800, 1000].map(k => `<i style="left:${k / 10}%">${k === 1000 ? '1M' : k ? k + 'k' : '0'}</i>`).join('') + '</div>';
+  el.innerHTML = '<div class="mlog"></div>' + cfg.bars.map((b, i) => (b.before || '') +
+    `<div class="mbar${b.mini ? ' mini' : ''}"><div class="mhead"><span>${b.name}</span><span class="mstats">` +
+    (b.plain || cfg.points ? '' : 'recall of early details<b class="mrec"></b><u>·</u>cost per turn<b class="mcost"></b><u>·</u>') + '<b class="mpct"></b></span></div>' +
+    `<div class="mwrap"><div class="mtrack">${b.segs.map(s => `<div class="seg c-${s.c}${s.k < 100 ? ' sm' : ''}"><span>${s.l}</span></div>`).join('')}<i class="scan"></i></div>${i === 0 ? scale + (cfg.points ? GRAPH : '') + '<div class="mzone"></div>' : ''}</div></div>` +
+    (i === 0 ? legend : '')).join('') +
+    (cfg.points ? `<ul class="mpts">${cfg.points.map(p => `<li data-from="${p.from}">${p.html}</li>`).join('')}</ul>` : '');
+  const bars = [...el.querySelectorAll('.mbar')];
+  return {
+    max: cfg.log.length - 1,
+    render(step) {
+      cfg.bars.forEach((b, i) => {
+        let total = 0;
+        const segEls = bars[i].querySelectorAll('.seg');
+        b.segs.forEach((s, j) => {
+          const on = step >= (s.from || 0) && (s.until == null || step < s.until);
+          segEls[j].style.width = on ? s.k / 10 + '%' : '0';
+          if (on) total += s.k;
+        });
+        const shown = step >= (b.from || 0), dim = b.dimAt != null && step >= b.dimAt;
+        bars[i].querySelector('.mpct').textContent = total + 'k of 1M tokens';
+        bars[i].classList.toggle('off', !shown);
+        bars[i].classList.toggle('dimmed', dim);
+        const r = bars[i].querySelector('.mrec');
+        if (r) {
+          const [txt, cls] = (b.recall && b.recall[step]) || ['sharp', ''];
+          r.textContent = txt; r.className = 'mrec ' + cls;
+          const x = Math.max(1, Math.round(total / 80)), c = bars[i].querySelector('.mcost');
+          c.textContent = x + '×'; c.className = 'mcost ' + (x >= 6 ? 'low' : x >= 4 ? 'mid' : '');
+        }
+        const scan = bars[i].querySelector('.scan');
+        scan.classList.remove('go'); scan.style.width = total / 10 + '%';
+        if (shown && !dim && !still) { void scan.offsetWidth; scan.classList.add('go'); }
+        if (i === 0 && cfg.points) $('.gcover', el).style.left = total / 10 + '%';
+      });
+      $('.mwrap', el).classList.toggle('zone', step >= (cfg.zoneFrom || 0));
+      el.querySelectorAll('.mpts li').forEach(li => li.classList.toggle('on', step >= +li.dataset.from));
+      $('.mlog', el).textContent = cfg.log[step];
+    }
+  };
+}
+
+/* ---------- simulation C: the orchestrator's board ---------- */
+function board(el) {
+  const R = (w, t, s, wait, next, chg) => ({w, t, s, wait, next, chg});
+  const S = [
+    {cmd:'/orchestrator', out:'read LOCAL.md, BOARD.md, CHARTER.md · sweep: nothing changed',
+     rows:[R('toy-orc-1','#1 QC','working','','build, test first'), R('toy-orc-2','#2 Doublets','working','','build, test first'), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')]},
+    {cmd:'sweep', out:'2 changes',
+     rows:[R('toy-orc-1','#1 QC','done','review','PR #11 open, bot requested',1), R('toy-orc-2','#2 Doublets','decision','me: D1','',1), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')],
+     dec:'<b>D1</b> · toy-orc-2 · P07 has 18% predicted doublets; the others have 4 to 7%.<br>&nbsp;&nbsp;a) remove with the default threshold&nbsp;&nbsp; b) set the threshold per sample&nbsp;&nbsp; c) flag P07 and stop'},
+    {cmd:'D1 b', out:'D1 → b · sent to toy-orc-2 · logged with today\'s date',
+     rows:[R('toy-orc-1','#1 QC','done','review','PR #11 open, bot requested'), R('toy-orc-2','#2 Doublets','working','','per-sample threshold',1), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')]},
+    {cmd:'sweep', out:'3 changes · #1 and #2 merged, rows retired · toy-orc-3 launched',
+     rows:[R('toy-orc-3','#3 Integrate','working','','build, test first',1), R('toy-orc-4','#4 Cluster','blocked','#3','launch when #3 merges',1)]}
+  ];
+  return {
+    max: S.length - 1,
+    render(step) {
+      const d = S[step];
+      el.innerHTML = `<div class="cmd">${d.cmd}</div><div class="out">${d.out}</div>` +
+        '<table><tr><th>Worker</th><th>Ticket</th><th>State</th><th>Waiting on</th><th>Next</th></tr>' +
+        d.rows.map(r => `<tr class="${r.chg ? 'chg' : ''}"><td>${r.w}</td><td>${r.t}</td><td class="s-${r.s}">${r.s}</td><td>${r.wait || '·'}</td><td>${r.next || '·'}</td></tr>`).join('') +
+        '</table>' + (d.dec ? `<div class="dec">${d.dec}</div>` : '<div class="out">No open decisions.</div>');
+    }
+  };
+}
+
+/* ---------- stepped scenes (loop, session per ticket, orchestrator) ----------
+   Each right-arrow plays one beat. Landing on a later step (going back, the menu, printing) shows the earlier beats already finished. */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let still = calm;
+function scene(setup, beats, auto) {
+  return el => {
+    let run = null, last = -1;
+    const slide = el.closest('.slide');
+    return {
+      max: auto ? 0 : beats.length - 1,
+      render(step) {
+        if (run) run.dead = true;
+        const me = run = {dead: false};
+        const animate = !still && (auto || step === 0 || step === last + 1);
+        last = step;
+        let c = setup(el, slide);
+        const t = {fast: true};
+        t.sleep = ms => new Promise((res, rej) => t.fast ? res() : setTimeout(() => me.dead || slides[cur] !== slide ? rej(0) : res(), ms));
+        t.type = async (node, text, ms = 24) => {
+          if (t.fast) { node.append(text); return; }
+          node.classList.add('caret');
+          for (const ch of text) { node.append(ch); await t.sleep(ms); }
+          node.classList.remove('caret');
+        };
+        (async () => {
+          if (auto) {   /* plays every beat by itself and starts over, until the slide is left */
+            t.fast = !animate;
+            for (;;) {
+              for (const b of beats) { await b(c, t); await t.sleep(700); }
+              if (t.fast) break;
+              await t.sleep(2800); c = setup(el, slide);
+            }
+          } else for (let k = 0; k <= step; k++) { t.fast = !(animate && k === step); await beats[k](c, t); }
+        })().catch(() => {});
+      }
+    };
+  };
+}
+const tl = (body, html, cls = '') => { const d = document.createElement('div'); d.className = 'tl ' + cls; d.innerHTML = html; body.append(d); body.scrollTop = body.scrollHeight; return d; };
+const termHTML = (ctx, left, effort) => '<div class="tb"></div><div class="sl stl"><span class="cy">~/scrna-toy</span><span class="pu">[toy-qc-1]</span> <span class="k">│</span> <span class="bl">Opus</span> ' +
+  (effort ? '<span class="k">effort:</span><span class="ma">high</span> ' : '') + `<span class="k">ctx:</span><span class="gr" data-ctx>${ctx}%</span> <span class="k">5h-left:</span><span class="gr">${left}%</span></div>`;
+const runTool = async (c, t, name, arg, res) => {
+  const l = tl(c.body, `<span class="dot working"></span> <span class="k">${name}</span> ${arg} `);
+  await t.sleep(600);
+  l.firstChild.className = 'dot done'; if (res) l.insertAdjacentHTML('beforeend', res);
+};
+
+/* loop slide: a prompt, the loop turns once per tool call, an answer, then the next prompt. Plays by itself and repeats. */
+const loopTurn = async (c, t, name, arg, res, ctx) => {
+  const hot = i => c.rects.forEach((r, j) => r.classList.toggle('hot', i === j));
+  hot(0); await t.sleep(280); hot(1); await t.sleep(280); hot(2);
+  await runTool(c, t, name, arg, res);
+  hot(3); c.ctx.textContent = ctx + '%'; await t.sleep(380); hot(-1);
+};
+const ask = async (c, t, text) => { c.you.classList.add('hot'); await t.type(tl(c.body, '', 'in'), text); await t.sleep(350); c.you.classList.remove('hot'); };
+const loopterm = scene((el, slide) => {
+  el.innerHTML = termHTML(9, 82, false);
+  const rects = [...slide.querySelectorAll('.loop rect:not(.you)')], you = slide.querySelector('.loop rect.you');
+  [...rects, you].forEach(r => r.classList.remove('hot'));
+  return {body: el.firstChild, ctx: el.querySelector('[data-ctx]'), rects, you};
+}, [
+  async (c, t) => { await ask(c, t, 'Run QC on the 8 toy samples'); },
+  async (c, t) => { await loopTurn(c, t, 'Read', 'config/qc.yaml', '', 12); await loopTurn(c, t, 'Bash', 'python src/qc.py --samples 8', '', 21); await loopTurn(c, t, 'Bash', 'pytest tests/test_qc.py', '<span class="ok">6 passed</span>', 25); },
+  async (c, t) => { await t.type(tl(c.body, ''), 'QC done. 41,280 of 60,112 cells remain.', 14); await t.sleep(900); },
+  async (c, t) => { await ask(c, t, 'Plot cells kept per sample'); },
+  async (c, t) => { await loopTurn(c, t, 'Read', 'results/qc.tsv', '', 28); await loopTurn(c, t, 'Write', 'figures/qc_kept.png', '', 31); },
+  async (c, t) => { await t.type(tl(c.body, ''), 'Saved figures/qc_kept.png.', 14); }
+], true);
+
+/* session-per-ticket slide: the session waits in the terminal, the phone picks it up, the answer lands back in the same session */
+const ASK = 'QC is done for all 8 samples. Tests pass. Push the branch and open a pull request?';
+const remote = scene((el, slide) => {
+  el.innerHTML = termHTML(31, 78, true);
+  const c = {body: el.firstChild, link: slide.querySelector('.rclink'), phone: slide.querySelector('.phone')};
+  c.state = c.phone.querySelector('.hd i'); c.msgs = c.phone.querySelector('.msgs'); c.inp = c.phone.querySelector('.inp');
+  c.link.classList.remove('on'); c.phone.classList.add('off');
+  c.state.textContent = ''; c.msgs.innerHTML = ''; c.inp.textContent = 'Reply…'; c.inp.classList.remove('typing', 'caret');
+  c.bub = (cls, text) => c.msgs.insertAdjacentHTML('beforeend', `<div class="bub ${cls} pop">${text}</div>`);
+  return c;
+}, [
+  async (c, t) => { await t.type(tl(c.body, ''), ASK, 12); c.wait = tl(c.body, '<span class="dot waiting"></span> <span class="k">waiting for you</span>'); },
+  async (c, t) => { c.link.classList.add('on'); await t.sleep(500); c.phone.classList.remove('off'); c.state.textContent = 'waiting for you'; c.bub('ag', ASK); },
+  async (c, t) => {
+    c.inp.textContent = ''; c.inp.classList.add('typing');
+    await t.type(c.inp, 'Yes, and request the bot.', 45); await t.sleep(350);
+    c.inp.textContent = 'Reply…'; c.inp.classList.remove('typing'); c.bub('me', 'Yes, and request the bot.'); c.state.textContent = '';
+    await t.sleep(500); c.wait.remove(); tl(c.body, 'Yes, and request the bot.', 'in');
+  },
+  async (c, t) => {
+    await runTool(c, t, 'Bash', 'git push -u origin toy-qc-1'); await runTool(c, t, 'Bash', 'gh pr create');
+    await t.type(tl(c.body, ''), 'PR #11 is open. Review requested.', 14); c.bub('ag', 'PR #11 is open. Review requested.');
+  }
+]);
+
+/* orchestrator slide: briefs go out, a pull request goes to GitHub, one decision comes back to me and its answer returns */
+const dispatch = scene(el => {
+  el.querySelectorAll('.pkt').forEach(p => p.remove());
+  const nodes = [...el.querySelectorAll('.node')];   /* document order: me, orchestrator, three workers, github */
+  const c = {el, me: nodes[0], o: nodes[1], w: nodes.slice(2, 5), gh: nodes[5], dots: [...el.querySelectorAll('.wk .dot')]};
+  c.dots.forEach(d => d.className = 'dot');
+  return c;
+}, (() => {
+  const send = async (c, t, from, to, text, cls = '') => {
+    if (t.fast) return;
+    const p = document.createElement('div'); p.className = 'pkt ' + cls; p.textContent = text; c.el.append(p);
+    const at = n => `translate(${n.offsetLeft + n.offsetWidth / 2}px,${n.offsetTop + n.offsetHeight / 2}px) translate(-50%,-50%)`;
+    await p.animate([{transform: at(from), opacity: 0}, {opacity: 1, offset: .15}, {opacity: 1, offset: .85}, {transform: at(to), opacity: 0}], {duration: 1000, easing: 'cubic-bezier(.4,0,.2,1)'}).finished;
+    p.remove();
+  };
+  return [
+    async () => {},
+    async (c, t) => {
+      await send(c, t, c.me, c.o, 'start');
+      await Promise.all(c.w.map(async (w, i) => { await t.sleep(i * 220); await send(c, t, c.o, w, 'brief'); c.dots[i].className = 'dot working'; }));
+    },
+    async (c, t) => {
+      await send(c, t, c.w[0], c.gh, 'PR #11'); c.dots[0].className = 'dot done'; await t.sleep(300);
+      c.dots[1].className = 'dot waiting';
+      await send(c, t, c.w[1], c.o, 'D1?', 'q'); await send(c, t, c.o, c.me, 'D1?', 'q');
+    },
+    async (c, t) => { await send(c, t, c.me, c.o, 'D1 b'); await send(c, t, c.o, c.w[1], 'b'); c.dots[1].className = 'dot working'; }
+  ];
+})());
+
+const session = until => [
+  {c:'base', l:'System + tools', k:20}, {c:'instr', l:'Instructions', k:5},
+  {c:'req', l:'Request', k:5, from:1, until}, {c:'files', l:'Files', k:45, from:1, until},
+  {c:'out', l:'Output', k:45, from:2, until}, {c:'talk', l:'Conversation', k:30, from:2, until},
+  {c:'files', l:'More files', k:100, from:3, until}, {c:'out', l:'More output', k:80, from:3, until},
+  {c:'out', l:'Failed attempts', k:230, from:4, until}, {c:'talk', l:'More conversation', k:240, from:5, until}];
+const SIMS = {
+  meter8: el => meter(el, {
+    zoneFrom: 6,
+    bars: [{name:'One session', segs: [...session(7), {c:'sum', l:'Summary', k:70, from:7}]}],
+    points: [
+      {from:2, html:'<b>Every turn re-reads the whole context.</b>'},
+      {from:3, html:'<b>Performance drops:</b> early details get missed.'},
+      {from:4, html:'<b>Each turn costs more</b> and takes longer.'},
+      {from:6, html:'<b style="color:#4ade80">Stay in the smart zone:</b> cheaper, faster, sharper.'},
+      {from:7, html:'<b>Compaction frees space</b> but drops detail.'}],
+    log: ['Before you type anything: system prompt, connected tools, project instructions.',
+          'Your request: "run QC on the 8 biopsies". It reads the loader and the config.',
+          'It runs QC and the whole log lands in context. You discuss thresholds.',
+          'A second task in the same session: "also fix the plotting bug".',
+          'Failed attempts, and their error output, stay in context.',
+          'An hour in: 800k tokens, re-read on every single turn.',
+          'Ideally most of the work happens in the first 200k: the smart zone.',
+          'The usual answer is compaction: the session is replaced by a summary of itself.']
+  }),
+  meter9: el => meter(el, {
+    bars: [
+      {name:'Session 1', dimAt:2, segs: session().map(s => ({...s, from:0})), recall: Array(4).fill(['thinning','low'])},
+      {name:'Session 2, fresh', from:2, mini:true,
+       before:'<div class="hand rev r1"><b>HANDOFF.md</b> &nbsp; Start here · What was built · Decided · Open points · Next steps</div>',
+       segs:[{c:'base',l:'System + tools',k:20,from:2},{c:'instr',l:'Instructions',k:5,from:2},{c:'hand',l:'Handoff',k:10,from:2},{c:'req',l:'Request',k:5,from:2},{c:'sub',l:'Answer',k:10,from:3}]},
+      {name:'Subagent: its own window, discarded when it finishes', from:3, mini:true, plain:true,
+       segs:[{c:'base',l:'System + tools',k:20,from:3},{c:'req',l:'Brief',k:5,from:3},{c:'files',l:'40 files read',k:300,from:3}]}],
+    log: ['800k tokens in, and the work is not finished.',
+          'Write a handoff: the agent puts the state in a file.',
+          'A fresh session reads the handoff: 40k tokens, back in the smart zone, cheap turns.',
+          'Or delegate: a subagent reads 40 files in its own window and returns only the answer.']
+  }),
+  board, loopterm, remote, dispatch
+};
+
+/* ---------- deck engine ---------- */
+slides.forEach(s => {
+  s._max = +(s.dataset.steps || 0);
+  const f = SIMS[s.dataset.sim];
+  if (f) { const c = f($('.sim', s)); s._max = c.max; s._render = c.render; }
+});
+function apply(i) {
+  const s = slides[i];
+  for (let k = 1; k <= s._max; k++) s.classList.toggle('ge' + k, steps[i] >= k);
+  if (s._render) s._render(steps[i]);
+}
+function foot() {
+  const s = slides[cur];
+  $('#secbtn').textContent = s.dataset.sec + (s.dataset.stage ? ' · ' + s.dataset.stage : '');
+  $('#count').textContent = ` ${cur + 1} / ${slides.length} `;
+  $('#bar').style.width = ((cur + 1) / slides.length * 100) + '%';
+  $('#dots').innerHTML = s._max ? Array.from({length: s._max + 1}, (_, k) => `<i class="${k <= steps[cur] ? 'd' : ''}"></i>`).join('') : '';
+  document.querySelectorAll('.menu a').forEach((a, i) => a.classList.toggle('cur', i === cur));
+}
+function go(i, atEnd) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach(x => x.classList.remove('out'));
+  const old = slides[cur];
+  old.classList.remove('on');
+  if (i !== cur && !still) { old.classList.add('out'); setTimeout(() => old.classList.remove('out'), 480); }
+  cur = i; steps[i] = atEnd ? slides[i]._max : 0;
+  apply(i); slides[i].classList.add('on'); foot();
+  history.replaceState(null, '', '#' + (i + 1));
+}
+function next() { if (steps[cur] < slides[cur]._max) { steps[cur]++; apply(cur); foot(); } else if (cur < slides.length - 1) go(cur + 1); }
+function prev() { if (steps[cur] > 0) { steps[cur]--; apply(cur); foot(); } else if (cur > 0) go(cur - 1, true); }
+
+/* menu */
+const menu = $('#menu');
+const secs = [...new Set(slides.map(s => s.dataset.sec))];
+menu.innerHTML = secs.map(sec => `<div><h4>${sec}</h4>` +
+  slides.map((s, i) => s.dataset.sec === sec ? `<a data-i="${i}"><b>${i + 1}</b>${s.dataset.title}</a>` : '').join('') + '</div>').join('');
+const toggleMenu = on => menu.classList.toggle('open', on);
+menu.addEventListener('click', e => { const a = e.target.closest('a'); if (a) go(+a.dataset.i); toggleMenu(false); });
+$('#secbtn').onclick = () => toggleMenu();
+$('#prevb').onclick = prev; $('#nextb').onclick = next;
+document.querySelectorAll('[data-go]').forEach(el => el.onclick = () => go(slides.findIndex(s => s.dataset.title === el.dataset.go)));
+
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === 'Escape') return toggleMenu(false);
+  if (k === 'm' || k === 'M') return toggleMenu();
+  if (menu.classList.contains('open')) return;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(slides.length - 1);
+  else if (k === 'r' || k === 'R') { steps[cur] = 0; apply(cur); foot(); }
+  else if (slides[cur] === ladderSlide && /^[0-6]$/.test(k)) setRung(+k);
+  else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+});
+
+/* ladder slide: "you are here", set live from the survey. Click a rung or press 1 to 6; 0 clears. Kept across reloads. */
+const rungs = [...document.querySelectorAll('.ladder div')];
+const ladderSlide = rungs[0].closest('.slide');
+const youare = document.createElement('em');
+youare.className = 'youare';
+youare.innerHTML = '<i class="arr back" aria-hidden="true"></i>Most of us';
+function setRung(n) {
+  rungs.forEach((r, i) => r.classList.toggle('here', i === n - 1));
+  ladderSlide.classList.toggle('has-here', n > 0);
+  if (n > 0) rungs[n - 1].appendChild(youare); else youare.remove();
+  try { n > 0 ? localStorage.setItem('deck.rung', n) : localStorage.removeItem('deck.rung'); } catch (e) {}
+}
+rungs.forEach((r, i) => r.onclick = () => setRung(r.classList.contains('here') ? 0 : i + 1));
+try { setRung(+localStorage.getItem('deck.rung') || 0); } catch (e) {}
+
+/* optional real screenshots: drop a file into assets/ and it replaces the mock-up */
+document.querySelectorAll('img.slot').forEach(img => {
+  const ok = () => img.parentElement.classList.add('has-img');
+  if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok);
+});
+
+const fit = () => stage.style.setProperty('--s', Math.min(innerWidth / 1280, innerHeight / 720));
+addEventListener('resize', fit); fit();
+addEventListener('beforeprint', () => { still = true; slides.forEach((s, i) => { steps[i] = s._max; apply(i); }); });
+addEventListener('afterprint', () => { still = calm; });
+addEventListener('hashchange', () => { const n = +location.hash.slice(1); if (n && n - 1 !== cur) go(n - 1); });
+window.deck = {go, next, prev, slides};
+go((+location.hash.slice(1) || 1) - 1);
+})();

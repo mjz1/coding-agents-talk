@@ -1,0 +1,37 @@
+<section class="slide" data-sec="2 · Structuring the work" data-title="The repo is the memory">
+  <h2>The repo is the memory. Keep the entry file to pointers.</h2>
+  <div class="cols grow">
+    <div class="file"><div class="fname">AGENTS.md · 12 lines · loaded into every session</div><pre># scrna-toy
+Tumour biopsy scRNA-seq, 8 patients. scanpy + scVI.
+
+- Read GLOSSARY.md before using a term.
+- Decisions live in docs/decisions/. Say so
+  before overriding one.
+- Verify any claim about the data against
+  the data itself.
+- Check changes against CODING_STANDARDS.md.
+- Tasks are GitHub issues, one area label each.
+- Personal notes go in CLAUDE.local.md.</pre></div>
+    <div>
+      <div class="file bloat"><div class="fname">CLAUDE.md · 1,400 lines</div><pre>## Project overview
+This project analyses single cell data from tumour biopsies collected across
+several cohorts. The pipeline was originally written in 2023 and has been
+extended several times. Please make sure to always follow the conventions.
+## Conventions
+Always use snake_case. Never use camelCase. Always write docstrings. Always
+add type hints. Never commit to main. Always run the tests. Always check the
+output. Remember that the old loader is deprecated but still used in places.
+## History
+In March we changed the QC thresholds. In April we changed them back. In May
+we tried a different integration method. The results are in the old folder.
+## More conventions
+Use the new plotting helper. Do not use the old plotting helper except where
+the old plotting helper is still needed. See the notebook from last year.
+## Notes to self
+TODO check whether the doublet step still runs. TODO ask about the reference.
+## Even more conventions
+Prefer explicit over implicit. Prefer simple over complex. Prefer readable.</pre><div class="over">Loaded into every session.<br>Half of it stale.</div></div>
+      <p class="small muted" style="margin-top:12px">Detail lives in the glossary, decision records and coding standards, read only when needed.</p>
+    </div>
+  </div>
+</section>
