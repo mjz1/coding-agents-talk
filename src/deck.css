@@ -334,12 +334,11 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .pp span{display:block;font-size:var(--t-md);line-height:1.3}
 .pp img{height:30px;width:auto;vertical-align:-9px;margin-right:6px}
 .pipe>.pp.old{opacity:1;position:relative;z-index:1;transform-origin:0 0;transform:translate(257px,90px) scale(2.2);background:var(--panel);border-color:var(--panel);transition:transform .9s cubic-bezier(.5,0,.2,1),background .9s,border-color .9s}
-.pp.old b{opacity:0;color:var(--panel-muted);transition:opacity .5s .5s,color .9s}
+.pp.old b{color:var(--panel-muted);transition:color .9s}
 .ge2 .pp.old b{color:#fff}
 .pp.old span{font-family:var(--mono);font-size:13px;color:#fff;text-decoration:line-through;text-decoration-color:transparent;transition:color .9s,text-decoration-color .5s .2s}
 .ge1 .pipe>.pp.old{transform:none}
 .ge2 .pipe>.pp.old{background:#8b9099;border-color:#8b9099}
-.ge1 .pp.old b{opacity:1}
 .ge2 .pp.old span{color:#e6e8eb;text-decoration-color:#fff}
 .pp.now{border:2px solid var(--accent);box-shadow:0 0 0 4px #0e6f661f}
 .pp.now b{color:var(--accent)}
