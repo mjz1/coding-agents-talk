@@ -1,13 +1,12 @@
-<section class="slide" data-sec="2 · Structuring the work" data-title="Understanding → spec → tickets" data-steps="4">
+<section class="slide" data-sec="2 · Structuring the work" data-title="Understanding → spec → tickets" data-steps="5">
   <h2>The plan becomes tickets: vertical slices of work</h2>
   <div class="split-sim">
-    <div class="mega prompt">Analyse this scRNA-seq dataset and find what differs between responders and <span class="nb">non-responders.</span></div>
     <div class="pipe">
-      <div class="pp old"><b>Vague prompt</b><span>"Analyse this scRNA-seq dataset…"</span></div><span class="arr" aria-hidden="true"></span>
+      <div class="pp old"><b>Vague prompt</b><span>Analyse this scRNA-seq dataset and find what differs between responders and non-responders.</span></div><span class="arr" aria-hidden="true"></span>
       <div class="pp"><b>Grilling</b><span><img src="assets/human.png" alt=""><img src="assets/agent.png" alt="">5 questions answered</span></div><span class="arr" aria-hidden="true"></span>
       <div class="pp now"><b>Plan · docs/spec.md</b><span>QC per sample · batch = sample · patients by pseudobulk · min 30 cells · P07 flagged</span></div>
     </div>
-    <p class="how"><b>The plan says what to do. How does it get done?</b> <span class="rev r2">Cut it into vertical slices that individual sessions can pick up.</span></p>
+    <p class="how"><b>The plan says what to do. How does it get done?</b> <span class="rev r3">Cut it into vertical slices that individual sessions can pick up.</span></p>
     <div class="flow">
       <div class="col"><div class="tk"><b>#1</b>QC per sample<span class="st ready">ready</span><span class="ss">session 1</span></div></div><span class="arr" aria-hidden="true"></span>
       <div class="col"><div class="tk"><b>#2</b>Doublets, ambient RNA<span class="st">blocked by #1</span><span class="ss">session 2</span></div></div><span class="arr" aria-hidden="true"></span>
@@ -21,5 +20,5 @@
       <div class="col"><div class="tk"><b>#8</b>Figures<span class="st">blocked by #6, #7</span><span class="ss">session 8</span></div></div>
     </div>
   </div>
-  <p class="small muted rev r2">Each slice runs end to end (code, test, output) and is small enough for one session. Where slices don't depend on each other, the sessions run in parallel.</p>
+  <p class="small muted rev r3">Each slice runs end to end (code, test, output) and is small enough for one session. Where slices don't depend on each other, the sessions run in parallel.</p>
 </section>
