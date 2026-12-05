@@ -74,7 +74,7 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 
 ## Open points for the owner
 
-- **Survey results**: "What the room said" (after "Quick survey") is written by `tools/poll.py` and updates live from the form's summary link; see "On the day" below. Checked against the live form on 5 Dec: all nine questions and their options match `Q` in `tools/poll.py`.
+- **Survey results**: "What the room said" (after "Quick survey") is written by `tools/poll.py` and updates live from the form's summary link; see the runbook below. Checked against the live form on 5 Dec: all nine questions and their options match `Q` in `tools/poll.py`.
 - **Short URL** for the poll: needs a third-party shortener; the owner has not said whether to make one.
 - **Survey timing**: the owner plans to send the survey earlier in the day and also show it updating live. Not decided: when exactly it goes out, and whether "Quick survey" stays once it has.
 - **Context window to handoff continuity**: the bar ends at 95k after compaction, then the next slide opens at 800k. Offered to end the context slide back at 800k; no answer yet.
