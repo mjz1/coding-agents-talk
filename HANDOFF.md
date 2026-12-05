@@ -2,7 +2,7 @@
 
 ## Start here
 
-A 37-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed (state as of Saturday 5 Dec 2026, end of the second review session). The owner is reviewing it slide by slide and dictating notes; apply them.
+A 36-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed (state as of Saturday 5 Dec 2026, end of the second review session). The owner is reviewing it slide by slide and dictating notes; apply them.
 
 - Reviewed in detail: the opening, act 1, and act 2 up to "Levels of automation".
 - Not yet reviewed in detail: "Shared versus personal", all of act 3 ("The ladder" onwards) and the close. Expect the next notes there, but the owner also goes back to earlier slides.
@@ -74,18 +74,12 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 
 ## Open points for the owner
 
-- **Survey results**: "What the room said" (after "Quick survey") is written by `tools/poll.py` and updates live from the form's summary link; see the runbook below. Checked against the live form on 5 Dec: all nine questions and their options match `Q` in `tools/poll.py`.
-- **Short URL** for the poll: needs a third-party shortener; the owner has not said whether to make one.
-- **Survey timing**: the owner plans to send the survey earlier in the day and also show it updating live. Not decided: when exactly it goes out, and whether "Quick survey" stays once it has.
-- **Context window to handoff continuity**: the bar ends at 95k after compaction, then the next slide opens at 800k. Offered to end the context slide back at 800k; no answer yet.
-- **Act 3 name** "How I run it": the owner wants the talk less personal; not yet decided for this section.
-- **Human icon**: `assets/human.png` is `human-3.png` (curly hair, glasses), picked from four candidates in `nominees.html`; the owner has not confirmed the choice. Used on "Reach a shared understanding first", "Understanding → spec → tickets" and "Why GitHub". The owner wants a human icon throughout; act 3 diagrams (orchestrator, decision gates) do not have it yet.
-- **Icons**: title, levels of automation, decision gates (human icon at each gate), stretching usage and resources now have icons; the owner has not reviewed them. New class names must be checked against `deck.css` first (`.who` and `.pr` are taken).
-- **Orange gate labels** (`ready-for-human`, 4.3:1 contrast): the owner has not said whether to darken them.
-- **Hard decisions**: the owner raised that real analyses still involve hard decisions with no right answer and that the toy example is simple. It is one muted line on the recap for now; the owner was unsure whether it needs more.
-- **"Handoffs live on disk"** is out of `order.txt` but its file is kept; delete it if the owner confirms.
-- **Timing**: 37 slides (up from 33) with many stepped reveals in 30-40 minutes is tight. "Shared versus personal" and "Small things that help" are the first to cut.
-- **PDF fallback**: print styles exist and are untested.
+Decided in a grilling session on 5 Dec: survey sent by Slack on Monday morning (draft in `slack-draft.md`, not sent yet), "Quick survey" stays; no short URL; `--gate` orange darkened to #b04e0a (4.85:1); hard-decisions line on "Recap" stays as one line; "Handoffs live on disk" deleted; "Shared versus personal" cut from the order (file kept); "Small things that help" became "Tips and tricks" (status line, worktrees, skills, plugins and mods, herdr, dictation) before "Cheat sheet"; act 3 renamed "Orchestrating agents"; context-window ending and `human-3` icon confirmed.
+
+- **Public slides**: https://mjz1.github.io/coding-agents-talk/ (repo `mjz1/coding-agents-talk`, local checkout `../coding-agents-talk-site`). `tools/publish.sh "message"` copies `deck.html` (as `index.html`), `deck.pdf` and the referenced assets, and pushes. The link is on "Resources and your tricks".
+- **PDF**: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=deck.pdf "file://$PWD/deck.html"` gives 36 pages with final reveal states. Simulations print their first frame only ("A grilling session" and the phone on "Stage 1" are mostly empty). `deck.pdf` is not in git.
+- **Tips and tricks**: the owner wants to think about what else goes there.
+- **Timing**: 36 slides; next candidates to cut are not decided.
 
 ## Runbook: live survey results on the day
 
@@ -124,7 +118,7 @@ The owner has asked the agent session to run this on the day (Monday 7 Dec 2026)
 - Watcher prints `the form has N questions, tools/poll.py lists 9`: the form was changed; fix `Q`.
 - Last resort: open the summary link itself in a browser tab; it is Forms' own results page and updates within about 2 seconds.
 
-**After the talk.** Stop the watcher (Ctrl-C; it deletes `poll-live.json`) and the server. Optionally bake the final numbers in and commit.
+**After the talk.** Stop the watcher (Ctrl-C; it deletes `poll-live.json`) and the server. Close the form to new responses (owner said yes; the public slides link to it). Bake the final numbers in, build, regenerate `deck.pdf`, commit, then `tools/publish.sh "Final survey numbers"`.
 
 ## Suggested skills
 

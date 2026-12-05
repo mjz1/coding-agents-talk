@@ -1,6 +1,6 @@
 :root{
   --bg:#f7f5f0; --ink:#1a1d21; --muted:#5d646d; --line:#d9d4c9; --card:#fff;
-  --accent:#0e6f66; --gate:#c2570c; --panel:#12161b; --panel-2:#1b2129; --panel-ink:#d7dde4; --panel-muted:#7f8a96;
+  --accent:#0e6f66; --gate:#b04e0a; --panel:#12161b; --panel-2:#1b2129; --panel-ink:#d7dde4; --panel-muted:#7f8a96;
   --c-base:#64748b; --c-instr:#2dd4bf; --c-req:#fbbf24; --c-files:#60a5fa; --c-out:#a78bfa; --c-talk:#f472b6; --c-sum:#94a3b8; --c-hand:#4ade80;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -654,3 +654,15 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .pq{display:flex;flex-direction:column}
 .pq small{display:block;font-size:var(--t-mini);font-weight:400;color:var(--muted)}
 .prow b{transition:width .9s cubic-bezier(.16,1,.3,1),background-color .4s}
+
+/* tips and tricks */
+.tricks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:10px}
+.trick{display:flex;flex-direction:column;gap:14px}
+.trick .th{display:flex;gap:16px;align-items:flex-start}
+.trick .th .ic{width:56px;height:56px}
+.trick h3{font-size:var(--t-lead);margin:0 0 4px}
+.trick h3 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+.trick p{font-size:var(--t-md);line-height:1.35}
+.trick .term{margin-top:auto}
+.trick .term .ln{font-size:var(--t-xs);padding:10px 14px}
+.trick .term .sl.stl{font-size:var(--t-xs)}

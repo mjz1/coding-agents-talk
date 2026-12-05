@@ -51,7 +51,6 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | The repo is the memory | A short entry file of pointers beats a long one | Lean file next to a bloated one |
 | No one right way | Guidelines online are starting points; the setup is something to iterate on. Step out of the analysis and ask the agent to assess the workflow and propose changes that prevent repeated problems | Bullets, an example prompt and what comes back |
 | Levels of automation | Once a workflow is comfortable and a step keeps repeating, automate that step: by hand, saved prompt, skill, hook, bot | Staircase with an icon on each step |
-| Shared versus personal | Shared: entry file, standards, glossary, PR template. Personal: orchestrator, skills, notes. First to cut | Two columns with icons |
 
 ### Act 3: Orchestrating agents
 
@@ -65,7 +64,6 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | Decision gates | Where I stay in the loop. Slow down at gates, batch reviews, never run more agents than you can review | Workflow line with the human icon at each gate; three points with icons |
 | Review and evidence | Self-check, a fresh agent, a bot on request, a person. Every number traces to a script | Four layers and an evidence example |
 | Stretching usage | Fresh session per task, expensive model plans, subagents for wide searches, lean entry file, trim tools, hand off before compaction, the one-hour cache. Tips: the status line (context used, 5-hour limit left); Cache Tax mod, `/keepwarm 90m` before a break pings the idle session at 50 minutes, warns of the rewrite cost before a cold send, pings cost tokens | Two lists, a status line, two tips with icons |
-| Small things that help | Status line, notifications, dictation. First to cut | Three small mock-ups |
 | The board is the state | Not the session's memory; the orchestrator can be cleared at any time | One statement |
 
 ### Close
@@ -73,8 +71,9 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | Slide | What it says | Visual |
 |---|---|---|
 | What I'm working on next | A second vendor as reviewer, more orchestration, easier human review | Three small diagrams |
+| Tips and tricks | Status line, worktrees, skills, plugins and mods (Cache Tax), herdr, dictation; each linked, repeats of earlier tips collected in one place | 3×2 cards, icon and small mock-up each, arriving one by one |
 | Cheat sheet | The talk on one page | Four blocks with icons |
-| Resources and your tricks | Matt Pocock's skills, Claude Code docs, herdr, OpenWhispr, Cache Tax. Then: what works for you? | Links with icons |
+| Resources and your tricks | Matt Pocock's skills, Claude Code docs, herdr, OpenWhispr, Cache Tax, link to these slides (mjz1.github.io/coding-agents-talk). Then: what works for you? | Links with icons |
 
 ## Survey questions
 
@@ -95,3 +94,5 @@ Poll tool: Microsoft Forms in Present mode (fallback: Poll Everywhere free plan)
 ## Needed from Matthew
 
 - Optional: real screenshots for "Stage 1: a session per ticket" and "Stage 2: mission control".
+
+Out of the order (files kept): Shared versus personal (cut 5 Dec for time).

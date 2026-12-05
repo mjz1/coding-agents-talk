@@ -8,7 +8,7 @@
 <style>
 :root{
   --bg:#f7f5f0; --ink:#1a1d21; --muted:#5d646d; --line:#d9d4c9; --card:#fff;
-  --accent:#0e6f66; --gate:#c2570c; --panel:#12161b; --panel-2:#1b2129; --panel-ink:#d7dde4; --panel-muted:#7f8a96;
+  --accent:#0e6f66; --gate:#b04e0a; --panel:#12161b; --panel-2:#1b2129; --panel-ink:#d7dde4; --panel-muted:#7f8a96;
   --c-base:#64748b; --c-instr:#2dd4bf; --c-req:#fbbf24; --c-files:#60a5fa; --c-out:#a78bfa; --c-talk:#f472b6; --c-sum:#94a3b8; --c-hand:#4ade80;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -662,6 +662,18 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .pq{display:flex;flex-direction:column}
 .pq small{display:block;font-size:var(--t-mini);font-weight:400;color:var(--muted)}
 .prow b{transition:width .9s cubic-bezier(.16,1,.3,1),background-color .4s}
+
+/* tips and tricks */
+.tricks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:10px}
+.trick{display:flex;flex-direction:column;gap:14px}
+.trick .th{display:flex;gap:16px;align-items:flex-start}
+.trick .th .ic{width:56px;height:56px}
+.trick h3{font-size:var(--t-lead);margin:0 0 4px}
+.trick h3 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+.trick p{font-size:var(--t-md);line-height:1.35}
+.trick .term{margin-top:auto}
+.trick .term .ln{font-size:var(--t-xs);padding:10px 14px}
+.trick .term .sl.stl{font-size:var(--t-xs)}
 </style>
 </head>
 <body>
@@ -1095,16 +1107,6 @@ Prefer explicit over implicit. Prefer simple over complex. Prefer readable.</pre
   <p class="small" style="margin-top:18px"><b>Start by hand.</b> Once a workflow is comfortable and you notice yourself doing the same step over and over, move that step up a level. <span class="muted">Skills are personal: take them off the shelf when you need them, and build one only for something you repeat.</span></p>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="Shared versus personal">
-  <h2>Share the rules where everyone touches the same code. The rest is taste.</h2>
-  <div class="cols grow">
-    <div class="blk"><h3 style="color:var(--accent)"><img class="ic sm" src="assets/icons/share-shared.png" alt="">Shared by everyone, any tool</h3>
-      <ul><li>The entry file</li><li>Coding standards and glossary</li><li>Pull request template and labels</li><li>Evidence for every number</li></ul></div>
-    <div class="blk"><h3 style="color:var(--gate)"><img class="ic sm" src="assets/icons/share-personal.png" alt="">Personal</h3>
-      <ul><li>Your orchestrator, if you want one</li><li>Your skills and saved prompts</li><li>Branch naming, local notes</li><li>Which tool you use</li></ul></div>
-  </div>
-</section>
-
 <section class="slide" data-sec="3 · Orchestrating agents" data-title="The ladder">
   <h2>The ladder: same principles on every rung</h2>
   <div class="cols wide-l grow" style="align-items:center">
@@ -1280,28 +1282,6 @@ Evidence: evidence/qc_counts_1.py</pre></div>
   </div>
 </section>
 
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="Small things that help">
-  <h2>Small things that help</h2>
-  <div class="acts mocks">
-    <div class="blk"><h3>A status line</h3><p>Context used and limit left, always visible, so a handoff is a choice and not a surprise.</p>
-      <div class="term mk"><img class="slot" src="assets/status-line.png" alt="">
-        <div class="ln"><span class="k">toy-qc-1</span><br>QC done, 8 samples. Tests pass.</div>
-        <div class="sl stl"><span class="cy">~/scrna-toy</span><span class="pu">[toy-qc-1]</span><span class="ye">[m2?1]</span> <span class="ye">[14:32]</span> <span class="k">│</span><br><span class="bl">Opus</span> <span class="k">effort:</span><span class="ma">high</span> <span class="k">ctx:</span><span class="gr">72%</span> <span class="k">5h-left:</span><span class="gr">34%</span></div>
-      </div></div>
-    <div class="blk"><h3>Notifications</h3><p>A ping when an agent needs input, so I'm not watching terminals.</p>
-      <div class="notif mk"><img class="slot" src="assets/notification.png" alt="">
-        <div class="nh"><span><span class="dot waiting"></span>Claude Code</span><span>now</span></div>
-        <p><b>scrna-toy · #2 doublets</b><br>Claude is waiting for your input</p>
-      </div></div>
-    <div class="blk"><h3>Dictation</h3><p>Talking is faster than typing and gives the agent more context. Awkward in a shared office.</p>
-      <div class="term mk"><img class="slot" src="assets/dictation.png" alt="">
-        <div class="ln in">Per-sample threshold for P07, the default for the rest. P07 was overloaded, so its doublet rate is real. Keep the sample and note that in the handoff.</div>
-        <div class="sl"><span><span class="mic" aria-hidden="true"></span>OpenWhispr</span><span class="k">dictated</span></div>
-      </div></div>
-  </div>
-  <p class="note" style="margin-top:14px">Mock-ups, toy content.</p>
-</section>
-
 <section class="slide center" data-sec="3 · Orchestrating agents" data-title="The board is the state">
   <p class="statement">The board is the state, not the session's memory.</p>
   <p style="margin-top:30px;max-width:900px" class="muted">I can clear the orchestrator at any time and lose nothing. It is act 1, applied to itself.</p>
@@ -1333,6 +1313,37 @@ Evidence: evidence/qc_counts_1.py</pre></div>
   <p style="margin-top:30px;max-width:1000px">These practices are older than agents: break the work down, write things down, review at the right moments. Agents make them cheap to follow.</p>
 </section>
 
+<section class="slide" data-sec="Close" data-title="Tips and tricks">
+  <h2>Tips and tricks</h2>
+  <div class="tricks stag">
+    <div class="trick">
+      <div class="th"><img class="ic" src="assets/icons/usage-gauge.png" alt=""><div><h3><a href="https://code.claude.com/docs/en/statusline">Status line</a></h3><p>Context used and limit left, always visible.</p></div></div>
+      <div class="term"><div class="sl stl"><span class="pu">[toy-qc-1]</span> <span class="bl">Opus</span> <span class="k">ctx:</span><span class="gr">72%</span> <span class="k">5h-left:</span><span class="gr">34%</span></div></div>
+    </div>
+    <div class="trick">
+      <div class="th"><img class="ic" src="assets/icons/tips-worktree.png" alt=""><div><h3><a href="https://git-scm.com/docs/git-worktree">Worktrees</a></h3><p>One checkout per session, so parallel agents never edit the same files.</p></div></div>
+      <div class="term"><div class="ln"><span class="k">$</span> git worktree add ../toy-qc qc-1<br><span class="k">scrna-toy/ · toy-qc/ · toy-dbl/</span></div></div>
+    </div>
+    <div class="trick">
+      <div class="th"><img class="ic" src="assets/icons/res-skills.png" alt=""><div><h3><a href="https://github.com/mattpocock/skills">Skills</a></h3><p>A prompt you keep retyping, saved as a file the agent loads by name.</p></div></div>
+      <div class="term"><div class="ln"><span class="k">›</span> /grilling the doublet filter<br><span class="k">loaded .claude/skills/grilling/SKILL.md</span></div></div>
+    </div>
+    <div class="trick">
+      <div class="th"><img class="ic" src="assets/icons/tips-plugin.png" alt=""><div><h3><a href="https://code.claude.com/docs/en/plugins">Plugins and mods</a></h3><p>Small additions to Claude Code, such as <a href="https://github.com/karanb192/cache-tax">Cache Tax</a>.</p></div></div>
+      <div class="term"><div class="ln"><span class="k">›</span> /keepwarm 90m<br><span class="k">cache kept warm until 16:02</span></div></div>
+    </div>
+    <div class="trick">
+      <div class="th"><img class="ic" src="assets/icons/res-herdr.png" alt=""><div><h3><a href="https://herdr.dev">herdr</a></h3><p>Every agent's state at a glance: working, waiting, done.</p></div></div>
+      <div class="term"><div class="ln"><span class="dot done"></span> #1 qc<br><span class="dot waiting"></span> #2 doublets: waiting for you<br><span class="dot working"></span> #3 integrate</div></div>
+    </div>
+    <div class="trick">
+      <div class="th"><img class="ic" src="assets/icons/res-mic.png" alt=""><div><h3><a href="https://openwhispr.com">Dictation</a></h3><p>Faster than typing, and the agent gets more context.</p></div></div>
+      <div class="term"><div class="ln in">Per-sample threshold for P07, the default for the rest.</div></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">Mock-ups, toy content.</p>
+</section>
+
 <section class="slide" data-sec="Close" data-title="Cheat sheet">
   <h2>The talk on one page</h2>
   <div class="cheat">
@@ -1353,6 +1364,7 @@ Evidence: evidence/qc_counts_1.py</pre></div>
       <li><img class="ic sm" src="assets/icons/res-mic.png" alt=""><div><a href="https://openwhispr.com">OpenWhispr</a>: dictation</div></li>
       <li><img class="ic sm" src="assets/icons/usage-warm.png" alt=""><div><a href="https://github.com/karanb192/cache-tax">Cache Tax</a>: keeps the prompt cache warm</div></li>
       <li><img class="ic sm" src="assets/icons/res-kit.png" alt=""><div>My orchestrator kit: ask me</div></li>
+      <li><img class="ic sm" src="assets/icons/res-docs.png" alt=""><div>These slides: <a href="https://mjz1.github.io/coding-agents-talk/">mjz1.github.io/coding-agents-talk</a></div></li>
     </ul>
     <div class="blk" style="align-self:center"><img class="ic lg" src="assets/icons/res-talk.png" alt=""><p class="ask" style="margin-top:14px">Everyone has their own way of working with these tools. What's yours?</p></div>
   </div>

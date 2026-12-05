@@ -21,7 +21,6 @@ set-up-the-repo
 the-repo-is-the-memory
 no-one-right-way
 levels-of-automation
-shared-versus-personal
 the-ladder
 stage-1-a-session-per-ticket
 stage-2-mission-control
@@ -30,8 +29,8 @@ the-board
 decision-gates
 review-and-evidence
 stretching-usage
-small-things-that-help
 the-board-is-the-state
 what-im-working-on-next
+tips-and-tricks
 cheat-sheet
 resources-and-your-tricks
