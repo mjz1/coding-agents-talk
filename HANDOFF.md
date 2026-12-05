@@ -73,24 +73,42 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - **Timing**: 36 slides (up from 33) with many stepped reveals in 30-40 minutes is tight. "Shared versus personal" and "Small things that help" are the first to cut.
 - **PDF fallback**: print styles exist and are untested.
 
-## On the day: live survey results
+## Runbook: live survey results on the day
 
-The watcher polls the form's public summary link every 3 seconds and writes `poll-live.json`; while "What the room said" is on screen the deck fetches that file every 3 seconds, the bars move and the answers re-sort biggest first. Measured 5 Dec: a response showed in the watcher 1 second after submit.
+The owner has asked the agent session to run this on the day (Monday 7 Dec 2026). Everything needed is in this section; it was written on 5 Dec after an end-to-end test (a response reached the slide about 1 second after submit).
 
-During the talk, two terminals in the deck folder:
-```
-python3 tools/poll_watch.py
-python3 tools/serve.py
-```
-Then open http://localhost:8765/deck.html. The watcher reads the summary link from `poll-link.txt` (one line, not in git; get it again from Forms: Responses, "...", Share a summary link). It needs internet. It prints one line per change: time, response count, the leading answer per question. A `!` line means answers that match no option in `Q` in `tools/poll.py` (a reworded option): the slide still runs, those answers are not counted.
+**How it works.** The survey is a Microsoft Form (https://forms.cloud.microsoft/r/YVH4rtCybg, anonymous). Its public, read-only summary link exposes live counts without sign-in. `tools/poll_watch.py` polls that link every 3 seconds and writes `poll-live.json` in the deck folder. While "What the room said" is on screen, the deck (served over http by `tools/serve.py`, port 8765) fetches that file every 3 seconds, moves the bars and re-sorts answers biggest first. Opened as a file, or with no watcher, the slide shows what was baked in at build time.
 
-What the slide shows: with the watcher running, the subtitle reads "N responses · live". Without it (watcher stopped, no internet, or `deck.html` opened as a file) the slide keeps what was built in. Stopping the watcher deletes `poll-live.json`.
+**Pieces.**
+- `poll-link.txt` (deck folder, one line, not in git): the summary link. If it is missing, get it from Forms while signed in as the owner: open the form, Responses, "...", Share a summary link. The link must contain `AnalyzerToken=` and `id=`. Deleting that link in Forms (the bin icon) breaks the watcher.
+- `tools/poll.py`: the question list `Q` (headings, the form's option texts, short labels), the tally, and the slide generator. `tools/poll_watch.py`: the watcher. `tools/serve.py`: the server.
+- Do not use the OneDrive workbook (`Coding agents_ quick survey.xlsx`) for live results: it lagged 85 s with Excel for the web open and did not update at all with it closed.
 
-Fallback: shortly before the talk, bake the current numbers in with `python3 tools/poll.py "$(cat poll-link.txt)" && python3 tools/build.py`, so the built-in state is recent if live updating fails. `poll.py` and the watcher also still accept a Forms `.xlsx` or `.csv` export.
+**Before the survey is sent out (owner's yes needed for step 1).**
+1. Delete the test responses: four were submitted on 5 Dec. Forms, Responses, "...", Delete all responses. This cannot be undone, so confirm with the owner first, and never do it once real responses are in.
+2. Check the link answers: `python3 tools/poll.py "$(cat poll-link.txt)"` prints the count per question. A line starting `!` lists answers that match no option, meaning the form was reworded: fix the option text in `Q` in `tools/poll.py`. Then `git checkout src/slides/what-the-room-said.html` if this was only a check.
+3. If the form's questions or options are edited in Forms, `Q` must be edited to match (same order, same option wording), then step 2 again.
 
-Not for live use: the OneDrive workbook (`Coding agents_ quick survey.xlsx`). It took about 85 s to update with Excel for the web open and did not update in 5 minutes with it closed.
+**Shortly before the talk.**
+1. Bake the current numbers in, so the slide is recent even if live fails: `python3 tools/poll.py "$(cat poll-link.txt)" && python3 tools/build.py && python3 tools/check.py`. Commit.
+2. Start the server and the watcher. They must keep running for the whole talk, so start them where they will not be stopped when an agent turn or session ends: the owner's own Terminal, or the app's Terminal panel. In the deck folder:
+   ```
+   python3 tools/serve.py 8765
+   python3 -u tools/poll_watch.py
+   ```
+   If port 8765 is already taken by an older preview server, stop that one first (it may be running an older `serve.py`). `preview_start` name `deck` starts the same server but belongs to the agent session.
+3. The owner presents from http://localhost:8765/deck.html in their browser (F for fullscreen). Not from the `deck.html` file: live updates need http.
+4. Check: the watcher prints `N responses: ...` within a few seconds; go to "What the room said" and the subtitle reads "N responses · live". Then return to the title slide.
 
-Before the survey goes out: four test responses are in the form (5 Dec) and need deleting (Responses, "...", Delete all responses).
+**During the talk.** Nothing to do. Each change prints one watcher line (time, count, leading answer per question). The laptop needs internet.
+
+**If something fails.**
+- Subtitle does not say "live": the watcher is not running, or the deck was opened as a file. The slide still shows the baked-in numbers.
+- Watcher prints `request failed`: no internet, or the summary link was deleted. It keeps the last good result and retries. Re-create the link (see Pieces) and restart the watcher if needed.
+- Watcher prints `the form has N questions, tools/poll.py lists 9`: the form was changed; fix `Q`.
+- Last resort: open the summary link itself in a browser tab; it is Forms' own results page and updates within about 2 seconds.
+
+**After the talk.** Stop the watcher (Ctrl-C; it deletes `poll-live.json`) and the server. Optionally bake the final numbers in and commit.
 
 ## Suggested skills
 

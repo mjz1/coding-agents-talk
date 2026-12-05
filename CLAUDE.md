@@ -7,3 +7,4 @@
 - Generated images: read `tools/agy-image.sh` and `tools/cut.py` before calling Antigravity. Every candidate goes in `assets/nominees/`; run `python3 tools/nominees.py` after adding any.
 - `OUTLINE.md` is the slide-by-slide content record. Update its row when a slide's content changes.
 - Commit after each round of changes.
+- Live survey results on the day: follow "Runbook: live survey results on the day" in `HANDOFF.md`. `poll-link.txt` (not in git) holds the form's summary link.
