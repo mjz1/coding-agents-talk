@@ -2,14 +2,14 @@
 
 ## Start here
 
-A 36-slide HTML deck for a 30-40 minute lab meeting talk is built, working and committed (state as of Saturday 5 Dec 2026, end of the second review session). The owner is reviewing it slide by slide and dictating notes; apply them.
+A 35-slide HTML deck for a 30-40 minute lab meeting talk is built, working, committed and published (state as of Saturday 5 Dec 2026, end of the third review session). The owner is reviewing it slide by slide and dictating notes; apply them.
 
-- Reviewed in detail: the opening, act 1, and act 2 up to "Levels of automation".
-- Not yet reviewed in detail: "Shared versus personal", all of act 3 ("The ladder" onwards) and the close. Expect the next notes there, but the owner also goes back to earlier slides.
-- Done on 5 Dec outside the slide-by-slide review: icons on five slides, the bottleneck graphic rework, the new "What the room said" slide and the whole live survey pipeline. The owner has seen a simulation of the live slide and has not yet commented on the new icons.
+- Reviewed in detail: the opening, act 1, all of act 2 (through "No one right way") and the new act 3 opener "Why orchestrate".
+- **Next: review the rest of act 3 ("Orchestrating agents")**, reordered on 5 Dec but not yet reviewed in detail: The orchestrator, The board, The board is the state, Mission control, Decision gates, Review and evidence, Stretching usage. Then the close (The ladder, now "Where to start", What I'm working on next, Tips and tricks, Cheat sheet, Resources).
+- Owner's direction for act 3: motivation first (many sessions, rapid decisions and context switching make you the bottleneck), then the idea of an orchestrator, then mission control; Remote Control is a tip, not a stage. The owner wants a human icon in act 3 diagrams too (orchestrator, gates).
 - On the day the agent session runs the live survey: follow "Runbook: live survey results on the day" below.
 
-Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLAUDE.md` has the build, check and preview commands. `OUTLINE.md` has the content of every slide; `git log` has what changed in each round.
+Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLAUDE.md` has the build, check and preview commands. `OUTLINE.md` has the content of every slide; `git log` has what changed in each round. After each round also regenerate `deck.pdf` and run `tools/publish.sh "message"` (see Open points).
 
 ## How the owner works
 
@@ -77,9 +77,13 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 Decided in a grilling session on 5 Dec: survey sent by Slack on Monday morning (draft in `slack-draft.md`, not sent yet), "Quick survey" stays; no short URL; `--gate` orange darkened to #b04e0a (4.85:1); hard-decisions line on "Recap" stays as one line; "Handoffs live on disk" deleted; "Shared versus personal" cut from the order (file kept); "Small things that help" became "Tips and tricks" (status line, worktrees, skills, plugins and mods, herdr, dictation) before "Cheat sheet"; act 3 renamed "Orchestrating agents"; context-window ending and `human-3` icon confirmed.
 
 - **Public slides**: https://mjz1.github.io/coding-agents-talk/ (repo `mjz1/coding-agents-talk`, local checkout `../coding-agents-talk-site`). `tools/publish.sh "message"` copies `deck.html` (as `index.html`), `deck.pdf` and the referenced assets, and pushes. The link is on "Resources and your tricks".
-- **PDF**: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=deck.pdf "file://$PWD/deck.html"` gives 36 pages with final reveal states. Simulations print their first frame only ("A grilling session" and the phone on "Stage 1" are mostly empty). `deck.pdf` is not in git.
-- **Tips and tricks**: the owner wants to think about what else goes there.
-- **Timing**: 36 slides; next candidates to cut are not decided.
+- **PDF**: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=deck.pdf "file://$PWD/deck.html"` gives 36 pages with final reveal states. `deck.pdf` is not in git.
+- **Tips and tricks**: seven cards in four columns (status line, worktrees, skills, plugins and mods, herdr, Remote Control, dictation). The owner may add more.
+- **Timing**: 35 slides; next candidates to cut are not decided.
+- **Out of the order, files kept**: Shared versus personal, Levels of automation, Stage 1: a session per ticket (its Remote Control point moved to Tips and tricks). "A grilling session" sits after Resources as an appendix.
+- **Headings**: `h2` now uses the full width (`max-width:none`); every heading fits on one line. Keep new headings to about 50 characters at 42px.
+- **Patterns the owner liked on 5 Dec**: an object in the middle that builds one piece per press with callouts on alternating sides (`.tkt` grid on "A ticket an agent can build", reused as `.tkt.repo` on "Set up the repo"); callouts take no row height (`height:0` flex trick). Class names checked against `deck.css` first (`.bot` is the robot, `.top` was avoided).
+- **PDF**: simulations print only their first frame ("A grilling session" is mostly empty); the owner has not said whether that matters.
 
 ## Runbook: live survey results on the day
 

@@ -800,6 +800,12 @@ h2{max-width:none}
 .ge1 .you img{animation:youshake 3s 1.4s infinite}
 @keyframes youshake{0%,88%,100%{transform:none}90%{transform:rotate(-4deg)}94%{transform:rotate(4deg)}}
 .swarm-t{color:var(--muted)}
+/* tips: seven cards, four columns */
+.tricks{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 26px}
+.trick h3{font-size:var(--t-lg)}
+.trick p{font-size:var(--t-sm)}
+.trick .th .ic{width:46px;height:46px}
+.trick .term .ln,.trick .term .sl.stl{white-space:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -935,7 +941,7 @@ h2{max-width:none}
             <rect x="135" y="27" width="190" height="46" rx="10"/><rect x="285" y="177" width="190" height="46" rx="10"/><rect x="135" y="327" width="190" height="46" rx="10"/><rect x="-15" y="177" width="190" height="46" rx="10"/></svg></div></div>
       <div class="blk act rev r1" data-go="One big prompt"><div class="n">2</div><h3>Structuring the work</h3><p>Shared understanding, tickets, a repo that remembers, handoffs, automation.</p>
         <div class="pv" aria-hidden="true"><div class="pv-tk"><b>One big task</b><i>A</i><i>B</i><i>C</i><i>D</i></div><div class="pv-ag"><span><u></u><img class="bot" style="animation-delay:0.0s" src="assets/agent.png" alt=""></span><span><u></u><img class="bot" style="animation-delay:-0.4s" src="assets/agent.png" alt=""></span><span><u></u><img class="bot" style="animation-delay:-0.8s" src="assets/agent.png" alt=""></span><span><u></u><img class="bot" style="animation-delay:-1.2s" src="assets/agent.png" alt=""></span></div></div></div>
-      <div class="blk act rev r2" data-go="The ladder"><div class="n">3</div><h3>Orchestrating agents</h3><p>From one session per ticket to an orchestrator with a board.</p>
+      <div class="blk act rev r2" data-go="Why orchestrate"><div class="n">3</div><h3>Orchestrating agents</h3><p>An orchestrator, a board, and where you stay in the loop.</p>
         <div class="pv" aria-hidden="true"><div class="pv-tree"><span class="me"></span><u></u><b></b>
           <svg class="fan" viewBox="0 0 260 18" aria-hidden="true"><path d="M130 0V9M40 18V9H220V18M130 9V18"/></svg>
           <div class="nest"><div class="grp"><img class="bot" style="animation-delay:0.0s" src="assets/agent.png" alt=""><svg class="fan" viewBox="0 0 80 12" aria-hidden="true"><path d="M40 0V6M12 12V6H68V12M40 6V12"/></svg><div class="subs"><img class="bot sub" style="animation-delay:-0.0s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-0.61s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-1.22s" src="assets/agent.png" alt=""></div></div><div class="grp"><img class="bot" style="animation-delay:-0.5s" src="assets/agent.png" alt=""><svg class="fan" viewBox="0 0 80 12" aria-hidden="true"><path d="M40 0V6M12 12V6H68V12M40 6V12"/></svg><div class="subs"><img class="bot sub" style="animation-delay:-0.37s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-0.98s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-1.5899999999999999s" src="assets/agent.png" alt=""></div></div><div class="grp"><img class="bot" style="animation-delay:-1.0s" src="assets/agent.png" alt=""><svg class="fan" viewBox="0 0 80 12" aria-hidden="true"><path d="M40 0V6M12 12V6H68V12M40 6V12"/></svg><div class="subs"><img class="bot sub" style="animation-delay:-0.74s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-1.35s" src="assets/agent.png" alt=""><img class="bot sub" style="animation-delay:-1.96s" src="assets/agent.png" alt=""></div></div></div></div></div></div>
@@ -1217,7 +1223,7 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="Why orchestrate" data-steps="2">
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="Why orchestrate" data-steps="2">
   <h2>The work is structured. Now you are the bottleneck.</h2>
   <div class="vmid">
     <div class="keep stag">
@@ -1240,85 +1246,7 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
   </div>
 </section>
 
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="The ladder">
-  <h2>The ladder: same principles on every rung</h2>
-  <div class="cols wide-l grow" style="align-items:center">
-    <div>
-      <div class="ladder">
-        <div>Chat <span>1 conversation</span></div>
-        <div>Agent in the editor</div>
-        <div>Desktop app</div>
-        <div>Terminal</div>
-        <div>Parallel sessions</div>
-        <div>Orchestrator <span>4 to 8 agents</span></div>
-      </div>
-      <p class="note rung-hint" style="margin-top:16px">From the survey: click a rung, or press 1 to 6.</p>
-    </div>
-    <ul>
-      <li>Step up when the rung you're on feels comfortable.</li>
-      <li>Each step up means more agents, and more decisions per hour.</li>
-      <li>However you want to work is possible: the agent can set up the environment for you.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" data-sec="3 · Orchestrating agents" data-stage="Stage 1" data-title="Stage 1: a session per ticket" data-sim="remote">
-  <h2>A session per ticket, steered from wherever I am</h2>
-  <div class="cols wide-l grow" style="align-items:stretch">
-    <div style="display:flex;flex-direction:column;justify-content:space-between">
-      <ul>
-        <li>One ticket, one session, one worktree: its own copy of the repo on its own branch.</li>
-        <li>Sessions run on the server. Remote Control lets me read and answer from my phone or the desktop app.</li>
-        <li>Most of my answers are a sentence, often dictated.</li>
-      </ul>
-      <div class="sim term live" style="height:232px;margin-bottom:28px"></div>
-    </div>
-    <div style="display:flex;align-items:flex-end">
-      <div class="rclink" aria-hidden="true"><span>Remote Control</span><i></i></div>
-      <div>
-        <div class="phone"><div class="scr"><img class="slot" src="assets/remote-control.png" alt="">
-          <div class="hd">toy-qc-1 <i></i></div>
-          <div class="msgs" style="display:contents"></div>
-          <div class="inp">Reply…</div>
-        </div></div>
-        <p class="mock">Mock-up</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-sec="3 · Orchestrating agents" data-stage="Stage 2" data-title="Stage 2: mission control">
-  <h2>Mission control: see every agent's state at a glance</h2>
-  <div class="cols wide-l grow">
-    <div>
-      <div class="win"><img class="slot" src="assets/herdr.png" alt="">
-        <div class="side">
-          <div class="sp">scrna-toy</div>
-          <div class="tab">#1 qc <span class="dot done"></span></div>
-          <div class="tab sel">#2 doublets <span class="dot waiting"></span></div>
-          <div class="tab">#3 integrate <span class="dot working"></span></div>
-          <div class="sp">another-repo</div>
-          <div class="tab">#40 docs <span class="dot working"></span></div>
-        </div>
-        <div class="main">
-          <span class="dim" style="color:var(--panel-muted)">scrna-toy › #2 doublets</span><br><br>
-          <span class="dot done"></span> Ran the doublet tests: 6 passed<br>
-          <span class="dot waiting"></span> Sample P07 has 18% predicted doublets;<br>&nbsp;&nbsp;the others have 4 to 7%.<br><br>
-          &nbsp;&nbsp;Waiting: threshold per sample,<br>&nbsp;&nbsp;or the default?
-        </div>
-      </div>
-      <div class="legend3"><span><span class="dot working"></span> working</span><span><span class="dot waiting"></span> waiting for me</span><span><span class="dot done"></span> done</span><span style="margin-left:auto">Mock-up of herdr</span></div>
-    </div>
-    <ul>
-      <li>A space per repo, a tab per task.</li>
-      <li>Agents keep running when the app is closed.</li>
-      <li>Reaches other machines over SSH, and has phone apps.</li>
-      <li>I only look at the amber ones.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="slide" data-sec="3 · Orchestrating agents" data-stage="Stage 3" data-title="Stage 3: the orchestrator" data-sim="dispatch">
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="The orchestrator" data-sim="dispatch">
   <h2>The orchestrator assigns and tracks; it never codes</h2>
   <div class="cols wide-l grow">
     <div>
@@ -1347,10 +1275,46 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
   </div>
 </section>
 
-<section class="slide" data-sec="3 · Orchestrating agents" data-stage="Stage 3" data-title="The board" data-sim="board">
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="The board" data-sim="board">
   <h2>The board: one row per worker, decisions numbered</h2>
   <div class="sim board"></div>
   <p class="note" style="margin-top:12px">A sweep prints only what changed. I answer a decision in a few characters. Step with <kbd aria-label="right arrow"><span class="arr"></span></kbd>.</p>
+</section>
+
+<section class="slide center" data-sec="3 · Orchestrating agents" data-title="The board is the state">
+  <p class="statement">The board is the state, not the session's memory.</p>
+  <p style="margin-top:30px;max-width:900px" class="muted">I can clear the orchestrator at any time and lose nothing. It is act 1, applied to itself.</p>
+</section>
+
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="Mission control">
+  <h2>Mission control: see every agent's state at a glance</h2>
+  <div class="cols wide-l grow">
+    <div>
+      <div class="win"><img class="slot" src="assets/herdr.png" alt="">
+        <div class="side">
+          <div class="sp">scrna-toy</div>
+          <div class="tab">#1 qc <span class="dot done"></span></div>
+          <div class="tab sel">#2 doublets <span class="dot waiting"></span></div>
+          <div class="tab">#3 integrate <span class="dot working"></span></div>
+          <div class="sp">another-repo</div>
+          <div class="tab">#40 docs <span class="dot working"></span></div>
+        </div>
+        <div class="main">
+          <span class="dim" style="color:var(--panel-muted)">scrna-toy › #2 doublets</span><br><br>
+          <span class="dot done"></span> Ran the doublet tests: 6 passed<br>
+          <span class="dot waiting"></span> Sample P07 has 18% predicted doublets;<br>&nbsp;&nbsp;the others have 4 to 7%.<br><br>
+          &nbsp;&nbsp;Waiting: threshold per sample,<br>&nbsp;&nbsp;or the default?
+        </div>
+      </div>
+      <div class="legend3"><span><span class="dot working"></span> working</span><span><span class="dot waiting"></span> waiting for me</span><span><span class="dot done"></span> done</span><span style="margin-left:auto">Mock-up of herdr</span></div>
+    </div>
+    <ul>
+      <li>A space per repo, a tab per task.</li>
+      <li>Agents keep running when the app is closed.</li>
+      <li>Reaches other machines over SSH, and has phone apps.</li>
+      <li>I only look at the amber ones.</li>
+    </ul>
+  </div>
 </section>
 
 <section class="slide" data-sec="3 · Orchestrating agents" data-title="Decision gates">
@@ -1415,9 +1379,26 @@ Evidence: evidence/qc_counts_1.py</pre></div>
   </div>
 </section>
 
-<section class="slide center" data-sec="3 · Orchestrating agents" data-title="The board is the state">
-  <p class="statement">The board is the state, not the session's memory.</p>
-  <p style="margin-top:30px;max-width:900px" class="muted">I can clear the orchestrator at any time and lose nothing. It is act 1, applied to itself.</p>
+<section class="slide" data-sec="Close" data-title="The ladder">
+  <h2>Where to start: you don't need the top rung</h2>
+  <div class="cols wide-l grow" style="align-items:center">
+    <div>
+      <div class="ladder">
+        <div>Chat <span>1 conversation</span></div>
+        <div>Agent in the editor</div>
+        <div>Desktop app</div>
+        <div>Terminal</div>
+        <div>Parallel sessions</div>
+        <div>Orchestrator <span>4 to 8 agents</span></div>
+      </div>
+      <p class="note rung-hint" style="margin-top:16px">From the survey: click a rung, or press 1 to 6.</p>
+    </div>
+    <ul>
+      <li>Step up when the rung you're on feels comfortable.</li>
+      <li>Each step up means more agents, and more decisions per hour.</li>
+      <li>However you want to work is possible: the agent can set up the environment for you.</li>
+    </ul>
+  </div>
 </section>
 
 <section class="slide" data-sec="Close" data-title="What I'm working on next">
@@ -1469,6 +1450,10 @@ Evidence: evidence/qc_counts_1.py</pre></div>
     <div class="trick">
       <div class="th"><img class="ic" src="assets/icons/res-herdr.png" alt=""><div><h3><a href="https://herdr.dev">herdr</a></h3><p>Every agent's state at a glance: working, waiting, done.</p></div></div>
       <div class="term"><div class="ln"><span class="dot done"></span> #1 qc<br><span class="dot waiting"></span> #2 doublets: waiting for you<br><span class="dot working"></span> #3 integrate</div></div>
+    </div>
+    <div class="trick">
+      <div class="th"><img class="ic" src="assets/icons/tips-remote.png" alt=""><div><h3><a href="https://code.claude.com/docs">Remote Control</a></h3><p>Step away and still check in from your phone.</p></div></div>
+      <div class="term"><div class="ln"><span class="k">toy-qc-1 · waiting</span><br><span class="k">›</span> Per sample. Keep P07.</div></div>
     </div>
     <div class="trick">
       <div class="th"><img class="ic" src="assets/icons/res-mic.png" alt=""><div><h3><a href="https://openwhispr.com">Dictation</a></h3><p>Faster than typing, and the agent gets more context.</p></div></div>

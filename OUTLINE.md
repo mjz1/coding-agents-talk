@@ -49,28 +49,27 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | Set up the repo | Entry file (read at every start, points to the rest), glossary (shared language), coding standards (an agent can draft them), decisions (dated, with reasons), a predictable folder structure. Plain markdown and pointers: the agent gets what it needs, when it needs it | Repo tree in the middle like the ticket slide; AGENTS.md and its callout from the start, then one press each for glossary, coding standards, docs/decisions, folders, each with a callout on alternating sides; the closing line on the fifth press |
 | The repo is the memory | Keep the entry file brief: AGENTS.md is read at every start and only points to the rest. Examples of what each file holds: GLOSSARY.md (sample, responder, doublet: the same language for you and every session), CODING_STANDARDS.md (three rules; the independent reviewer checks against it), a dated decision record (decision, why, rejected) | AGENTS.md on the left; three presses each add one example file on the right and highlight its pointer line in AGENTS.md. The 1,400-line CLAUDE.md counter-example is gone |
 | No one right way | Find what works for you; many setups get similar results. What they share: manage the context window, a session for each task, structure and documents agents can follow so a fresh session picks up where you want. Then look for where it fails and fix the setup: example prompt and what comes back | Principles with act 1 icons on the left; one press shows the failure-finding prompt and its result |
-| Why orchestrate | Pause before act 3. Act 2 gave scoped tickets, a fresh session for each, a repo that remembers. Now you are the bottleneck: several sessions, in parallel or in sequence, each asking for a decision; switching is the cost, and the output problem from the start is back. Next: one place that tracks the work and asks only for decisions | Three chips; press 1: you beside five session bars (waiting ones in amber) sliding in; press 2: the "Next" line |
 
 ### Act 3: Orchestrating agents
 
 | Slide | What it says | Visual |
 |---|---|---|
-| The ladder | Chat to orchestrator; same principles on every rung | Ladder with a live "you are here" |
-| Stage 1: a session per ticket | One ticket, one session, one worktree; steered from phone or desktop | Terminal and phone mock-up |
-| Stage 2: mission control | herdr: a space per repo, a tab per task, working / waiting / done | herdr mock-up |
-| Stage 3: the orchestrator | It dispatches and tracks, never implements. Kit plus private state. 4 to 8 workers | Diagram with moving packets, folder tree |
+| Why orchestrate | Pause before act 3. Act 2 gave scoped tickets, a fresh session for each, a repo that remembers. Now you are the bottleneck: several sessions, in parallel or in sequence, each asking for a decision; switching is the cost, and the output problem from the start is back. Next: one place that tracks the work and asks only for decisions | Three chips; press 1: you beside five session bars (waiting ones in amber) sliding in; press 2: the "Next" line |
+| The orchestrator | It dispatches and tracks, never implements. Kit plus private state. 4 to 8 workers | Diagram with moving packets, folder tree |
 | The board | One row per worker, a sweep reports changes, numbered decisions | Board simulation |
+| The board is the state | Not the session's memory; the orchestrator can be cleared at any time | One statement |
+| Mission control | herdr: a space per repo, a tab per task, working / waiting / done | herdr mock-up |
 | Decision gates | Where I stay in the loop. Slow down at gates, batch reviews, never run more agents than you can review | Workflow line with the human icon at each gate; three points with icons |
 | Review and evidence | Self-check, a fresh agent, a bot on request, a person. Every number traces to a script | Four layers and an evidence example |
 | Stretching usage | Fresh session per task, expensive model plans, subagents for wide searches, lean entry file, trim tools, hand off before compaction, the one-hour cache. Tips: the status line (context used, 5-hour limit left); Cache Tax mod, `/keepwarm 90m` before a break pings the idle session at 50 minutes, warns of the rewrite cost before a cold send, pings cost tokens | Two lists, a status line, two tips with icons |
-| The board is the state | Not the session's memory; the orchestrator can be cleared at any time | One statement |
 
 ### Close
 
 | Slide | What it says | Visual |
 |---|---|---|
+| The ladder | Heading "Where to start: you don't need the top rung". Chat to orchestrator; same principles on every rung | Ladder with a live "you are here" |
 | What I'm working on next | A second vendor as reviewer, more orchestration, easier human review | Three small diagrams |
-| Tips and tricks | Status line, worktrees, skills, plugins and mods (Cache Tax), herdr, dictation; each linked, repeats of earlier tips collected in one place | 3×2 cards, icon and small mock-up each, arriving one by one |
+| Tips and tricks | Status line, worktrees, skills, plugins and mods (Cache Tax), herdr, Remote Control (step away and check in from your phone), dictation; each linked, repeats of earlier tips collected in one place | Seven cards in four columns, icon and small mock-up each, arriving one by one |
 | Cheat sheet | The talk on one page | Four blocks with icons |
 | Resources and your tricks | Matt Pocock's skills, Claude Code docs, herdr, OpenWhispr, Cache Tax, link to these slides (mjz1.github.io/coding-agents-talk). Then: what works for you? | Links with icons |
 
@@ -94,7 +93,7 @@ Poll tool: Microsoft Forms in Present mode (fallback: Poll Everywhere free plan)
 
 - Optional: real screenshots for "Stage 1: a session per ticket" and "Stage 2: mission control".
 
-Out of the order (files kept): Shared versus personal (cut 5 Dec for time), Levels of automation (cut 5 Dec: not critical).
+Out of the order (files kept): Shared versus personal (cut 5 Dec for time), Levels of automation (cut 5 Dec: not critical), Stage 1: a session per ticket (cut 5 Dec; Remote Control became a tip).
 
 ### Appendix
 

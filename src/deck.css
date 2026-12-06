@@ -792,3 +792,9 @@ h2{max-width:none}
 .ge1 .you img{animation:youshake 3s 1.4s infinite}
 @keyframes youshake{0%,88%,100%{transform:none}90%{transform:rotate(-4deg)}94%{transform:rotate(4deg)}}
 .swarm-t{color:var(--muted)}
+/* tips: seven cards, four columns */
+.tricks{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 26px}
+.trick h3{font-size:var(--t-lg)}
+.trick p{font-size:var(--t-sm)}
+.trick .th .ic{width:46px;height:46px}
+.trick .term .ln,.trick .term .sl.stl{white-space:normal;overflow-wrap:anywhere}
