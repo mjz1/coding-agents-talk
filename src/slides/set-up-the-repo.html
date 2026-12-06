@@ -1,22 +1,27 @@
-<section class="slide" data-sec="2 · Structuring the work" data-title="Set up the repo" data-steps="1">
+<section class="slide" data-sec="2 · Structuring the work" data-title="Set up the repo" data-steps="5">
   <h2>Set up the repo so that working this way is easy</h2>
-  <div class="cols grow" style="align-items:center">
-    <ul class="need big">
-      <li><b>Glossary</b>A shared language for the project. "Responder", "sample" and "batch" mean one thing, to you and to the agent.</li>
-      <li><b>Coding standards</b>So the code stays consistent. Write down your preferences, or ask an agent to draft them.</li>
-      <li><b>Decisions</b>A known place where decisions go, each with its date and reason.</li>
-      <li><b>Folder structure</b>Specs, handoffs and results always in the same place, so a fresh session finds them without being told.</li>
-    </ul>
-    <div class="rev r1">
-      <div class="file"><div class="fname">scrna-toy/ · for example</div><pre class="tree">AGENTS.md            <i>entry file, points to the rest</i>
-<b>GLOSSARY.md</b>          <i>the project's terms</i>
-<b>CODING_STANDARDS.md</b>  <i>how code is written here</i>
-docs/
-  spec.md            <i>the plan from grilling</i>
-  <b>decisions/</b>         <i>one dated file per decision</i>
-handoffs/            <i>where a session leaves its state</i>
-src/  tests/  results/</pre></div>
-      <p class="mid" style="margin-top:16px"><b>These are just markdown files and pointers.</b> The agent reads the entry file every time it starts in the repo and follows a pointer only when the task calls for it: <b style="color:var(--accent)">it gets what it needs, when it needs it.</b></p>
+  <div class="vmid">
+    <div class="tkt repo">
+      <div class="tc tc-a"><div class="rl rt">scrna-toy/</div></div>
+
+      <i></i>
+      <div class="tc"><div class="rl">AGENTS.md</div></div>
+      <p class="tco r on0"><b>Entry file</b>Read at every start; points to the rest.</p>
+
+      <p class="tco l s1"><b>Glossary</b>"Responder", "sample", "batch": one meaning, for you and the agent.</p>
+      <div class="tc s1"><div class="rl"><b>GLOSSARY.md</b></div></div><i class="s1"></i>
+
+      <i class="s2"></i>
+      <div class="tc s2"><div class="rl"><b>CODING_STANDARDS.md</b></div></div>
+      <p class="tco r s2"><b>Coding standards</b>Consistent code. An agent can draft them.</p>
+
+      <p class="tco l s3"><b>Decisions</b>One dated file each, with the reason.</p>
+      <div class="tc s3"><div class="rl">docs/</div><div class="rl in">spec.md</div><div class="rl in"><b>decisions/</b></div></div><i class="s3"></i>
+
+      <i class="s4"></i>
+      <div class="tc s4 tc-z"><div class="rl"><b>handoffs/</b></div><div class="rl">src/ &nbsp;tests/ &nbsp;<b>results/</b></div></div>
+      <p class="tco r s4"><b>Folder structure</b>Specs, handoffs and results always in the same place, so a fresh session finds them.</p>
     </div>
+    <p class="mid rev r5" style="margin-top:20px;text-align:center"><b>These are just markdown files and pointers.</b> The agent follows a pointer only when the task calls for it: <b style="color:var(--accent)">it gets what it needs, when it needs it.</b></p>
   </div>
 </section>

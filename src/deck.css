@@ -734,3 +734,19 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .slide.on .recap .rx{animation:rxpop .6s cubic-bezier(.34,1.56,.64,1) both}
 .slide.on .recap>:nth-child(1) .rx{animation-delay:.6s}.slide.on .recap>:nth-child(2) .rx{animation-delay:1.4s}.slide.on .recap>:nth-child(3) .rx{animation-delay:2.2s}.slide.on .recap>:nth-child(4) .rx{animation-delay:3s}
 @keyframes rxpop{0%{opacity:0;transform:scale(.3) rotate(-12deg)}100%{opacity:1;transform:none}}
+.ge5 .rev.r5{opacity:1;transform:none}
+/* repo: the tree in the middle, like the ticket, one part per press */
+.tkt.repo{grid-template-columns:1fr 440px 1fr}
+.tkt.repo .tc{font-family:var(--mono);font-size:var(--t-lg);line-height:1.5;padding-top:3px;padding-bottom:3px}
+.tkt.repo .tc.tc-a{padding-top:16px}.tkt.repo .tc.tc-z{padding-bottom:16px}
+.tkt.repo .rl.in{padding-left:2ch}
+.tkt.repo .rl b{color:var(--accent)}
+.tkt.repo .rl.rt{color:var(--muted);font-size:var(--t-md)}
+.tkt .tco.on0{opacity:1;transform:none}
+/* recap: a little smaller so the list clears the heading */
+.recap b{font-size:var(--t-body)}
+.recap span{font-size:var(--t-md)}
+.tkt.repo .tc{font-size:var(--t-body);line-height:1.6;padding-top:7px;padding-bottom:7px}
+.tkt.repo{grid-template-columns:1fr 480px 1fr}
+.recap li{margin-bottom:10px}
+.tkt.repo .tc{line-height:1.45;padding-top:4px;padding-bottom:4px}

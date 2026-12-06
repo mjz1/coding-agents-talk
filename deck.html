@@ -742,6 +742,22 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .slide.on .recap .rx{animation:rxpop .6s cubic-bezier(.34,1.56,.64,1) both}
 .slide.on .recap>:nth-child(1) .rx{animation-delay:.6s}.slide.on .recap>:nth-child(2) .rx{animation-delay:1.4s}.slide.on .recap>:nth-child(3) .rx{animation-delay:2.2s}.slide.on .recap>:nth-child(4) .rx{animation-delay:3s}
 @keyframes rxpop{0%{opacity:0;transform:scale(.3) rotate(-12deg)}100%{opacity:1;transform:none}}
+.ge5 .rev.r5{opacity:1;transform:none}
+/* repo: the tree in the middle, like the ticket, one part per press */
+.tkt.repo{grid-template-columns:1fr 440px 1fr}
+.tkt.repo .tc{font-family:var(--mono);font-size:var(--t-lg);line-height:1.5;padding-top:3px;padding-bottom:3px}
+.tkt.repo .tc.tc-a{padding-top:16px}.tkt.repo .tc.tc-z{padding-bottom:16px}
+.tkt.repo .rl.in{padding-left:2ch}
+.tkt.repo .rl b{color:var(--accent)}
+.tkt.repo .rl.rt{color:var(--muted);font-size:var(--t-md)}
+.tkt .tco.on0{opacity:1;transform:none}
+/* recap: a little smaller so the list clears the heading */
+.recap b{font-size:var(--t-body)}
+.recap span{font-size:var(--t-md)}
+.tkt.repo .tc{font-size:var(--t-body);line-height:1.6;padding-top:7px;padding-bottom:7px}
+.tkt.repo{grid-template-columns:1fr 480px 1fr}
+.recap li{margin-bottom:10px}
+.tkt.repo .tc{line-height:1.45;padding-top:4px;padding-bottom:4px}
 </style>
 </head>
 <body>
@@ -1053,7 +1069,7 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 
 <section class="slide" data-sec="2 · Structuring the work" data-title="Recap: from a prompt to tickets" data-steps="2">
   <h2>Recap: from a vague prompt to work tickets</h2>
-  <div class="vmid">
+  <div class="vmid" style="padding-bottom:0">
     <div class="cols" style="align-items:center;gap:36px">
       <ol class="recap stag">
         <li><b>Interview first.</b><span>Grilling replaces the vague prompt with a shared understanding.</span><span class="rx"><img src="assets/human.png" alt=""><img src="assets/agent.png" alt=""></span></li>
@@ -1075,26 +1091,31 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="Set up the repo" data-steps="1">
+<section class="slide" data-sec="2 · Structuring the work" data-title="Set up the repo" data-steps="5">
   <h2>Set up the repo so that working this way is easy</h2>
-  <div class="cols grow" style="align-items:center">
-    <ul class="need big">
-      <li><b>Glossary</b>A shared language for the project. "Responder", "sample" and "batch" mean one thing, to you and to the agent.</li>
-      <li><b>Coding standards</b>So the code stays consistent. Write down your preferences, or ask an agent to draft them.</li>
-      <li><b>Decisions</b>A known place where decisions go, each with its date and reason.</li>
-      <li><b>Folder structure</b>Specs, handoffs and results always in the same place, so a fresh session finds them without being told.</li>
-    </ul>
-    <div class="rev r1">
-      <div class="file"><div class="fname">scrna-toy/ · for example</div><pre class="tree">AGENTS.md            <i>entry file, points to the rest</i>
-<b>GLOSSARY.md</b>          <i>the project's terms</i>
-<b>CODING_STANDARDS.md</b>  <i>how code is written here</i>
-docs/
-  spec.md            <i>the plan from grilling</i>
-  <b>decisions/</b>         <i>one dated file per decision</i>
-handoffs/            <i>where a session leaves its state</i>
-src/  tests/  results/</pre></div>
-      <p class="mid" style="margin-top:16px"><b>These are just markdown files and pointers.</b> The agent reads the entry file every time it starts in the repo and follows a pointer only when the task calls for it: <b style="color:var(--accent)">it gets what it needs, when it needs it.</b></p>
+  <div class="vmid">
+    <div class="tkt repo">
+      <div class="tc tc-a"><div class="rl rt">scrna-toy/</div></div>
+
+      <i></i>
+      <div class="tc"><div class="rl">AGENTS.md</div></div>
+      <p class="tco r on0"><b>Entry file</b>Read at every start; points to the rest.</p>
+
+      <p class="tco l s1"><b>Glossary</b>"Responder", "sample", "batch": one meaning, for you and the agent.</p>
+      <div class="tc s1"><div class="rl"><b>GLOSSARY.md</b></div></div><i class="s1"></i>
+
+      <i class="s2"></i>
+      <div class="tc s2"><div class="rl"><b>CODING_STANDARDS.md</b></div></div>
+      <p class="tco r s2"><b>Coding standards</b>Consistent code. An agent can draft them.</p>
+
+      <p class="tco l s3"><b>Decisions</b>One dated file each, with the reason.</p>
+      <div class="tc s3"><div class="rl">docs/</div><div class="rl in">spec.md</div><div class="rl in"><b>decisions/</b></div></div><i class="s3"></i>
+
+      <i class="s4"></i>
+      <div class="tc s4 tc-z"><div class="rl"><b>handoffs/</b></div><div class="rl">src/ &nbsp;tests/ &nbsp;<b>results/</b></div></div>
+      <p class="tco r s4"><b>Folder structure</b>Specs, handoffs and results always in the same place, so a fresh session finds them.</p>
     </div>
+    <p class="mid rev r5" style="margin-top:20px;text-align:center"><b>These are just markdown files and pointers.</b> The agent follows a pointer only when the task calls for it: <b style="color:var(--accent)">it gets what it needs, when it needs it.</b></p>
   </div>
 </section>
 
