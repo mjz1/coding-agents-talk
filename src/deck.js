@@ -401,6 +401,18 @@ addEventListener('resize', fit); fit();
 addEventListener('beforeprint', () => { still = true; slides.forEach((s, i) => { steps[i] = s._max; apply(i); }); });
 addEventListener('afterprint', () => { still = calm; });
 addEventListener('hashchange', () => { const n = +location.hash.slice(1); if (n && n - 1 !== cur) go(n - 1); });
+/* Why orchestrate, press 2: each question that lands in the head adds load; it drains in the gaps between them */
+(() => {
+  let load = 10, last = performance.now();
+  document.addEventListener('animationiteration', e => { if (e.animationName === 'wpass') load = Math.min(48, load + 9); });
+  const tick = t => {
+    load += (10 - load) * Math.min(1, 0.3 * (t - last) / 1000); last = t;
+    const f = slides[cur].querySelector('.swarm .hfill i');
+    if (f) f.style.setProperty('--load', load.toFixed(1) + '%');
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
 window.deck = {go, next, prev, slides};
 go((+location.hash.slice(1) || 1) - 1);
 })();
