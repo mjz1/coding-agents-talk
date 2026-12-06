@@ -787,17 +787,27 @@ h2{max-width:none}
 .keep{display:flex;gap:28px;margin-bottom:28px}
 .keep span{display:flex;align-items:center;font-size:var(--t-lg);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px}
 .keep .ic.sm{width:36px;height:36px;margin-right:10px;vertical-align:0}
-.swarm{display:grid;grid-template-columns:120px 1fr 360px;gap:28px;align-items:center}
-.swarm .you{display:flex;flex-direction:column;align-items:center;font-size:var(--t-lg)}
-
-.sess{display:flex;flex-direction:column;gap:8px}
-.sess div{background:var(--panel);color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-sm);border-radius:8px;padding:9px 14px;display:flex;align-items:center;gap:10px}
-.sess i{font-style:normal;color:var(--panel-muted);margin-left:auto}
-.sess div:has(.waiting) i{color:#fbbf24}
-.ge1 .sess div{animation:sessin .5s cubic-bezier(.16,1,.3,1) both}
-.ge1 .sess div:nth-child(2){animation-delay:.2s}.ge1 .sess div:nth-child(3){animation-delay:.4s}.ge1 .sess div:nth-child(4){animation-delay:.6s}.ge1 .sess div:nth-child(5){animation-delay:.8s}
-@keyframes sessin{0%{opacity:0;transform:translateX(24px)}100%{opacity:1;transform:none}}
-.swarm-t{color:var(--muted)}
+/* Why orchestrate: five live session bars whose status flips to a question on their own clocks; packets stream from them into the head, which fills and bursts on a 10s loop */
+.swarm{position:relative;height:350px}
+.swarm .you{position:absolute;left:0;top:14px;width:240px;display:flex;flex-direction:column;align-items:center;font-size:var(--t-lg)}
+.sess{position:absolute;left:460px;right:0;top:4px;display:flex;flex-direction:column;gap:12px}
+.sess>div{position:relative;height:48px;background:var(--panel);color:#fff;font-family:var(--mono);font-size:var(--t-md);border-radius:8px;padding:0 18px;display:flex;align-items:center}
+.sess i{position:absolute;right:18px;top:0;bottom:0;display:flex;align-items:center;gap:10px;font-style:normal;color:var(--panel-muted)}
+.sess i.sb{color:#fbbf24;opacity:0}
+.ge1 .sess i.sa{animation:wa var(--d) var(--o) infinite}
+.ge1 .sess i.sb{animation:wb var(--d) var(--o) infinite}
+.ge1 .sess>div{animation:wrow var(--d) var(--o) infinite}
+@keyframes wa{0%,44%{opacity:1}48%,96%{opacity:0}100%{opacity:1}}
+@keyframes wb{0%,44%{opacity:0;transform:translateY(8px)}48%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes wrow{0%,44%,100%{box-shadow:inset 4px 0 0 transparent}48%,96%{box-shadow:inset 5px 0 0 #fbbf24}}
+.pks{position:absolute;inset:0;pointer-events:none}
+.pk{position:absolute;left:0;top:0;font:600 var(--t-xs) var(--mono);padding:2px 9px;border-radius:999px;opacity:0;white-space:nowrap;z-index:2}
+.pk.q{background:#fbbf24;color:var(--ink);width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;font-size:var(--t-sm)}
+.pk.t{background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.ge1 .pk{animation:wpk 2.6s var(--k) infinite cubic-bezier(.45,0,.75,1)}
+@keyframes wpk{0%{transform:translate(452px,var(--y)) translate(-50%,-50%);opacity:0}12%,78%{opacity:1}100%{transform:translate(120px,124px) translate(-50%,-50%) scale(.3);opacity:0}}
+.swarm-t{position:absolute;left:460px;right:0;bottom:0;color:var(--muted)}
+.swarm-n{margin-top:24px;color:var(--accent)}
 /* tips: seven cards, four columns */
 .tricks{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 26px}
 .trick h3{font-size:var(--t-lg)}
@@ -805,8 +815,7 @@ h2{max-width:none}
 .trick .th .ic{width:46px;height:46px}
 .trick .term .ln,.trick .term .sl.stl{white-space:normal;overflow-wrap:anywhere}
 /* Why orchestrate: the bottleneck head from the opening, in place of the person; it fills and bursts from the first press */
-.swarm{grid-template-columns:180px 1fr 360px}
-.swarm .headbox{position:relative;left:auto;top:auto;margin:0 0 4px;width:160px;height:160px}
+.swarm .headbox{position:relative;left:auto;top:auto;margin:0 0 4px;width:220px;height:220px}
 .ge1 .swarm .hfill i{animation:hfill 10s 1s infinite}
 .ge1 .swarm .headbox{animation:hshake 10s 1s infinite linear}
 .ge1 .swarm .hd{animation:hpop 10s 1s infinite}
@@ -847,14 +856,15 @@ h2{max-width:none}
 .ge4 .ot-ws .w2{border-color:var(--gate)}
 .ot-q{position:absolute;right:-10px;top:-14px;font-family:var(--mono);font-size:var(--t-xs);background:var(--gate);color:#fff;border-radius:999px;padding:2px 9px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
 .ge4 .ot-q{opacity:1;transform:none}
-.ot-pr>div{width:calc((100% - 32px)/3);display:flex;flex-direction:column;align-items:stretch}
+.ot-pr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ot-pr>div{display:flex;flex-direction:column;align-items:stretch}
 .ot-pr .ot-v{height:30px}
 .ot-pr .node{font-size:var(--t-sm);display:block;text-align:center;padding:8px 6px;border-color:var(--accent)}
 .ot-end{text-align:center;margin-top:22px}
 .ot-end b{color:var(--accent)}
-.otr .s1,.otr .s2,.otr .s3,.otr .s4,.ot-end{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.otr .s1,.otr .s2,.otr .s3,.otr .s4,.otr .s6,.ot-end{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
 .otr>.tco{transition:opacity .45s .2s,transform .45s .2s}
-.ge1 .otr .s1,.ge2 .otr .s2,.ge3 .otr .s3,.ge4 .otr .s4,.ge5 .ot-end{opacity:1;transform:none}
+.ge1 .otr .s1,.ge2 .otr .s2,.ge3 .otr .s3,.ge4 .otr .s4,.ge6 .otr .s6,.ge6 .ot-end{opacity:1;transform:none}
 /* In the terminal: a mock-up of the four-pane window (herdr sidebar, orchestrator chat, agents view, board); each pane lights up with its caption */
 .tw{display:grid;grid-template-columns:200px 1fr 390px;grid-template-rows:auto auto;gap:6px;background:var(--panel);border-radius:12px;padding:8px;color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-xs);line-height:1.5;height:392px}
 .tw-p{position:relative;border:1.5px solid #2a323c;border-radius:6px;padding:10px 12px;overflow:hidden;transition:border-color .35s,box-shadow .35s}
@@ -885,6 +895,40 @@ h2{max-width:none}
 .plans b{font-family:var(--serif);font-size:var(--t-xl);line-height:1}
 .plans span{display:block;font-size:var(--t-sm);color:var(--muted);margin:2px 0 10px}
 .plans p{font-size:var(--t-md);line-height:1.35}
+/* The orchestrator, presses 5 and 6: the answer goes back down, #2 resumes, then #2 and #3 open PRs and the board ticks off */
+.otr .ot-pr .late{transition-delay:1s}
+.ge6 .ot-end{transition-delay:1.8s}
+.otr>.tco.s6{transition-delay:.5s}
+.ot-ask .aa{display:none}
+.ge5 .ot-ask .aq{display:none}.ge5 .ot-ask .aa{display:inline}
+.ge5 .ot-ask{border-color:var(--accent);color:var(--accent);background:#e3f1ef;transition-delay:0s}
+.otr svg path.dn{stroke:var(--accent);stroke-width:3;stroke-dasharray:8 8;opacity:0}
+.ge5 .otr svg path.up{opacity:0;animation:none}
+.ge5 .otr svg path.dn{opacity:1;animation:otdn .7s linear infinite}
+.ge6 .otr svg path.dn{opacity:0;animation:none}
+@keyframes otdn{to{stroke-dashoffset:-16}}
+.ge5 .ot-q{opacity:0;transform:scale(.6)}
+.ge5 .ot-ws .w2{border-color:var(--line)}
+.ge5 .ot-ws .w2 .dot{background:#60a5fa;animation:pulse 1.2s infinite}
+.ge6 .ot-ws .w2 .dot{background:#4ade80;animation:none;transition:background 0s .2s}
+.ge6 .ot-ws .w3 .dot{background:#4ade80;animation:none}
+.ot-board i{float:right;font-style:normal;color:var(--accent);font-weight:700;opacity:0;transition:opacity .3s}
+.ge3 .ot-board .b1 i,.ge6 .ot-board .b2 i{opacity:1}
+.ge6 .ot-board .b3 i{opacity:1;transition-delay:1s}
+/* Why orchestrate, press 2: an orchestrator drops in between the sessions and the head, wires to all five, absorbs the stream and passes on only the odd question; the head calms */
+.orq{position:absolute;left:262px;top:108px;width:116px;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:8px 4px;font-size:var(--t-sm);z-index:3;opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.orq .bot{width:40px}
+.orq-fan{position:absolute;left:378px;top:0;width:82px;height:300px;overflow:visible}
+.orq-fan path{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset .6s .35s}
+.ge2 .orq{opacity:1;transform:none}
+.ge2 .orq-fan path{stroke-dashoffset:0}
+.ge2 .pk{animation:wpk2 2.6s var(--k) infinite cubic-bezier(.45,0,.75,1)}
+@keyframes wpk2{0%{transform:translate(452px,var(--y)) translate(-50%,-50%);opacity:0}12%,72%{opacity:1}100%{transform:translate(340px,148px) translate(-50%,-50%) scale(.4);opacity:0}}
+.pk.pass{display:none}
+.ge2 .pk.pass{display:flex;animation:wpass 4s var(--k) infinite cubic-bezier(.45,0,.75,1)}
+@keyframes wpass{0%,40%{transform:translate(290px,148px) translate(-50%,-50%);opacity:0}50%,88%{opacity:1}100%{transform:translate(140px,124px) translate(-50%,-50%) scale(.6);opacity:0}}
+.ge2 .swarm .hfill i{animation:none;height:12%;background:#f0a8508c;transition:height 1.2s}
+.ge2 .swarm .headbox,.ge2 .swarm .hd,.ge2 .swarm .burst i{animation:none}
 </style>
 </head>
 <body>
@@ -1312,38 +1356,36 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
     </div>
     <div class="swarm rev r1">
       <div class="you"><div class="headbox"><div class="hd"><img src="assets/bottleneck.png" alt=""><div class="hfill"><i></i></div></div><div class="burst"><i style="--dx:118px;--dy:-9px;--r:-18deg;background:#c2570c;width:10px;height:8px"></i><i style="--dx:107px;--dy:24px;--r:61deg;background:#e8935c;width:9px;height:13px"></i><i style="--dx:53px;--dy:76px;--r:46deg;background:#1a1d21;width:11px;height:9px"></i><i style="--dx:38px;--dy:88px;--r:-166deg;background:#0e6f66;width:9px;height:8px"></i><i style="--dx:-44px;--dy:77px;--r:108deg;background:#f0b48a;width:13px;height:9px"></i><i style="--dx:-89px;--dy:66px;--r:-62deg;background:#c2570c;width:9px;height:12px"></i><i style="--dx:-178px;--dy:42px;--r:214deg;background:#e8935c;width:9px;height:7px"></i><i style="--dx:-136px;--dy:-14px;--r:-22deg;background:#1a1d21;width:11px;height:8px"></i><i style="--dx:-140px;--dy:-35px;--r:-175deg;background:#0e6f66;width:13px;height:13px"></i><i style="--dx:-84px;--dy:-117px;--r:-217deg;background:#f0b48a;width:9px;height:11px"></i><i style="--dx:-19px;--dy:-100px;--r:171deg;background:#c2570c;width:11px;height:8px"></i><i style="--dx:30px;--dy:-116px;--r:0deg;background:#e8935c;width:10px;height:8px"></i><i style="--dx:70px;--dy:-83px;--r:188deg;background:#1a1d21;width:7px;height:7px"></i><i style="--dx:129px;--dy:-71px;--r:-77deg;background:#0e6f66;width:11px;height:11px"></i></div></div><b>You</b></div>
-      <div class="sess">
-        <div><span class="dot waiting"></span>#2 doublets <i>threshold per sample, or the default?</i></div>
-        <div><span class="dot done"></span>#1 qc <i>PR ready for review</i></div>
-        <div><span class="dot waiting"></span>#4 annotate <i>which marker set?</i></div>
-        <div><span class="dot working"></span>#3 integrate <i>running</i></div>
-        <div><span class="dot waiting"></span>#5 figures <i>blocked by #3: wait or mock?</i></div>
-      </div>
-      <p class="mid swarm-t">Several sessions, in parallel or one after another, each asking for a decision. Switching between them costs attention. The bottleneck from the start of the talk is back.</p>
+      <div class="pks" aria-hidden="true"><b class="pk q" style="--y:28px;--k:0.00s">?</b><b class="pk t" style="--y:88px;--k:0.37s">log</b><b class="pk q" style="--y:148px;--k:0.74s">?</b><b class="pk t" style="--y:208px;--k:1.11s">PR #11</b><b class="pk q" style="--y:268px;--k:1.48s">?</b><b class="pk t" style="--y:28px;--k:1.85s">diff</b><b class="pk q" style="--y:88px;--k:2.22s">?</b><b class="pk t" style="--y:148px;--k:2.59s">1 fail</b><b class="pk q" style="--y:208px;--k:2.96s">?</b><b class="pk t" style="--y:268px;--k:3.33s">plot</b><b class="pk q" style="--y:28px;--k:3.70s">?</b><b class="pk t" style="--y:88px;--k:4.07s">✓</b><b class="pk q" style="--y:148px;--k:4.44s">?</b><b class="pk t" style="--y:208px;--k:4.81s">QC table</b></div>
+      <svg class="orq-fan" viewBox="0 0 80 300" aria-hidden="true"><path d="M0 148C44 148 36 28 80 28"/><path d="M0 148C44 148 36 88 80 88"/><path d="M0 148C44 148 36 148 80 148"/><path d="M0 148C44 148 36 208 80 208"/><path d="M0 148C44 148 36 268 80 268"/></svg>
+      <div class="orq"><img class="bot" src="assets/agent.png" alt=""><b>Orchestrator</b></div>
+      <b class="pk q pass" style="--k:0.6s" aria-hidden="true">?</b><b class="pk q pass" style="--k:2.6s" aria-hidden="true">?</b>
+      <div class="sess"><div style="--d:5.0s;--o:-0.4s">#1 qc<i class="sa"><span class="dot done"></span>tests passing</i><i class="sb"><span class="dot waiting"></span>PR ready: review it?</i></div><div style="--d:6.5s;--o:-3.6s">#2 doublets<i class="sa"><span class="dot working"></span>running</i><i class="sb"><span class="dot waiting"></span>threshold per sample, or the default?</i></div><div style="--d:4.6s;--o:-1.5s">#3 integrate<i class="sa"><span class="dot working"></span>running</i><i class="sb"><span class="dot waiting"></span>1 test fails: fix or skip?</i></div><div style="--d:7.0s;--o:-5.2s">#4 annotate<i class="sa"><span class="dot working"></span>reading markers</i><i class="sb"><span class="dot waiting"></span>which marker set?</i></div><div style="--d:5.6s;--o:-2.0s">#5 figures<i class="sa"><span class="dot "></span>waiting on #3</i><i class="sb"><span class="dot waiting"></span>wait for #3, or mock it?</i></div></div>
+      <p class="mid swarm-t">Several sessions, in parallel or one after another, each asking for a decision. Every switch costs attention.</p>
     </div>
-    <p class="lead rev r2" style="margin-top:24px;color:var(--accent)"><b>Next:</b> one place that tracks the work and asks you only for decisions. That is orchestration.</p>
+    <p class="lead rev r2 swarm-n"><b>Next:</b> an orchestrator that passes on only what needs you.</p>
   </div>
 </section>
 
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="The orchestrator" data-steps="5">
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="The orchestrator" data-steps="6">
   <h2>The orchestrator: one session that runs the others</h2>
   <div class="vmid">
     <div class="otr">
-      <div class="ot-you"><img src="assets/human.png" alt=""><b>You</b><span class="ot-ask">D1 · per-sample threshold?</span></div>
+      <div class="ot-you"><img src="assets/human.png" alt=""><b>You</b><span class="ot-ask"><span class="aq">D1 · per-sample threshold?</span><span class="aa">D1 b</span></span></div>
       <p class="tco r s4 ot-c1"><b>Decisions come back to one place</b>Answer in a few characters, or attach to the session and work in it.</p>
 
       <p class="tco l s1 ot-c2"><b>An orchestrator session</b>Reads the board, asks what to work on next. Never codes.</p>
       <div class="ot-mid s1">
-        <svg class="ot-v" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V40"/><path class="up" d="M5 40V0"/></svg>
+        <svg class="ot-v" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V40"/><path class="up" d="M5 40V0"/><path class="dn" d="M5 0V40"/></svg>
         <div class="ot-row">
-          <div class="ot-board"><div class="fname">BOARD.md</div><div>#1 qc</div><div>#2 doublets</div><div>#3 integrate</div></div>
+          <div class="ot-board"><div class="fname">BOARD.md</div><div class="b1">#1 qc<i>✓</i></div><div class="b2">#2 doublets<i>✓</i></div><div class="b3">#3 integrate<i>✓</i></div></div>
           <span class="arr" aria-hidden="true"></span>
-          <div class="node o"><img class="bot" src="assets/agent.png" alt=""><span>Orchestrator<small>strongest model</small></span></div>
+          <div class="node o"><img class="bot" src="assets/agent.png" alt=""><span>Orchestrator<small>strongest model you have</small></span></div>
         </div>
       </div>
 
       <div class="ot-wk s2">
-        <svg class="ot-fan" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0V16H100V40M300 16H500V40M300 0V40"/><path class="up" d="M300 40V0"/></svg>
+        <svg class="ot-fan" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0V16H100V40M300 16H500V40M300 0V40"/><path class="up" d="M300 40V0"/><path class="dn" d="M300 0V40"/></svg>
         <div class="ot-ws">
           <div class="node w1"><img class="bot" src="assets/agent.png" alt=""><span><span class="dot"></span>#1 qc</span></div>
           <div class="node w2"><img class="bot" src="assets/agent.png" alt=""><span><span class="dot"></span>#2 doublets</span><b class="ot-q">D1?</b></div>
@@ -1353,9 +1395,14 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
       <p class="tco r s2 ot-c3"><b>A session per ticket</b>Each from a brief, in its own worktree.</p>
 
       <p class="tco l s3 ot-c4"><b>Pre-approved: no intervention</b>Build, test, fresh-agent review, PR. You merge.</p>
-      <div class="ot-pr s3"><div><svg class="ot-v" viewBox="0 0 10 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V30"/></svg><div class="node">PR #11 on GitHub<small>reviewed by a fresh agent</small></div></div></div>
+      <div class="ot-pr">
+        <div class="s3"><svg class="ot-v" viewBox="0 0 10 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V30"/></svg><div class="node">PR #11<small>reviewed, ready to merge</small></div></div>
+        <div class="s6"><svg class="ot-v" viewBox="0 0 10 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V30"/></svg><div class="node">PR #12<small>per-sample threshold</small></div></div>
+        <div class="s6 late"><svg class="ot-v" viewBox="0 0 10 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V30"/></svg><div class="node">PR #13<small>reviewed, ready to merge</small></div></div>
+      </div>
+      <p class="tco r s6 ot-c4"><b>All three end in PRs</b>#2 and #3 finish without you.</p>
     </div>
-    <p class="lead ot-end s5"><b>One place to track all the work</b>, and to answer only what needs you.</p>
+    <p class="lead ot-end s6"><b>Your part: one answer, three merges.</b> One place to track all the work.</p>
   </div>
 </section>
 

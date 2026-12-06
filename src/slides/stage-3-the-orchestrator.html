@@ -1,22 +1,22 @@
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="The orchestrator" data-steps="5">
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="The orchestrator" data-steps="6">
   <h2>The orchestrator: one session that runs the others</h2>
   <div class="vmid">
     <div class="otr">
-      <div class="ot-you"><img src="assets/human.png" alt=""><b>You</b><span class="ot-ask">D1 · per-sample threshold?</span></div>
+      <div class="ot-you"><img src="assets/human.png" alt=""><b>You</b><span class="ot-ask"><span class="aq">D1 · per-sample threshold?</span><span class="aa">D1 b</span></span></div>
       <p class="tco r s4 ot-c1"><b>Decisions come back to one place</b>Answer in a few characters, or attach to the session and work in it.</p>
 
       <p class="tco l s1 ot-c2"><b>An orchestrator session</b>Reads the board, asks what to work on next. Never codes.</p>
       <div class="ot-mid s1">
-        <svg class="ot-v" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V40"/><path class="up" d="M5 40V0"/></svg>
+        <svg class="ot-v" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V40"/><path class="up" d="M5 40V0"/><path class="dn" d="M5 0V40"/></svg>
         <div class="ot-row">
-          <div class="ot-board"><div class="fname">BOARD.md</div><div>#1 qc</div><div>#2 doublets</div><div>#3 integrate</div></div>
+          <div class="ot-board"><div class="fname">BOARD.md</div><div class="b1">#1 qc<i>✓</i></div><div class="b2">#2 doublets<i>✓</i></div><div class="b3">#3 integrate<i>✓</i></div></div>
           <span class="arr" aria-hidden="true"></span>
-          <div class="node o"><img class="bot" src="assets/agent.png" alt=""><span>Orchestrator<small>strongest model</small></span></div>
+          <div class="node o"><img class="bot" src="assets/agent.png" alt=""><span>Orchestrator<small>strongest model you have</small></span></div>
         </div>
       </div>
 
       <div class="ot-wk s2">
-        <svg class="ot-fan" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0V16H100V40M300 16H500V40M300 0V40"/><path class="up" d="M300 40V0"/></svg>
+        <svg class="ot-fan" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0V16H100V40M300 16H500V40M300 0V40"/><path class="up" d="M300 40V0"/><path class="dn" d="M300 0V40"/></svg>
         <div class="ot-ws">
           <div class="node w1"><img class="bot" src="assets/agent.png" alt=""><span><span class="dot"></span>#1 qc</span></div>
           <div class="node w2"><img class="bot" src="assets/agent.png" alt=""><span><span class="dot"></span>#2 doublets</span><b class="ot-q">D1?</b></div>
@@ -26,8 +26,13 @@
       <p class="tco r s2 ot-c3"><b>A session per ticket</b>Each from a brief, in its own worktree.</p>
 
       <p class="tco l s3 ot-c4"><b>Pre-approved: no intervention</b>Build, test, fresh-agent review, PR. You merge.</p>
-      <div class="ot-pr s3"><div><svg class="ot-v" viewBox="0 0 10 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V30"/></svg><div class="node">PR #11 on GitHub<small>reviewed by a fresh agent</small></div></div></div>
+      <div class="ot-pr">
+        <div class="s3"><svg class="ot-v" viewBox="0 0 10 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V30"/></svg><div class="node">PR #11<small>reviewed, ready to merge</small></div></div>
+        <div class="s6"><svg class="ot-v" viewBox="0 0 10 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V30"/></svg><div class="node">PR #12<small>per-sample threshold</small></div></div>
+        <div class="s6 late"><svg class="ot-v" viewBox="0 0 10 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V30"/></svg><div class="node">PR #13<small>reviewed, ready to merge</small></div></div>
+      </div>
+      <p class="tco r s6 ot-c4"><b>All three end in PRs</b>#2 and #3 finish without you.</p>
     </div>
-    <p class="lead ot-end s5"><b>One place to track all the work</b>, and to answer only what needs you.</p>
+    <p class="lead ot-end s6"><b>Your part: one answer, three merges.</b> One place to track all the work.</p>
   </div>
 </section>
