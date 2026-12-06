@@ -775,6 +775,31 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .mem-r pre{padding:8px 16px;line-height:1.4}
 .mem-r .fname{padding:6px 16px}
 .mem .why{margin-top:4px}
+
+/* every heading may use the full width; balance still applies when it wraps */
+h2{max-width:none}
+/* no one right way: the shared principles, smaller than on "Three rules follow" */
+.small-rules li{gap:16px}
+.small-rules .ic{width:52px;height:52px}
+.small-rules b{font-size:var(--t-lg)}
+.small-rules .muted{font-size:var(--t-md)}
+/* why orchestrate: what act 2 gave, then the swarm of sessions waiting on you */
+.keep{display:flex;gap:28px;margin-bottom:28px}
+.keep span{display:flex;align-items:center;font-size:var(--t-lg);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px}
+.keep .ic.sm{width:36px;height:36px;margin-right:10px;vertical-align:0}
+.swarm{display:grid;grid-template-columns:120px 1fr 360px;gap:28px;align-items:center}
+.swarm .you{display:flex;flex-direction:column;align-items:center;font-size:var(--t-lg)}
+.swarm .you img{height:96px;width:auto;margin-bottom:6px}
+.sess{display:flex;flex-direction:column;gap:8px}
+.sess div{background:var(--panel);color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-sm);border-radius:8px;padding:9px 14px;display:flex;align-items:center;gap:10px}
+.sess i{font-style:normal;color:var(--panel-muted);margin-left:auto}
+.sess div:has(.waiting) i{color:#fbbf24}
+.ge1 .sess div{animation:sessin .5s cubic-bezier(.16,1,.3,1) both}
+.ge1 .sess div:nth-child(2){animation-delay:.2s}.ge1 .sess div:nth-child(3){animation-delay:.4s}.ge1 .sess div:nth-child(4){animation-delay:.6s}.ge1 .sess div:nth-child(5){animation-delay:.8s}
+@keyframes sessin{0%{opacity:0;transform:translateX(24px)}100%{opacity:1;transform:none}}
+.ge1 .you img{animation:youshake 3s 1.4s infinite}
+@keyframes youshake{0%,88%,100%{transform:none}90%{transform:rotate(-4deg)}94%{transform:rotate(4deg)}}
+.swarm-t{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1062,7 +1087,7 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 </section>
 
 <section class="slide" data-sec="2 · Structuring the work" data-title="Why GitHub" data-steps="2">
-  <h2>GitHub is a good structure for agents, even when you work alone</h2>
+  <h2>GitHub structures the work, even for one person</h2>
   <div class="vmid">
   <div class="chain stag">
     <div class="card"><h3>Issue</h3><p>Scopes the work.</p><div class="by"><img src="assets/human.png" alt=""><img src="assets/agent.png" alt=""><span>Planning session, with you</span></div></div><span class="arr" aria-hidden="true"></span>
@@ -1166,16 +1191,20 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="No one right way">
+<section class="slide" data-sec="2 · Structuring the work" data-title="No one right way" data-steps="1">
   <h2>There is no one right way. Iterate on the workflow itself.</h2>
   <div class="vmid">
-    <div class="cols" style="align-items:center">
-      <ul>
-        <li>Guidelines and examples are easy to find online. Treat them as starting points.</li>
-        <li>The setup is something to iterate on, like the analysis.</li>
-        <li>Step out of the analysis now and then, and ask the agent to assess how the workflow is going.</li>
-      </ul>
+    <div class="cols" style="align-items:center;gap:48px">
       <div>
+        <p class="mid" style="margin-bottom:16px"><b>Find what works for you.</b> This is one way; many setups get similar results. What they share:</p>
+        <ul class="rules small-rules">
+          <li><img class="ic" src="assets/icons/rules-only-needed.png" alt=""><div><b>Manage the context window.</b><br><span class="muted">Each session holds only what its task needs.</span></div></li>
+          <li><img class="ic" src="assets/icons/rules-one-task.png" alt=""><div><b>A session for each task.</b><br><span class="muted">Scoped in advance, with a start and an end.</span></div></li>
+          <li><img class="ic" src="assets/icons/rules-state-on-disk.png" alt=""><div><b>Structure and documents agents can follow.</b><br><span class="muted">A fresh session picks up exactly where you want it to.</span></div></li>
+        </ul>
+      </div>
+      <div class="rev r1">
+        <p class="mid" style="margin-bottom:12px"><b>Then look for where it fails,</b> and fix the setup, not just the result.</p>
         <div class="prompt" style="font-size:var(--t-md)">Look back over this week's sessions and handoffs. Where did we hit the same problem twice? Propose changes to the repo that would prevent it.</div>
         <div class="file" style="margin-top:14px"><div class="fname">What comes back, for example</div><pre>- QC thresholds were re-asked in 3 sessions.
   → Record them in docs/decisions/.
@@ -1188,16 +1217,27 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="Levels of automation">
-  <h2>Then automate, but only what you do again and again</h2>
-  <div class="stairs iced">
-    <div style="height:38%"><img class="ic" src="assets/icons/levels-hand.png" alt=""><h3>By hand</h3><p>Type it out.</p></div>
-    <div style="height:52%"><img class="ic" src="assets/icons/levels-prompt.png" alt=""><h3>Saved prompt</h3><p>A snippet you paste.</p></div>
-    <div style="height:68%"><img class="ic" src="assets/icons/levels-skill.png" alt=""><h3>Skill</h3><p>Instructions the agent loads on demand: grilling, PR review, literature search.</p></div>
-    <div style="height:84%"><img class="ic" src="assets/icons/levels-hook.png" alt=""><h3>Hook</h3><p>Runs by itself on an event: tell me when an agent is waiting.</p></div>
-    <div style="height:100%"><img class="ic" src="assets/icons/levels-bot.png" alt=""><h3>Bot</h3><p>Works without a session open: a reviewer you request on a pull request.</p></div>
+<section class="slide" data-sec="2 · Structuring the work" data-title="Why orchestrate" data-steps="2">
+  <h2>The work is structured. Now you are the bottleneck.</h2>
+  <div class="vmid">
+    <div class="keep stag">
+      <span><img class="ic sm" src="assets/icons/cheat-tickets.png" alt="">Scoped tickets</span>
+      <span><img class="ic sm" src="assets/icons/rules-one-task.png" alt="">A fresh session for each</span>
+      <span><img class="ic sm" src="assets/icons/rules-state-on-disk.png" alt="">A repo that remembers</span>
+    </div>
+    <div class="swarm rev r1">
+      <div class="you"><img src="assets/human.png" alt=""><b>You</b></div>
+      <div class="sess">
+        <div><span class="dot waiting"></span>#2 doublets <i>threshold per sample, or the default?</i></div>
+        <div><span class="dot done"></span>#1 qc <i>PR ready for review</i></div>
+        <div><span class="dot waiting"></span>#4 annotate <i>which marker set?</i></div>
+        <div><span class="dot working"></span>#3 integrate <i>running</i></div>
+        <div><span class="dot waiting"></span>#5 figures <i>blocked by #3: wait or mock?</i></div>
+      </div>
+      <p class="mid swarm-t">Several sessions, in parallel or one after another, each asking for a decision. Switching between them is the cost, and the output from the start of the talk is back.</p>
+    </div>
+    <p class="lead rev r2" style="margin-top:24px;color:var(--accent)"><b>Next:</b> one place that tracks the work and asks you only for decisions. That is orchestration.</p>
   </div>
-  <p class="small" style="margin-top:18px"><b>Start by hand.</b> Once a workflow is comfortable and you notice yourself doing the same step over and over, move that step up a level. <span class="muted">Skills are personal: take them off the shelf when you need them, and build one only for something you repeat.</span></p>
 </section>
 
 <section class="slide" data-sec="3 · Orchestrating agents" data-title="The ladder">
@@ -1279,7 +1319,7 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
 </section>
 
 <section class="slide" data-sec="3 · Orchestrating agents" data-stage="Stage 3" data-title="Stage 3: the orchestrator" data-sim="dispatch">
-  <h2>The orchestrator dispatches and tracks. It never implements.</h2>
+  <h2>The orchestrator assigns and tracks; it never codes</h2>
   <div class="cols wide-l grow">
     <div>
       <div class="orc sim">
