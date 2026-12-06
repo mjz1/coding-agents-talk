@@ -720,6 +720,20 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .tkt h3{font-size:var(--t-lg)}
 .tkt{align-items:stretch}.tkt .tco{align-self:center}
 .recap li{margin-bottom:14px}
+/* ticket: filled labels, larger text, tighter box */
+.tkt{grid-template-columns:1fr 660px 1fr}
+.tkt .tc{padding:4px 32px}
+.tkt .tc.tc-a{padding-top:22px}.tkt .tc.tc-z{padding-bottom:22px}
+.tkt h3{font-size:var(--t-body);line-height:1.25}
+.tkt h4{font-size:var(--t-md);margin:10px 0 2px}
+.tkt .tc p,.tkt .tc li{font-size:var(--t-lg);line-height:1.35}
+.tkt .tc .tag{font-size:var(--t-sm);padding:4px 12px;border:0}
+.tkt .tc .tag.area{background:#e4e9f6;color:#3b4f8f}
+.tkt .tc .tag.agent{background:#d5ebe7;color:var(--accent)}
+.tkt .tc.s1{padding-top:8px;padding-bottom:4px}
+.tkt h4{margin-top:8px}
+.tkt .tco{height:0;display:flex;flex-direction:column;justify-content:center;align-self:center}
+.tkt .tco::after{top:-1px}
 </style>
 </head>
 <body>
@@ -986,21 +1000,21 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
     <div class="tkt">
       <div class="tc tc-a"><h3>QC: per-sample thresholds for the 8 biopsies <span>#1</span></h3></div>
 
-      <p class="tco l s1"><b>Labels</b>Who can pick it up: an agent alone, or you first.</p>
+      <p class="tco l s1"><b>Labels</b>Who picks it up: an agent, or you first.</p>
       <div class="tc s1"><span class="tag area">area:qc</span><span class="tag agent">ready-for-agent</span></div><i class="s1"></i>
 
       <i class="s2"></i>
       <div class="tc s2"><h4>Summary</h4><p>Filter low-quality cells with thresholds set per sample, and report what was removed.</p></div>
-      <p class="tco r s2"><b>Summary</b>What changes and why, in a sentence or two.</p>
+      <p class="tco r s2"><b>Summary</b>What changes, and why.</p>
 
-      <p class="tco l s3"><b>What to build</b>The behaviour, end to end. Not a list of files to edit.</p>
+      <p class="tco l s3"><b>What to build</b>The behaviour end to end, not files to edit.</p>
       <div class="tc s3"><h4>What to build</h4><p>A QC step that computes per-sample cutoffs and writes a table of cells kept and dropped.</p></div><i class="s3"></i>
 
       <i class="s4"></i>
       <div class="tc s4"><h4>Acceptance criteria</h4><ul><li>The QC test passes on the fixture sample</li><li>No sample loses more than half its cells without a flag</li><li>The report opens with a summary</li></ul></div>
-      <p class="tco r s4"><b>Acceptance criteria</b>Checks the agent runs itself, so it knows when it is done.</p>
+      <p class="tco r s4"><b>Acceptance criteria</b>Checks the agent runs to know it is done.</p>
 
-      <p class="tco l s5"><b>Blocked by</b>Which tickets must be merged first.</p>
+      <p class="tco l s5"><b>Blocked by</b>Tickets to merge first.</p>
       <div class="tc s5 tc-z"><h4>Blocked by</h4><p>Nothing.</p></div><i class="s5"></i>
     </div>
   </div>

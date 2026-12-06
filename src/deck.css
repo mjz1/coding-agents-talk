@@ -712,3 +712,17 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .tkt h3{font-size:var(--t-lg)}
 .tkt{align-items:stretch}.tkt .tco{align-self:center}
 .recap li{margin-bottom:14px}
+/* ticket: filled labels, larger text, tighter box */
+.tkt{grid-template-columns:1fr 660px 1fr}
+.tkt .tc{padding:4px 32px}
+.tkt .tc.tc-a{padding-top:22px}.tkt .tc.tc-z{padding-bottom:22px}
+.tkt h3{font-size:var(--t-body);line-height:1.25}
+.tkt h4{font-size:var(--t-md);margin:10px 0 2px}
+.tkt .tc p,.tkt .tc li{font-size:var(--t-lg);line-height:1.35}
+.tkt .tc .tag{font-size:var(--t-sm);padding:4px 12px;border:0}
+.tkt .tc .tag.area{background:#e4e9f6;color:#3b4f8f}
+.tkt .tc .tag.agent{background:#d5ebe7;color:var(--accent)}
+.tkt .tc.s1{padding-top:8px;padding-bottom:4px}
+.tkt h4{margin-top:8px}
+.tkt .tco{height:0;display:flex;flex-direction:column;justify-content:center;align-self:center}
+.tkt .tco::after{top:-1px}
