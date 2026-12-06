@@ -750,3 +750,20 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .tkt.repo{grid-template-columns:1fr 480px 1fr}
 .recap li{margin-bottom:10px}
 .tkt.repo .tc{line-height:1.45;padding-top:4px;padding-bottom:4px}
+
+/* repo is the memory: the brief entry file on the left, an example of each file it points to on the right */
+.mem{display:grid;grid-template-columns:5fr 6fr;gap:40px;align-items:center}
+.mem pre{font-size:var(--t-md)}
+.mem .ptr{transition:background .4s,color .4s;border-radius:4px}
+.ge1:not(.ge2) .mem .q1,.ge2:not(.ge3) .mem .q2,.ge3 .mem .q3{background:#d5ebe7;color:var(--accent);font-weight:600}
+.mem-r{display:flex;flex-direction:column;gap:16px}
+.mem-r .fname{color:var(--accent);font-weight:600}
+.mem-r pre{font-size:var(--t-sm);padding:10px 16px;white-space:pre}
+.mem-r pre b{color:var(--ink)}
+.mem .why{font-size:var(--t-sm);color:var(--muted);margin-top:6px}
+.mem{grid-template-columns:4fr 5fr;gap:36px}
+.mem pre{font-size:var(--t-sm);line-height:1.45}
+.mem-r{gap:10px}
+.mem-r pre{padding:8px 16px;line-height:1.4}
+.mem-r .fname{padding:6px 16px}
+.mem .why{margin-top:4px}
