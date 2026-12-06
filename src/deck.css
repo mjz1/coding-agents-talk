@@ -922,9 +922,10 @@ h2{max-width:none}
 .pk.ret{background:var(--accent);color:#fff;width:24px;height:24px;padding:0;display:none;align-items:center;justify-content:center}
 .ge2 .pk.ret{display:flex;animation:wret var(--d) var(--o) infinite}
 @keyframes wret{0%,80%{transform:translate(340px,148px) translate(-50%,-50%) scale(.5);opacity:0;animation-timing-function:cubic-bezier(.3,0,.6,1)}83%{opacity:1}96%{transform:translate(452px,var(--y)) translate(-50%,-50%);opacity:1}99%,100%{transform:translate(452px,var(--y)) translate(-50%,-50%);opacity:0}}
-/* #2's question is the one passed on to you */
+/* the few questions that need you still reach the head, on three staggered clocks */
 .pk.pass{display:none}
-.ge2 .pk.pass{display:flex;animation:wpass var(--d) var(--o) infinite}
-@keyframes wpass{0%,52%{transform:translate(290px,148px) translate(-50%,-50%);opacity:0;animation-timing-function:cubic-bezier(.45,0,.75,1)}56%{opacity:1}70%{transform:translate(150px,124px) translate(-50%,-50%) scale(.7);opacity:1}74%,100%{transform:translate(150px,124px) translate(-50%,-50%) scale(.7);opacity:0}}
-.ge2 .swarm .hfill i{animation:none;height:12%;background:#f0a8508c;transition:height 1.2s}
+.ge2 .pk.pass{display:flex;z-index:4;animation:wpass var(--d) var(--o) infinite}
+@keyframes wpass{0%,52%{transform:translate(290px,148px) translate(-50%,-50%);opacity:0;animation-timing-function:cubic-bezier(.45,0,.75,1)}56%{opacity:1}70%{transform:translate(122px,112px) translate(-50%,-50%) scale(.7);opacity:1}74%,100%{transform:translate(122px,112px) translate(-50%,-50%) scale(.7);opacity:0}}
+.ge2 .swarm .hfill i{animation:hcalm 9s ease-in-out infinite}
+@keyframes hcalm{0%,100%{height:10%;background:#f0a8508c}50%{height:36%;background:#eb8a4a99}}
 .ge2 .swarm .headbox,.ge2 .swarm .hd,.ge2 .swarm .burst i{animation:none}
