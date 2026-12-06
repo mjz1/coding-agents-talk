@@ -734,6 +734,14 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .tkt h4{margin-top:8px}
 .tkt .tco{height:0;display:flex;flex-direction:column;justify-content:center;align-self:center}
 .tkt .tco::after{top:-1px}
+/* recap: bigger icons; rows arrive slower, each icon pops in after its row */
+.recap li{grid-template-columns:64px 56px 1fr}
+.recap .rx img{height:56px}
+.recap .rx img:first-child:nth-last-child(2),.recap .rx img:nth-child(2){height:32px}
+.slide.on .recap.stag>:nth-child(1){animation-delay:.3s}.slide.on .recap.stag>:nth-child(2){animation-delay:1.1s}.slide.on .recap.stag>:nth-child(3){animation-delay:1.9s}.slide.on .recap.stag>:nth-child(4){animation-delay:2.7s}
+.slide.on .recap .rx{animation:rxpop .6s cubic-bezier(.34,1.56,.64,1) both}
+.slide.on .recap>:nth-child(1) .rx{animation-delay:.6s}.slide.on .recap>:nth-child(2) .rx{animation-delay:1.4s}.slide.on .recap>:nth-child(3) .rx{animation-delay:2.2s}.slide.on .recap>:nth-child(4) .rx{animation-delay:3s}
+@keyframes rxpop{0%{opacity:0;transform:scale(.3) rotate(-12deg)}100%{opacity:1;transform:none}}
 </style>
 </head>
 <body>
