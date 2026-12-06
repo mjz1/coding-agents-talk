@@ -1,13 +1,17 @@
-<section class="slide" data-sec="2 · Structuring the work" data-title="No one right way">
+<section class="slide" data-sec="2 · Structuring the work" data-title="No one right way" data-steps="1">
   <h2>There is no one right way. Iterate on the workflow itself.</h2>
   <div class="vmid">
-    <div class="cols" style="align-items:center">
-      <ul>
-        <li>Guidelines and examples are easy to find online. Treat them as starting points.</li>
-        <li>The setup is something to iterate on, like the analysis.</li>
-        <li>Step out of the analysis now and then, and ask the agent to assess how the workflow is going.</li>
-      </ul>
+    <div class="cols" style="align-items:center;gap:48px">
       <div>
+        <p class="mid" style="margin-bottom:16px"><b>Find what works for you.</b> This is one way; many setups get similar results. What they share:</p>
+        <ul class="rules small-rules">
+          <li><img class="ic" src="assets/icons/rules-only-needed.png" alt=""><div><b>Manage the context window.</b><br><span class="muted">Each session holds only what its task needs.</span></div></li>
+          <li><img class="ic" src="assets/icons/rules-one-task.png" alt=""><div><b>A session for each task.</b><br><span class="muted">Scoped in advance, with a start and an end.</span></div></li>
+          <li><img class="ic" src="assets/icons/rules-state-on-disk.png" alt=""><div><b>Structure and documents agents can follow.</b><br><span class="muted">A fresh session picks up exactly where you want it to.</span></div></li>
+        </ul>
+      </div>
+      <div class="rev r1">
+        <p class="mid" style="margin-bottom:12px"><b>Then look for where it fails,</b> and fix the setup, not just the result.</p>
         <div class="prompt" style="font-size:var(--t-md)">Look back over this week's sessions and handoffs. Where did we hit the same problem twice? Propose changes to the repo that would prevent it.</div>
         <div class="file" style="margin-top:14px"><div class="fname">What comes back, for example</div><pre>- QC thresholds were re-asked in 3 sessions.
   → Record them in docs/decisions/.

@@ -19,7 +19,7 @@ recap-structuring-the-work
 set-up-the-repo
 the-repo-is-the-memory
 no-one-right-way
-levels-of-automation
+why-orchestrate
 the-ladder
 stage-1-a-session-per-ticket
 stage-2-mission-control
