@@ -1,24 +1,25 @@
-<section class="slide" data-sec="2 · Structuring the work" data-title="A ticket an agent can build" data-steps="1">
+<section class="slide" data-sec="2 · Structuring the work" data-title="A ticket an agent can build" data-steps="5">
   <h2>A work ticket an agent can build</h2>
-  <div class="cols wide-r grow">
-    <div>
-      <p class="mid" style="margin-bottom:14px"><b>A work ticket tells an agent, in enough detail to work unattended, what to do and how to know it is done.</b></p>
-      <ul class="need">
-        <li><b>Summary</b>What changes and why, in one or two sentences.</li>
-        <li><b>What to build</b>The behaviour, end to end. Not a list of files to edit.</li>
-        <li><b>Acceptance criteria</b>Checks the agent can run itself: a test, a table, a limit.</li>
-        <li><b>Blocked by</b>Which tickets must be merged first.</li>
-        <li><b>Label</b><span class="tag agent">ready-for-agent</span> can be built unattended. <span class="tag human">ready-for-human</span> needs your judgement first.</li>
-      </ul>
-    </div>
-    <div class="issue rev r1">
-      <h3>QC: per-sample thresholds for the 8 biopsies <span>#1</span></h3>
-      <span class="tag area">area:qc</span><span class="tag agent">ready-for-agent</span>
-      <h4>Summary</h4><p>Filter low-quality cells with thresholds set per sample, and report what was removed.</p>
-      <h4>What to build</h4><p>A QC step that computes per-sample cutoffs and writes a table of cells kept and dropped.</p>
-      <h4>Acceptance criteria</h4>
-      <ul><li>The QC test passes on the fixture sample</li><li>No sample loses more than half its cells without a flag</li><li>The report opens with a summary</li></ul>
-      <h4>Blocked by</h4><p>Nothing.</p>
+  <div class="vmid">
+    <div class="tkt">
+      <div class="tc tc-a"><h3>QC: per-sample thresholds for the 8 biopsies <span>#1</span></h3></div>
+
+      <p class="tco l s1"><b>Labels</b>Who can pick it up: an agent alone, or you first.</p>
+      <div class="tc s1"><span class="tag area">area:qc</span><span class="tag agent">ready-for-agent</span></div><i class="s1"></i>
+
+      <i class="s2"></i>
+      <div class="tc s2"><h4>Summary</h4><p>Filter low-quality cells with thresholds set per sample, and report what was removed.</p></div>
+      <p class="tco r s2"><b>Summary</b>What changes and why, in a sentence or two.</p>
+
+      <p class="tco l s3"><b>What to build</b>The behaviour, end to end. Not a list of files to edit.</p>
+      <div class="tc s3"><h4>What to build</h4><p>A QC step that computes per-sample cutoffs and writes a table of cells kept and dropped.</p></div><i class="s3"></i>
+
+      <i class="s4"></i>
+      <div class="tc s4"><h4>Acceptance criteria</h4><ul><li>The QC test passes on the fixture sample</li><li>No sample loses more than half its cells without a flag</li><li>The report opens with a summary</li></ul></div>
+      <p class="tco r s4"><b>Acceptance criteria</b>Checks the agent runs itself, so it knows when it is done.</p>
+
+      <p class="tco l s5"><b>Blocked by</b>Which tickets must be merged first.</p>
+      <div class="tc s5 tc-z"><h4>Blocked by</h4><p>Nothing.</p></div><i class="s5"></i>
     </div>
   </div>
 </section>

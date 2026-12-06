@@ -133,23 +133,23 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .neck .pout .o{fill:#fff;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .neck .pout .a{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .neck .pout .k{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.ge2 .neck .pout{animation:pflow 14s .5s infinite}
+.ge2 .neck .pout{animation:pflow 10s .5s infinite}
 @keyframes pflow{0%,72%{opacity:1}76%,95%{opacity:0}100%{opacity:1}}
 .headbox{position:absolute;left:50%;top:-14px;width:196px;height:196px;margin-left:-104px}
 .headbox img{display:block;width:100%;height:100%}
 .hfill{position:absolute;inset:0;-webkit-mask:url(assets/bottleneck.png) center/contain no-repeat;mask:url(assets/bottleneck.png) center/contain no-repeat;mix-blend-mode:multiply}
 .hfill i{position:absolute;left:0;right:0;bottom:14%;height:0;background:#e0603a8c}
-/* one 14s cycle, repeating: fill, tremble, shake hard, burst, come back empty */
+/* one 10s cycle, repeating: fill, tremble, shake hard, burst, come back empty */
 .hd{width:100%;height:100%;position:relative}
-.ge2 .hfill i{animation:hfill 14s .5s infinite}
+.ge2 .hfill i{animation:hfill 10s .5s infinite}
 @keyframes hfill{0%{height:0;background:#f0a8508c;animation-timing-function:cubic-bezier(.3,0,.6,1)}33%{background:#e0603aa6}66%,73%{height:72%;background:#c4161cd9}74%,100%{height:0;background:#f0a8508c}}
-.ge2 .headbox{animation:hshake 14s .5s infinite linear}
+.ge2 .headbox{animation:hshake 10s .5s infinite linear}
 @keyframes hshake{0%,30%{transform:none}30.29%{transform:translate(1px,-1px)}30.86%{transform:translate(-1px,1px)}31.43%{transform:translate(1px,-1px)}32.00%{transform:translate(-1px,1px)}32.56%{transform:translate(1px,-1px)}33.13%{transform:translate(-1px,1px)}33.70%{transform:translate(1px,-1px)}34.27%{transform:translate(-1px,1px)}34.84%{transform:translate(1px,-1px)}35.41%{transform:translate(-1px,1px)}35.98%{transform:translate(1px,-1px)}36.55%{transform:translate(-1px,1px)}37.12%{transform:translate(1px,-1px)}37.70%{transform:translate(-1px,1px)}38.27%{transform:translate(1px,-1px)}38.84%{transform:translate(-1px,1px)}39.41%{transform:translate(1px,-1px)}39.98%{transform:translate(-1px,1px)}40.55%{transform:translate(1px,-1px)}41.12%{transform:translate(-1px,1px)}41.69%{transform:translate(1px,-1px)}42.26%{transform:translate(-1px,1px)}42.83%{transform:translate(1px,-1px)}43.40%{transform:translate(-1px,1px)}43.97%{transform:translate(1px,-1px)}44.54%{transform:translate(-1px,1px)}45.11%{transform:translate(1px,-1px)}45.68%{transform:translate(-1px,1px)}46.25%{transform:translate(1px,-1px)}46.82%{transform:translate(-1px,1px)}47.26%{transform:translate(2.0px,-1.0px) rotate(0.59deg)}47.49%{transform:translate(-2.0px,1.0px) rotate(-0.59deg)}47.73%{transform:translate(1.0px,2.0px) rotate(0.29deg)}48.04%{transform:translate(2.0px,-1.0px) rotate(0.60deg)}48.28%{transform:translate(-2.0px,1.0px) rotate(-0.60deg)}48.51%{transform:translate(1.0px,2.0px) rotate(0.30deg)}48.83%{transform:translate(2.0px,-1.0px) rotate(0.61deg)}49.07%{transform:translate(-2.0px,1.0px) rotate(-0.61deg)}49.30%{transform:translate(1.0px,2.0px) rotate(0.31deg)}49.62%{transform:translate(2.1px,-1.0px) rotate(0.62deg)}49.85%{transform:translate(-2.1px,1.0px) rotate(-0.62deg)}50.09%{transform:translate(1.0px,2.1px) rotate(0.31deg)}50.40%{transform:translate(2.1px,-1.1px) rotate(0.63deg)}50.64%{transform:translate(-2.1px,1.1px) rotate(-0.63deg)}50.87%{transform:translate(1.1px,2.1px) rotate(0.32deg)}51.19%{transform:translate(2.2px,-1.1px) rotate(0.65deg)}51.42%{transform:translate(-2.2px,1.1px) rotate(-0.65deg)}51.66%{transform:translate(1.1px,2.2px) rotate(0.32deg)}51.97%{transform:translate(2.2px,-1.1px) rotate(0.66deg)}52.21%{transform:translate(-2.2px,1.1px) rotate(-0.66deg)}52.44%{transform:translate(1.1px,2.2px) rotate(0.33deg)}52.76%{transform:translate(2.2px,-1.1px) rotate(0.67deg)}53.00%{transform:translate(-2.2px,1.1px) rotate(-0.67deg)}53.23%{transform:translate(1.1px,2.2px) rotate(0.33deg)}53.55%{transform:translate(2.3px,-1.1px) rotate(0.68deg)}53.78%{transform:translate(-2.3px,1.1px) rotate(-0.68deg)}54.02%{transform:translate(1.1px,2.3px) rotate(0.34deg)}54.33%{transform:translate(2.3px,-1.2px) rotate(0.69deg)}54.57%{transform:translate(-2.3px,1.2px) rotate(-0.69deg)}54.80%{transform:translate(1.2px,2.3px) rotate(0.35deg)}55.12%{transform:translate(2.3px,-1.2px) rotate(0.70deg)}55.35%{transform:translate(-2.3px,1.2px) rotate(-0.70deg)}55.59%{transform:translate(1.2px,2.3px) rotate(0.35deg)}55.90%{transform:translate(2.4px,-1.2px) rotate(0.72deg)}56.14%{transform:translate(-2.4px,1.2px) rotate(-0.72deg)}56.37%{transform:translate(1.2px,2.4px) rotate(0.36deg)}56.69%{transform:translate(2.4px,-1.2px) rotate(0.73deg)}56.93%{transform:translate(-2.4px,1.2px) rotate(-0.73deg)}57.16%{transform:translate(1.2px,2.4px) rotate(0.36deg)}57.48%{transform:translate(2.5px,-1.2px) rotate(0.74deg)}57.71%{transform:translate(-2.5px,1.2px) rotate(-0.74deg)}57.95%{transform:translate(1.2px,2.5px) rotate(0.37deg)}58.26%{transform:translate(2.5px,-1.3px) rotate(0.75deg)}58.50%{transform:translate(-2.5px,1.3px) rotate(-0.75deg)}58.73%{transform:translate(1.3px,2.5px) rotate(0.38deg)}59.05%{transform:translate(2.5px,-1.3px) rotate(0.76deg)}59.28%{transform:translate(-2.5px,1.3px) rotate(-0.76deg)}59.52%{transform:translate(1.3px,2.5px) rotate(0.38deg)}59.83%{transform:translate(2.6px,-1.3px) rotate(0.78deg)}60.07%{transform:translate(-2.6px,1.3px) rotate(-0.78deg)}60.30%{transform:translate(1.3px,2.6px) rotate(0.39deg)}60.62%{transform:translate(2.6px,-1.3px) rotate(0.79deg)}60.86%{transform:translate(-2.6px,1.3px) rotate(-0.79deg)}61.09%{transform:translate(1.3px,2.6px) rotate(0.39deg)}61.41%{transform:translate(2.7px,-1.3px) rotate(0.80deg)}61.64%{transform:translate(-2.7px,1.3px) rotate(-0.80deg)}61.88%{transform:translate(1.3px,2.7px) rotate(0.40deg)}62.19%{transform:translate(2.7px,-1.4px) rotate(0.81deg)}62.43%{transform:translate(-2.7px,1.4px) rotate(-0.81deg)}62.66%{transform:translate(1.4px,2.7px) rotate(0.41deg)}62.98%{transform:translate(2.7px,-1.4px) rotate(0.82deg)}63.21%{transform:translate(-2.7px,1.4px) rotate(-0.82deg)}63.45%{transform:translate(1.4px,2.7px) rotate(0.41deg)}63.76%{transform:translate(2.8px,-1.4px) rotate(0.83deg)}64.00%{transform:translate(-2.8px,1.4px) rotate(-0.83deg)}64.23%{transform:translate(1.4px,2.8px) rotate(0.42deg)}64.55%{transform:translate(2.8px,-1.4px) rotate(0.85deg)}64.79%{transform:translate(-2.8px,1.4px) rotate(-0.85deg)}65.02%{transform:translate(1.4px,2.8px) rotate(0.42deg)}65.34%{transform:translate(2.9px,-1.4px) rotate(0.86deg)}65.57%{transform:translate(-2.9px,1.4px) rotate(-0.86deg)}65.81%{transform:translate(1.4px,2.9px) rotate(0.43deg)}66.12%{transform:translate(2.9px,-1.4px) rotate(0.87deg)}66.36%{transform:translate(-2.9px,1.4px) rotate(-0.87deg)}66.59%{transform:translate(1.4px,2.9px) rotate(0.43deg)}66.91%{transform:translate(2.9px,-1.5px) rotate(0.88deg)}67.14%{transform:translate(-2.9px,1.5px) rotate(-0.88deg)}67.38%{transform:translate(1.5px,2.9px) rotate(0.44deg)}67.69%{transform:translate(3.0px,-1.5px) rotate(0.89deg)}67.93%{transform:translate(-3.0px,1.5px) rotate(-0.89deg)}68.16%{transform:translate(1.5px,3.0px) rotate(0.45deg)}68.48%{transform:translate(3.0px,-1.5px) rotate(0.90deg)}68.72%{transform:translate(-3.0px,1.5px) rotate(-0.90deg)}68.95%{transform:translate(1.5px,3.0px) rotate(0.45deg)}69.27%{transform:translate(3.1px,-1.5px) rotate(0.92deg)}69.50%{transform:translate(-3.1px,1.5px) rotate(-0.92deg)}69.74%{transform:translate(1.5px,3.1px) rotate(0.46deg)}70.05%{transform:translate(3.1px,-1.5px) rotate(0.93deg)}70.29%{transform:translate(-3.1px,1.5px) rotate(-0.93deg)}70.52%{transform:translate(1.5px,3.1px) rotate(0.46deg)}70.84%{transform:translate(3.1px,-1.6px) rotate(0.94deg)}71.07%{transform:translate(-3.1px,1.6px) rotate(-0.94deg)}71.31%{transform:translate(1.6px,3.1px) rotate(0.47deg)}72.5%,100%{transform:none}}
-.ge2 .hd{animation:hpop 14s .5s infinite}
+.ge2 .hd{animation:hpop 10s .5s infinite}
 @keyframes hpop{0%,72%{transform:none;opacity:1;filter:none;animation-timing-function:cubic-bezier(.2,.8,.3,1)}75.5%{transform:scale(1.9);opacity:0;filter:blur(7px)}76%,90%{transform:scale(.7);opacity:0;filter:none}95%,100%{transform:none;opacity:1}}
 .burst{position:absolute;left:48%;top:40%;width:0;height:0}
 .burst i{position:absolute;left:0;top:0;border-radius:3px;opacity:0}
-.ge2 .burst i{animation:hburst 14s .5s infinite}
+.ge2 .burst i{animation:hburst 10s .5s infinite}
 @keyframes hburst{0%,72%{transform:none;opacity:0}72.4%{opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}80%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:1}84%,100%{transform:translate(var(--dx),calc(var(--dy) + 26px)) rotate(var(--r));opacity:0}}
 .nl{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:2px;font-size:var(--t-sm);color:var(--muted);line-height:1.3}
 .nl span:nth-child(2){text-align:center}.nl span:nth-child(3){text-align:right}
@@ -224,10 +224,12 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .chip{display:block;flex:none;width:44px;height:30px;border-radius:6px;background:var(--panel);position:relative}
 .chip::before{content:"";position:absolute;left:8px;top:9px;width:7px;height:7px;border-right:2.5px solid var(--c-instr);border-top:2.5px solid var(--c-instr);transform:rotate(45deg)}
 .chip::after{content:"";position:absolute;left:22px;top:8px;width:7px;height:14px;background:#fff;animation:blink 1s steps(1) infinite}
-.pv-tk{align-self:stretch;display:flex;gap:0;animation:mgap 6s infinite}
-.pv-tk i{flex:1;height:54px;background:var(--panel);animation:mtk 6s infinite}
+.pv-tk{position:relative;align-self:stretch;display:flex;gap:0;animation:mgap 6s infinite}
+.pv-tk i{flex:1;height:54px;background:var(--panel);animation:mtk 6s infinite;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:600;font-size:var(--t-lg);color:transparent}
+.pv-tk b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:var(--t-md);font-weight:600;z-index:1;animation:mbig 6s infinite}
+@keyframes mbig{0%,18%{opacity:1}26%,94%{opacity:0}100%{opacity:1}}
 @keyframes mgap{0%,20%{gap:0}36%,92%{gap:10px}100%{gap:0}}
-@keyframes mtk{0%,20%{background:var(--panel);border-radius:0;box-shadow:none}36%,92%{background:#fff;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line)}100%{background:var(--panel);border-radius:0;box-shadow:none}}
+@keyframes mtk{0%,20%{background:var(--panel);border-radius:0;box-shadow:none;color:transparent}36%,92%{background:#fff;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--accent)}100%{background:var(--panel);border-radius:0;box-shadow:none;color:transparent}}
 .pv-ag{align-self:stretch;display:flex;margin-top:-12px;animation:mag 6s infinite}
 .pv-ag span{flex:1;display:flex;flex-direction:column;align-items:center}
 .pv-ag u,.pv-tree u{display:block;width:2px;height:22px;background:var(--muted)}
@@ -666,3 +668,47 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .trick .term{margin-top:auto}
 .trick .term .ln{font-size:var(--t-xs);padding:10px 14px}
 .trick .term .sl.stl{font-size:var(--t-xs)}
+
+/* title: you prompt an agent, results flow out to the right */
+.tflow{display:block;width:800px;height:auto;margin-bottom:26px;overflow:visible}
+.tflow .trk{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:3 7}
+.tflow .tp path{fill:#fff;stroke:var(--gate);stroke-width:2;stroke-linejoin:round}
+.tflow .tp .ln{fill:none;stroke:var(--gate);stroke-width:1.8;stroke-linecap:round}
+.tflow .tr{fill:var(--accent)}
+.tflow .tr .o{fill:#fff;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.tflow .tr .a{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tflow .tr .k{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tflow .tbot{animation:bob 1.8s ease-in-out infinite}
+
+/* ticket: the issue in the middle, one section per press, a callout beside each */
+.tkt{display:grid;grid-template-columns:1fr 600px 1fr;column-gap:30px;align-items:center}
+.tkt .tc{grid-column:2;background:var(--card);border-left:1px solid var(--line);border-right:1px solid var(--line);padding:6px 28px;font-size:var(--t-md);line-height:1.4}
+.tkt .tc.tc-a{border-top:1px solid var(--line);border-radius:10px 10px 0 0;padding-top:20px}
+.tkt .tc.tc-z{border-bottom:1px solid var(--line);border-radius:0 0 10px 10px;padding-bottom:20px}
+.tkt h3{font-size:var(--t-body)}.tkt h3 span{color:var(--muted);font-weight:400}
+.tkt h4{font-size:var(--t-sm);font-weight:600;color:var(--muted);margin:6px 0 2px}
+.tkt ul{list-style:none;padding:0}
+.tkt li::before{content:"";display:inline-block;width:.78em;height:.78em;border:1.5px solid var(--muted);border-radius:3px;margin-right:.55em;vertical-align:-.06em}
+.tkt>i{display:block}
+.tco{font-size:var(--t-md);line-height:1.35;color:var(--muted);position:relative}
+.tco b{display:block;color:var(--ink);font-size:var(--t-lg)}
+.tco.l{text-align:right;grid-column:1}.tco.r{grid-column:3}
+.tco::after{content:"";position:absolute;top:.75em;width:18px;height:2px;background:var(--accent)}
+.tco.l::after{right:-26px}.tco.r::after{left:-26px}
+.tkt .tc>*{transition:opacity .45s,transform .45s}
+.tkt .tco{transition:opacity .45s .15s,transform .45s .15s}
+.tkt .s1>*,.tkt .s2>*,.tkt .s3>*,.tkt .s4>*,.tkt .s5>*,.tkt .tco{opacity:0;transform:translateY(6px)}
+.ge1 .tkt .s1>*,.ge2 .tkt .s2>*,.ge3 .tkt .s3>*,.ge4 .tkt .s4>*,.ge5 .tkt .s5>*{opacity:1;transform:none}
+.ge1 .tkt .tco.s1,.ge2 .tkt .tco.s2,.ge3 .tkt .tco.s3,.ge4 .tkt .tco.s4,.ge5 .tkt .tco.s5{opacity:1;transform:none}
+/* recap: icons that call back to the earlier slides, left of each number */
+.recap li{grid-template-columns:50px 56px 1fr;margin-bottom:18px}
+.recap li::before{grid-column:2;grid-row:1/span 2}
+.recap .rx{grid-column:1;grid-row:1/span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.recap .rx img{height:42px;width:auto}
+.recap .rx img:first-child:nth-last-child(2),.recap .rx img:nth-child(2){height:24px}
+.recap li>b,.recap li>span:not(.rx){grid-column:3}
+.tkt .tc p,.tkt .tc li{font-size:var(--t-md);line-height:1.4}
+.tkt .tco{font-size:var(--t-sm)}
+.tkt h3{font-size:var(--t-lg)}
+.tkt{align-items:stretch}.tkt .tco{align-self:center}
+.recap li{margin-bottom:14px}

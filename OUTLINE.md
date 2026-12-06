@@ -18,14 +18,14 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 
 | Slide | What it says | Visual |
 |---|---|---|
-| Title | Using coding agents for computational biology. How they work, how to structure the work, and how to get the most out of them | Title with a row of icons (helix, clusters, terminal, agent) |
+| Title | Using coding agents for computational biology. How they work, how to structure the work, and how to get the most out of them | Animated flow above the rule: you (human icon) send prompts to the agent, results (charts, documents, checks) stream out to the right |
 | Quick survey | Nine quick, anonymous questions | Large QR code, typed link, the nine questions |
 | What the room said | Results of the survey, sent out earlier in the day. Written by `tools/poll.py <Forms export .xlsx or .csv>`; a placeholder until then. Updates live during the talk when `tools/poll_watch.py` runs (see HANDOFF, On the day) | Nine small bar charts, top answer highlighted; bars slide to new values as answers arrive |
 | What this is and isn't | Is: how to get the most out of agents and why, principles for any tool, Claude Code as the example, my daily setup as an example to adapt. Isn't: PHI, policy, safety; a ranking; prompt tricks | Two columns with icons |
-| Code is no longer the bottleneck | Decisions are. Time on methods and code shrinks; deciding, reviewing and understanding take over | Before/now bars on a share-of-time axis, then a head-as-bottleneck graphic: zeros and ones stream in, the fill rises and turns from amber to red, charts, documents and checks come out |
+| Code is no longer the bottleneck | Decisions are. Time on methods and code shrinks; deciding, reviewing and understanding take over | Before/now bars on a share-of-time axis, then a head-as-bottleneck graphic: zeros and ones stream in, the fill rises and turns from amber to red, charts, documents and checks come out (10 s loop) |
 | Why structure still matters | Agents produce more than you can keep up with. Option 1: slow down (read everything). Option 2: build structure (you can trust); the talk is the second | Two filling bars, two options, a box on the second |
 | The goal | The goal has not changed: robust science, reproducible analyses, correct code, results that benefit patients | Four blocks with icons, one per press |
-| Menu | Three acts: how agents work, structuring the work, how I run it | Clickable acts, each with a looping preview |
+| Menu | Three acts: how agents work, structuring the work, orchestrating agents | Clickable acts, each with a looping preview; act 2: a dark "One big task" box splits into A, B, C, D, each with an agent |
 
 ### Act 1: How agents work
 
@@ -41,12 +41,11 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 | Slide | What it says | Visual |
 |---|---|---|
 | One big prompt | "Analyse this dataset" returns a result, because the agent does not stop to ask, but it silently answers QC, doublets, batch, integration, annotation, comparison. Result: code and figures with no record of what was decided or why | Prompt across the top, six questions in two columns, result line |
-| Reach a shared understanding first | Before any code, you and the agent clear up what is being done, one question at a time. The agent is a collaborator at this stage; the more specific the instructions, the less to worry about in what it does. Written down, the plan is what the code gets compared against later | You and the agent either side of a plan under fog; each press clears one answer; last press marks it written down |
-| A grilling session | What a grilling session looks like: a round of questions, each with options and a recommended answer; answers typed back; a follow-up round; then the spec is written. Skill from Matt Pocock | Simulated terminal, four presses |
+| Reach a shared understanding first | Before any code, you and the agent clear up what is being done, one question at a time. The agent is a collaborator at this stage; specific instructions leave less to worry about later. Written down, the plan is what the code gets compared against later | You and the agent either side of a plan under fog; each press clears one answer; last press marks it written down |
 | Understanding → spec → tickets | The vague prompt is replaced by grilling, which gives a written plan. To enact it, the plan is cut into vertical slices with dependencies, one session each; independent slices run in parallel | Five presses: the prompt moves to the top left; it is crossed out and grilling and the plan appear, then the question; tickets drop in; dependencies; sessions |
-| A ticket an agent can build | A work ticket tells an agent, in enough detail to work unattended, what to do and how to know it is done: summary, what to build, acceptance criteria it can check, blocked by, label (ready-for-agent or ready-for-human) | What each section is for on the left; one press shows a mock GitHub issue on the right |
+| A ticket an agent can build | The ticket alone, centred: title, then one press each for labels, summary, what to build, acceptance criteria, blocked by, with a short callout beside each section | Ticket builds piece by piece, callouts alternate left and right |
 | Why GitHub | Issues scope the work, pull requests answer them. Each step is its own narrowly scoped session: a planning session with you, a fresh build session, an independent and adversarial review by a different agent, and a person merges. Agents and collaborators read the same thing. Minimum: a markdown task board | Issue to merge chain arriving card by card; press 1 shows who does each step and marks the reviewer; press 2 the points and task board |
-| Recap: from a prompt to tickets | Pause. Interview first; write the plan down; cut it into work tickets; run each through GitHub. Why it works: one ticket per session keeps context low (act 1 rules) for the best performance; each session has a scoped start and end, so less cognitive load; after the fog it is working through the pieces. Hard decisions still come up. Next: setting up the repo | Numbered list arriving one by one; press 1 the "Why this works" box; press 2 the hard-decisions note and "Next" |
+| Recap: from a prompt to tickets | Pause. Interview first; write the plan down; cut it into work tickets; run each through GitHub. Why it works: one ticket per session keeps context low (act 1 rules) for the best performance; each session has a scoped start and end, so less cognitive load; after the fog it is working through the pieces. Hard decisions still come up. Next: setting up the repo | Numbered list arriving one by one; press 1 the "Why this works" box; press 2 the hard-decisions note and "Next"; an icon left of each number calls back to earlier slides (you and the agent, the file on disk, tickets, the loop) |
 | Set up the repo | Glossary (shared language), coding standards (consistency; an agent can draft them), a decisions folder, a predictable folder structure. Plain markdown and pointers: the agent gets what it needs, when it needs it | Four rows on the left; one press shows an example repo tree on the right with "these are just markdown files and pointers; the agent reads the entry file each time it starts" |
 | The repo is the memory | A short entry file of pointers beats a long one | Lean file next to a bloated one |
 | No one right way | Guidelines online are starting points; the setup is something to iterate on. Step out of the analysis and ask the agent to assess the workflow and propose changes that prevent repeated problems | Bullets, an example prompt and what comes back |
@@ -96,3 +95,9 @@ Poll tool: Microsoft Forms in Present mode (fallback: Poll Everywhere free plan)
 - Optional: real screenshots for "Stage 1: a session per ticket" and "Stage 2: mission control".
 
 Out of the order (files kept): Shared versus personal (cut 5 Dec for time).
+
+### Appendix
+
+| Slide | Content | Visual |
+|---|---|---|
+| A grilling session | What a grilling session looks like: a round of questions, each with options and a recommended answer; answers typed back; a follow-up round; then the spec is written. Skill from Matt Pocock. Moved to the appendix on 5 Dec for time | Simulated terminal, four presses |

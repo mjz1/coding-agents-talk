@@ -48,7 +48,7 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 ## State of the reworked slides
 
 - **Quick survey**: nine questions, large QR (`assets/poll-qr.png`), typed link. The Microsoft Forms poll is live and anonymous: https://forms.cloud.microsoft/r/YVH4rtCybg. Answer options are in `OUTLINE.md`.
-- **Code is no longer the bottleneck**: two presses. First: the "Now" bar slides down out of "Before" and its segments resize. Second: the bottleneck graphic (dots streaming into a generated head that fills, shakes, bursts and resets on a 14-second loop).
+- **Code is no longer the bottleneck**: two presses. First: the "Now" bar slides down out of "Before" and its segments resize. Second: the bottleneck graphic (dots streaming into a generated head that fills, shakes, bursts and resets on a 10-second loop).
 - **Why structure still matters**: bars fill on entry; three presses reveal option 1, option 2, then a box and tag on option 2 while option 1 dims.
 - **The goal**: four blocks, one per press.
 - **Menu (three acts)**: acts appear one per press, each with a looping preview.
