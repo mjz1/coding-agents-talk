@@ -1,0 +1,43 @@
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="In the terminal" data-steps="4">
+  <h2>In the terminal: every session in one window</h2>
+  <div class="vmid">
+    <div class="tw">
+      <div class="tw-p tw-side p1"><b class="tw-n">1</b>
+        <div class="tw-h">spaces</div>
+        <div class="tw-on">scrna-toy <span>main</span></div>
+        <div>├ orchestrator</div><div>├ orc-1 qc</div><div class="tw-sel">├ orc-2 doublets</div><div>├ orc-3 integrate</div><div>└ orc-review-11</div>
+        <div class="tw-h" style="margin-top:14px">agents</div>
+        <div><span class="dot done"></span> orc-1 <i>done</i></div><div><span class="dot waiting"></span> orc-2 <i>input</i></div><div><span class="dot working"></span> orc-3 <i>working</i></div>
+      </div>
+      <div class="tw-p tw-chat p2"><b class="tw-n">2</b>
+        <div class="tw-in">sweep</div>
+        <div>2 changes.</div>
+        <div><b>#1 qc</b>: the review bot approved PR #11; merged under your standing rule.</div>
+        <div><b>#2 doublets</b>: P07 has 18% predicted doublets; the others 4 to 7%.</div>
+        <div class="tw-d"><b>D1</b> orc-2: (a) the default threshold; (b) a threshold per sample, the worker's pick; (c) flag P07 and stop.</div>
+        <div class="tw-in">D1 b</div>
+        <div class="tw-m">D1 → b · sent to orc-2 · logged</div>
+        <div class="tw-sl">orchestrator · strongest model · high · ctx 23%</div>
+      </div>
+      <div class="tw-p p3"><b class="tw-n">3</b>
+        <div class="tw-h">agents · 1 input · 2 working</div>
+        <div class="tw-g">Needs input</div><div><span class="ye">*</span> orchestrator <i>D1: threshold per sample?</i></div>
+        <div class="tw-g">Working</div><div><span class="bl">*</span> orc-2 <i>per-sample threshold</i></div><div><span class="bl">*</span> orc-3 <i>tests first</i></div>
+        <div class="tw-g">Completed <i>4</i></div>
+      </div>
+      <div class="tw-p p4"><b class="tw-n">4</b>
+        <div class="tw-h">board</div>
+        <div class="tw-g ye">WAITING ON YOU (0)</div>
+        <div class="tw-g">ACTIVE (2)</div>
+        <div>orc-2 #2 doublets <i>working</i></div><div>orc-3 #3 integrate <i>working</i></div>
+        <div class="tw-g">WATCHING (1)</div><div>#4 cluster <i>after #3 merges</i></div>
+      </div>
+    </div>
+    <div class="tw-cap">
+      <p class="rev r1"><b><span class="tw-n">1</span>herdr</b>A workspace per worker. Attach to any session to watch or step in.</p>
+      <p class="rev r2"><b><span class="tw-n">2</span>The orchestrator</b>The one conversation you talk to.</p>
+      <p class="rev r3"><b><span class="tw-n">3</span>Agents view</b>Claude Code's list of background sessions: needs input, working, done.</p>
+      <p class="rev r4"><b><span class="tw-n">4</span>The board</b>A viewer that redraws whenever the board file changes.</p>
+    </div>
+  </div>
+</section>

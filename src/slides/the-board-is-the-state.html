@@ -1,4 +1,22 @@
-<section class="slide center" data-sec="3 · Orchestrating agents" data-title="The board is the state">
-  <p class="statement">The board is the state, not the session's memory.</p>
-  <p style="margin-top:30px;max-width:900px" class="muted">I can clear the orchestrator at any time and lose nothing. It is act 1, applied to itself.</p>
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="The setup is plain text" data-steps="3">
+  <h2>It is all plain text, built with an agent</h2>
+  <div class="vmid">
+    <div class="cols" style="grid-template-columns:540px 1fr;align-items:center">
+      <div class="file"><div class="fname">The setup is files in git</div><pre><b>kit/</b>               shared, its own repo
+  CHARTER.md       the orchestrator's role
+  RULES.md         for every worker
+  BRIEF_TEMPLATE.md
+  COMMANDS.md      launch, message, merge
+  board.py         the only board editor
+<b>state/</b>             private, never pushed
+  BOARD.md         decisions, workers
+  LOCAL.md         your standing answers
+  briefs/  log/  DONE.md</pre></div>
+      <ul class="rules">
+        <li class="rev r1"><img class="ic" src="assets/icons/rules-state-on-disk.png" alt=""><div><b>The board is the state.</b> Clear the orchestrator at any time and lose nothing: act 1, applied to itself.</div></li>
+        <li class="rev r2"><img class="ic" src="assets/icons/levels-skill.png" alt=""><div><b>Standing answers accumulate.</b> Each correction becomes a rule, in your words with the date, so the same question is not asked twice.</div></li>
+        <li class="rev r3"><img class="ic" src="assets/icons/res-kit.png" alt=""><div><b>Built, not installed.</b> Iterated with Claude Code until it fit the work. Take it as far as you want.</div></li>
+      </ul>
+    </div>
+  </div>
 </section>

@@ -23,7 +23,7 @@ why-orchestrate
 stage-3-the-orchestrator
 the-board
 the-board-is-the-state
-stage-2-mission-control
+in-the-terminal
 decision-gates
 review-and-evidence
 stretching-usage

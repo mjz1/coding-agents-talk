@@ -64,7 +64,7 @@ function board(el) {
     {cmd:'/orchestrator', out:'read LOCAL.md, BOARD.md, CHARTER.md · sweep: nothing changed',
      rows:[R('toy-orc-1','#1 QC','working','','build, test first'), R('toy-orc-2','#2 Doublets','working','','build, test first'), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')]},
     {cmd:'sweep', out:'2 changes',
-     rows:[R('toy-orc-1','#1 QC','done','review','PR #11 open, bot requested',1), R('toy-orc-2','#2 Doublets','decision','me: D1','',1), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')],
+     rows:[R('toy-orc-1','#1 QC','done','review','PR #11 open, bot requested',1), R('toy-orc-2','#2 Doublets','decision','you: D1','',1), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')],
      dec:'<b>D1</b> · toy-orc-2 · P07 has 18% predicted doublets; the others have 4 to 7%.<br>&nbsp;&nbsp;a) remove with the default threshold&nbsp;&nbsp; b) set the threshold per sample&nbsp;&nbsp; c) flag P07 and stop'},
     {cmd:'D1 b', out:'D1 → b · sent to toy-orc-2 · logged with today\'s date',
      rows:[R('toy-orc-1','#1 QC','done','review','PR #11 open, bot requested'), R('toy-orc-2','#2 Doublets','working','','per-sample threshold',1), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')]},
