@@ -789,7 +789,7 @@ h2{max-width:none}
 .keep .ic.sm{width:36px;height:36px;margin-right:10px;vertical-align:0}
 .swarm{display:grid;grid-template-columns:120px 1fr 360px;gap:28px;align-items:center}
 .swarm .you{display:flex;flex-direction:column;align-items:center;font-size:var(--t-lg)}
-.swarm .you img{height:96px;width:auto;margin-bottom:6px}
+
 .sess{display:flex;flex-direction:column;gap:8px}
 .sess div{background:var(--panel);color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-sm);border-radius:8px;padding:9px 14px;display:flex;align-items:center;gap:10px}
 .sess i{font-style:normal;color:var(--panel-muted);margin-left:auto}
@@ -797,8 +797,6 @@ h2{max-width:none}
 .ge1 .sess div{animation:sessin .5s cubic-bezier(.16,1,.3,1) both}
 .ge1 .sess div:nth-child(2){animation-delay:.2s}.ge1 .sess div:nth-child(3){animation-delay:.4s}.ge1 .sess div:nth-child(4){animation-delay:.6s}.ge1 .sess div:nth-child(5){animation-delay:.8s}
 @keyframes sessin{0%{opacity:0;transform:translateX(24px)}100%{opacity:1;transform:none}}
-.ge1 .you img{animation:youshake 3s 1.4s infinite}
-@keyframes youshake{0%,88%,100%{transform:none}90%{transform:rotate(-4deg)}94%{transform:rotate(4deg)}}
 .swarm-t{color:var(--muted)}
 /* tips: seven cards, four columns */
 .tricks{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 26px}
@@ -806,6 +804,87 @@ h2{max-width:none}
 .trick p{font-size:var(--t-sm)}
 .trick .th .ic{width:46px;height:46px}
 .trick .term .ln,.trick .term .sl.stl{white-space:normal;overflow-wrap:anywhere}
+/* Why orchestrate: the bottleneck head from the opening, in place of the person; it fills and bursts from the first press */
+.swarm{grid-template-columns:180px 1fr 360px}
+.swarm .headbox{position:relative;left:auto;top:auto;margin:0 0 4px;width:160px;height:160px}
+.ge1 .swarm .hfill i{animation:hfill 10s 1s infinite}
+.ge1 .swarm .headbox{animation:hshake 10s 1s infinite linear}
+.ge1 .swarm .hd{animation:hpop 10s 1s infinite}
+.ge1 .swarm .burst i{animation:hburst 10s 1s infinite}
+/* The orchestrator: built top-down, one piece per press, callouts on alternating sides (the .tkt pattern) */
+.otr{display:grid;grid-template-columns:1fr 600px 1fr;column-gap:28px;align-items:center}
+.otr>.tco{align-self:center}
+.otr .ot-c1{grid-row:1}.otr .ot-c2{grid-row:2}.otr .ot-c3{grid-row:3}.otr .ot-c4{grid-row:4}
+.ot-you,.ot-mid,.ot-wk,.ot-pr{grid-column:2}
+.ot-you{grid-row:1;display:flex;flex-direction:column;align-items:center;font-size:var(--t-lg);position:relative}
+.ot-you img{height:70px;width:auto;margin-bottom:4px}
+.ot-ask{position:absolute;right:calc(50% + 56px);top:18px;white-space:nowrap;font-family:var(--mono);font-size:var(--t-sm);background:#fdf3e7;border:1.5px solid var(--gate);color:var(--gate);border-radius:8px;padding:6px 12px;opacity:0;transform:translateY(16px);transition:opacity .4s 1.1s,transform .5s 1.1s}
+.ge4 .ot-ask{opacity:1;transform:none}
+.ot-mid{grid-row:2}.ot-wk{grid-row:3}.ot-pr{grid-row:4}
+.otr svg{display:block;width:100%;overflow:visible}
+.otr svg path{fill:none;stroke:var(--muted);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.otr svg path.up{stroke:var(--gate);stroke-width:3;stroke-dasharray:8 8;opacity:0}
+.ge4 .otr svg path.up{opacity:1;animation:otup .7s linear infinite}
+@keyframes otup{to{stroke-dashoffset:16}}
+.ot-v{height:28px}
+.ot-row{position:relative;display:flex;justify-content:center;align-items:center}
+.ot-row .ot-board{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.ot-row .arr{position:absolute;left:158px;top:50%;margin-top:-11px}
+.otr .node{display:flex;align-items:center;gap:12px;text-align:left}
+.otr .node.o{font-size:var(--t-lg);padding:10px 20px}
+.otr .node .bot{width:42px}
+.ot-board{background:var(--card);border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:var(--t-xs);overflow:hidden;width:150px}
+.ot-board .fname{color:var(--muted);background:#fbfaf7;border-bottom:1px solid var(--line);padding:4px 10px}
+.ot-board div:not(.fname){padding:2px 10px}
+.ot-fan{height:32px}
+.ot-ws{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ot-ws .node{font-family:var(--mono);font-size:var(--t-sm);font-weight:500;padding:6px 8px;gap:8px;justify-content:center;position:relative}
+.ot-ws .node .bot{width:28px}
+.ot-ws .dot{margin-right:.4em;background:var(--line)}
+.ge2 .ot-ws .dot{background:#60a5fa;animation:pulse 1.2s infinite}
+.ge3 .ot-ws .w1 .dot{background:#4ade80;animation:none}
+.ge4 .ot-ws .w2 .dot{background:#fbbf24;animation:none}
+.ge4 .ot-ws .w2{border-color:var(--gate)}
+.ot-q{position:absolute;right:-10px;top:-14px;font-family:var(--mono);font-size:var(--t-xs);background:var(--gate);color:#fff;border-radius:999px;padding:2px 9px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
+.ge4 .ot-q{opacity:1;transform:none}
+.ot-pr>div{width:calc((100% - 32px)/3);display:flex;flex-direction:column;align-items:stretch}
+.ot-pr .ot-v{height:30px}
+.ot-pr .node{font-size:var(--t-sm);display:block;text-align:center;padding:8px 6px;border-color:var(--accent)}
+.ot-end{text-align:center;margin-top:22px}
+.ot-end b{color:var(--accent)}
+.otr .s1,.otr .s2,.otr .s3,.otr .s4,.ot-end{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.otr>.tco{transition:opacity .45s .2s,transform .45s .2s}
+.ge1 .otr .s1,.ge2 .otr .s2,.ge3 .otr .s3,.ge4 .otr .s4,.ge5 .ot-end{opacity:1;transform:none}
+/* In the terminal: a mock-up of the four-pane window (herdr sidebar, orchestrator chat, agents view, board); each pane lights up with its caption */
+.tw{display:grid;grid-template-columns:200px 1fr 390px;grid-template-rows:auto auto;gap:6px;background:var(--panel);border-radius:12px;padding:8px;color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-xs);line-height:1.5;height:392px}
+.tw-p{position:relative;border:1.5px solid #2a323c;border-radius:6px;padding:10px 12px;overflow:hidden;transition:border-color .35s,box-shadow .35s}
+.tw-side{grid-row:1/3;background:#0d1014}
+.tw-chat{grid-row:1/3;display:flex;flex-direction:column;gap:7px}
+.tw i{font-style:normal;color:var(--panel-muted);float:right}
+.tw-h{color:var(--panel-muted);margin-bottom:4px}
+.tw-on{color:#fff}.tw-on span{color:#c084fc;margin-left:6px}
+.tw-sel{background:#1f2630;border-radius:4px;margin:0 -6px;padding:0 6px}
+.tw-in{color:#fff}.tw-in::before{content:"› ";color:var(--c-instr)}
+.tw-d{border-left:3px solid #fbbf24;padding-left:10px}
+.tw-d b,.tw .ye{color:#fbbf24}.tw .bl{color:#60a5fa}
+.tw-m{color:var(--panel-muted)}
+.tw-g{color:#fff;margin-top:6px}
+.tw-sl{margin-top:auto;color:var(--panel-muted);border-top:1px solid #2a323c;padding-top:6px}
+.tw-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#2a323c;color:var(--panel-ink);font:600 var(--t-xs) var(--sans)}
+.tw-p>.tw-n{position:absolute;right:8px;top:8px;transition:background .35s}
+.ge1 .tw .p1,.ge2 .tw .p2,.ge3 .tw .p3,.ge4 .tw .p4{border-color:var(--c-instr);box-shadow:0 0 0 3px #2dd4bf33}
+.ge1 .tw .p1>.tw-n,.ge2 .tw .p2>.tw-n,.ge3 .tw .p3>.tw-n,.ge4 .tw .p4>.tw-n{background:var(--accent);color:#fff}
+.tw-cap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:18px}
+.tw-cap p{font-size:var(--t-sm);color:var(--muted);line-height:1.35}
+.tw-cap b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:var(--t-lg);margin-bottom:4px}
+.tw-cap .tw-n{background:var(--accent);color:#fff}
+/* Stretching usage: three plan tiers */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plans>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 18px}
+.plans>div:last-child{border-color:var(--accent);border-width:2px}
+.plans b{font-family:var(--serif);font-size:var(--t-xl);line-height:1}
+.plans span{display:block;font-size:var(--t-sm);color:var(--muted);margin:2px 0 10px}
+.plans p{font-size:var(--t-md);line-height:1.35}
 </style>
 </head>
 <body>
@@ -1232,7 +1311,7 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
       <span><img class="ic sm" src="assets/icons/rules-state-on-disk.png" alt="">A repo that remembers</span>
     </div>
     <div class="swarm rev r1">
-      <div class="you"><img src="assets/human.png" alt=""><b>You</b></div>
+      <div class="you"><div class="headbox"><div class="hd"><img src="assets/bottleneck.png" alt=""><div class="hfill"><i></i></div></div><div class="burst"><i style="--dx:118px;--dy:-9px;--r:-18deg;background:#c2570c;width:10px;height:8px"></i><i style="--dx:107px;--dy:24px;--r:61deg;background:#e8935c;width:9px;height:13px"></i><i style="--dx:53px;--dy:76px;--r:46deg;background:#1a1d21;width:11px;height:9px"></i><i style="--dx:38px;--dy:88px;--r:-166deg;background:#0e6f66;width:9px;height:8px"></i><i style="--dx:-44px;--dy:77px;--r:108deg;background:#f0b48a;width:13px;height:9px"></i><i style="--dx:-89px;--dy:66px;--r:-62deg;background:#c2570c;width:9px;height:12px"></i><i style="--dx:-178px;--dy:42px;--r:214deg;background:#e8935c;width:9px;height:7px"></i><i style="--dx:-136px;--dy:-14px;--r:-22deg;background:#1a1d21;width:11px;height:8px"></i><i style="--dx:-140px;--dy:-35px;--r:-175deg;background:#0e6f66;width:13px;height:13px"></i><i style="--dx:-84px;--dy:-117px;--r:-217deg;background:#f0b48a;width:9px;height:11px"></i><i style="--dx:-19px;--dy:-100px;--r:171deg;background:#c2570c;width:11px;height:8px"></i><i style="--dx:30px;--dy:-116px;--r:0deg;background:#e8935c;width:10px;height:8px"></i><i style="--dx:70px;--dy:-83px;--r:188deg;background:#1a1d21;width:7px;height:7px"></i><i style="--dx:129px;--dy:-71px;--r:-77deg;background:#0e6f66;width:11px;height:11px"></i></div></div><b>You</b></div>
       <div class="sess">
         <div><span class="dot waiting"></span>#2 doublets <i>threshold per sample, or the default?</i></div>
         <div><span class="dot done"></span>#1 qc <i>PR ready for review</i></div>
@@ -1240,99 +1319,135 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
         <div><span class="dot working"></span>#3 integrate <i>running</i></div>
         <div><span class="dot waiting"></span>#5 figures <i>blocked by #3: wait or mock?</i></div>
       </div>
-      <p class="mid swarm-t">Several sessions, in parallel or one after another, each asking for a decision. Switching between them is the cost, and the output from the start of the talk is back.</p>
+      <p class="mid swarm-t">Several sessions, in parallel or one after another, each asking for a decision. Switching between them costs attention. The bottleneck from the start of the talk is back.</p>
     </div>
     <p class="lead rev r2" style="margin-top:24px;color:var(--accent)"><b>Next:</b> one place that tracks the work and asks you only for decisions. That is orchestration.</p>
   </div>
 </section>
 
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="The orchestrator" data-sim="dispatch">
-  <h2>The orchestrator assigns and tracks; it never codes</h2>
-  <div class="cols wide-l grow">
-    <div>
-      <div class="orc sim">
-        <div class="node">Me</div><span class="arr both" aria-hidden="true"></span>
-        <div class="node o">Orchestrator<small>reads the board</small></div><span class="arr" aria-hidden="true"></span>
-        <div class="wk"><div class="node">toy-orc-1<span class="dot"></span>#1</div><div class="node">toy-orc-2<span class="dot"></span>#2</div><div class="node">toy-orc-3<span class="dot"></span>#3</div></div><span class="arr both" aria-hidden="true"></span>
-        <div class="node">GitHub<small>issues, PRs</small></div>
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="The orchestrator" data-steps="5">
+  <h2>The orchestrator: one session that runs the others</h2>
+  <div class="vmid">
+    <div class="otr">
+      <div class="ot-you"><img src="assets/human.png" alt=""><b>You</b><span class="ot-ask">D1 · per-sample threshold?</span></div>
+      <p class="tco r s4 ot-c1"><b>Decisions come back to one place</b>Answer in a few characters, or attach to the session and work in it.</p>
+
+      <p class="tco l s1 ot-c2"><b>An orchestrator session</b>Reads the board, asks what to work on next. Never codes.</p>
+      <div class="ot-mid s1">
+        <svg class="ot-v" viewBox="0 0 10 40" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V40"/><path class="up" d="M5 40V0"/></svg>
+        <div class="ot-row">
+          <div class="ot-board"><div class="fname">BOARD.md</div><div>#1 qc</div><div>#2 doublets</div><div>#3 integrate</div></div>
+          <span class="arr" aria-hidden="true"></span>
+          <div class="node o"><img class="bot" src="assets/agent.png" alt=""><span>Orchestrator<small>strongest model</small></span></div>
+        </div>
       </div>
-      <ul style="margin-top:22px">
-        <li>One worker per ticket, each in its own worktree.</li>
-        <li>Usually 4 to 8 workers at once, on a mid-effort model.</li>
-        <li>Near 400k tokens, a worker writes a handoff and a fresh one continues.</li>
-      </ul>
+
+      <div class="ot-wk s2">
+        <svg class="ot-fan" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0V16H100V40M300 16H500V40M300 0V40"/><path class="up" d="M300 40V0"/></svg>
+        <div class="ot-ws">
+          <div class="node w1"><img class="bot" src="assets/agent.png" alt=""><span><span class="dot"></span>#1 qc</span></div>
+          <div class="node w2"><img class="bot" src="assets/agent.png" alt=""><span><span class="dot"></span>#2 doublets</span><b class="ot-q">D1?</b></div>
+          <div class="node w3"><img class="bot" src="assets/agent.png" alt=""><span><span class="dot"></span>#3 integrate</span></div>
+        </div>
+      </div>
+      <p class="tco r s2 ot-c3"><b>A session per ticket</b>Each from a brief, in its own worktree.</p>
+
+      <p class="tco l s3 ot-c4"><b>Pre-approved: no intervention</b>Build, test, fresh-agent review, PR. You merge.</p>
+      <div class="ot-pr s3"><div><svg class="ot-v" viewBox="0 0 10 30" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V30"/></svg><div class="node">PR #11 on GitHub<small>reviewed by a fresh agent</small></div></div></div>
     </div>
-    <div class="file"><div class="fname">The setup is files</div><pre><b>kit/</b>               shareable
-  CHARTER.md       role, approvals
-  RULES.md         for every worker
-  BRIEF_TEMPLATE.md
-  HANDOFFS.md
-  board.py         edits the board
-<b>state/</b>             private
-  BOARD.md         a row per worker
-  LOCAL.md         my standing answers
-  DONE.md  logs/</pre></div>
+    <p class="lead ot-end s5"><b>One place to track all the work</b>, and to answer only what needs you.</p>
   </div>
 </section>
 
 <section class="slide" data-sec="3 · Orchestrating agents" data-title="The board" data-sim="board">
   <h2>The board: one row per worker, decisions numbered</h2>
   <div class="sim board"></div>
-  <p class="note" style="margin-top:12px">A sweep prints only what changed. I answer a decision in a few characters. Step with <kbd aria-label="right arrow"><span class="arr"></span></kbd>.</p>
+  <p class="mid" style="margin-top:14px">A sweep checks every session, PR and job against the board and prints only what changed. Each decision is a numbered question with options; the answer is a few characters.</p>
 </section>
 
-<section class="slide center" data-sec="3 · Orchestrating agents" data-title="The board is the state">
-  <p class="statement">The board is the state, not the session's memory.</p>
-  <p style="margin-top:30px;max-width:900px" class="muted">I can clear the orchestrator at any time and lose nothing. It is act 1, applied to itself.</p>
-</section>
-
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="Mission control">
-  <h2>Mission control: see every agent's state at a glance</h2>
-  <div class="cols wide-l grow">
-    <div>
-      <div class="win"><img class="slot" src="assets/herdr.png" alt="">
-        <div class="side">
-          <div class="sp">scrna-toy</div>
-          <div class="tab">#1 qc <span class="dot done"></span></div>
-          <div class="tab sel">#2 doublets <span class="dot waiting"></span></div>
-          <div class="tab">#3 integrate <span class="dot working"></span></div>
-          <div class="sp">another-repo</div>
-          <div class="tab">#40 docs <span class="dot working"></span></div>
-        </div>
-        <div class="main">
-          <span class="dim" style="color:var(--panel-muted)">scrna-toy › #2 doublets</span><br><br>
-          <span class="dot done"></span> Ran the doublet tests: 6 passed<br>
-          <span class="dot waiting"></span> Sample P07 has 18% predicted doublets;<br>&nbsp;&nbsp;the others have 4 to 7%.<br><br>
-          &nbsp;&nbsp;Waiting: threshold per sample,<br>&nbsp;&nbsp;or the default?
-        </div>
-      </div>
-      <div class="legend3"><span><span class="dot working"></span> working</span><span><span class="dot waiting"></span> waiting for me</span><span><span class="dot done"></span> done</span><span style="margin-left:auto">Mock-up of herdr</span></div>
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="The setup is plain text" data-steps="3">
+  <h2>It is all plain text, built with an agent</h2>
+  <div class="vmid">
+    <div class="cols" style="grid-template-columns:540px 1fr;align-items:center">
+      <div class="file"><div class="fname">The setup is files in git</div><pre><b>kit/</b>               shared, its own repo
+  CHARTER.md       the orchestrator's role
+  RULES.md         for every worker
+  BRIEF_TEMPLATE.md
+  COMMANDS.md      launch, message, merge
+  board.py         the only board editor
+<b>state/</b>             private, never pushed
+  BOARD.md         decisions, workers
+  LOCAL.md         your standing answers
+  briefs/  log/  DONE.md</pre></div>
+      <ul class="rules">
+        <li class="rev r1"><img class="ic" src="assets/icons/rules-state-on-disk.png" alt=""><div><b>The board is the state.</b> Clear the orchestrator at any time and lose nothing: act 1, applied to itself.</div></li>
+        <li class="rev r2"><img class="ic" src="assets/icons/levels-skill.png" alt=""><div><b>Standing answers accumulate.</b> Each correction becomes a rule, in your words with the date, so the same question is not asked twice.</div></li>
+        <li class="rev r3"><img class="ic" src="assets/icons/res-kit.png" alt=""><div><b>Built, not installed.</b> Iterated with Claude Code until it fit the work. Take it as far as you want.</div></li>
+      </ul>
     </div>
-    <ul>
-      <li>A space per repo, a tab per task.</li>
-      <li>Agents keep running when the app is closed.</li>
-      <li>Reaches other machines over SSH, and has phone apps.</li>
-      <li>I only look at the amber ones.</li>
-    </ul>
+  </div>
+</section>
+
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="In the terminal" data-steps="4">
+  <h2>In the terminal: every session in one window</h2>
+  <div class="vmid">
+    <div class="tw">
+      <div class="tw-p tw-side p1"><b class="tw-n">1</b>
+        <div class="tw-h">spaces</div>
+        <div class="tw-on">scrna-toy <span>main</span></div>
+        <div>├ orchestrator</div><div>├ orc-1 qc</div><div class="tw-sel">├ orc-2 doublets</div><div>├ orc-3 integrate</div><div>└ orc-review-11</div>
+        <div class="tw-h" style="margin-top:14px">agents</div>
+        <div><span class="dot done"></span> orc-1 <i>done</i></div><div><span class="dot waiting"></span> orc-2 <i>input</i></div><div><span class="dot working"></span> orc-3 <i>working</i></div>
+      </div>
+      <div class="tw-p tw-chat p2"><b class="tw-n">2</b>
+        <div class="tw-in">sweep</div>
+        <div>2 changes.</div>
+        <div><b>#1 qc</b>: the review bot approved PR #11; merged under your standing rule.</div>
+        <div><b>#2 doublets</b>: P07 has 18% predicted doublets; the others 4 to 7%.</div>
+        <div class="tw-d"><b>D1</b> orc-2: (a) the default threshold; (b) a threshold per sample, the worker's pick; (c) flag P07 and stop.</div>
+        <div class="tw-in">D1 b</div>
+        <div class="tw-m">D1 → b · sent to orc-2 · logged</div>
+        <div class="tw-sl">orchestrator · strongest model · high · ctx 23%</div>
+      </div>
+      <div class="tw-p p3"><b class="tw-n">3</b>
+        <div class="tw-h">agents · 1 input · 2 working</div>
+        <div class="tw-g">Needs input</div><div><span class="ye">*</span> orchestrator <i>D1: threshold per sample?</i></div>
+        <div class="tw-g">Working</div><div><span class="bl">*</span> orc-2 <i>per-sample threshold</i></div><div><span class="bl">*</span> orc-3 <i>tests first</i></div>
+        <div class="tw-g">Completed <i>4</i></div>
+      </div>
+      <div class="tw-p p4"><b class="tw-n">4</b>
+        <div class="tw-h">board</div>
+        <div class="tw-g ye">WAITING ON YOU (0)</div>
+        <div class="tw-g">ACTIVE (2)</div>
+        <div>orc-2 #2 doublets <i>working</i></div><div>orc-3 #3 integrate <i>working</i></div>
+        <div class="tw-g">WATCHING (1)</div><div>#4 cluster <i>after #3 merges</i></div>
+      </div>
+    </div>
+    <div class="tw-cap">
+      <p class="rev r1"><b><span class="tw-n">1</span>herdr</b>A workspace per worker. Attach to any session to watch or step in.</p>
+      <p class="rev r2"><b><span class="tw-n">2</span>The orchestrator</b>The one conversation you talk to.</p>
+      <p class="rev r3"><b><span class="tw-n">3</span>Agents view</b>Claude Code's list of background sessions: needs input, working, done.</p>
+      <p class="rev r4"><b><span class="tw-n">4</span>The board</b>A viewer that redraws whenever the board file changes.</p>
+    </div>
   </div>
 </section>
 
 <section class="slide" data-sec="3 · Orchestrating agents" data-title="Decision gates">
-  <h2>Decision gates: where I stay in the loop</h2>
+  <h2>Decision gates: where you stay in the loop</h2>
   <div class="vmid">
   <div class="gates hum">
     <div class="gs"><span class="p">Idea</span><div class="g none">.</div></div>
-    <div class="gs"><span class="p">Grill</span><div class="g">my answers</div></div>
-    <div class="gs"><span class="p">Spec</span><div class="g">I approve it</div></div>
+    <div class="gs"><span class="p">Grill</span><div class="g">your answers</div></div>
+    <div class="gs"><span class="p">Spec</span><div class="g">you approve it</div></div>
     <div class="gs"><span class="p">Tickets</span><div class="g none">.</div></div>
-    <div class="gs"><span class="p">Build</span><div class="g">pushes, cluster jobs</div></div>
-    <div class="gs"><span class="p">Review</span><div class="g">I read the PR</div></div>
+    <div class="gs"><span class="p">Build</span><div class="g">pre-approve, or asked</div></div>
+    <div class="gs"><span class="p">Review</span><div class="g">you read the PR</div></div>
     <div class="gs"><span class="p">Merge</span><div class="g">a person merges</div></div>
-    <div class="gs"><span class="p">Results</span><div class="g">I interpret them</div></div>
+    <div class="gs"><span class="p">Results</span><div class="g">you interpret them</div></div>
   </div>
   <ul class="rules tight">
     <li><img class="ic" src="assets/icons/gates-barrier.png" alt=""><div><b>Slow down at the gates.</b> Understand what happened before saying yes.</div></li>
-    <li><img class="ic" src="assets/icons/gates-batch.png" alt=""><div><b>Batch your reviews.</b> Switching between agents is the real cost.</div></li>
+    <li><img class="ic" src="assets/icons/gates-batch.png" alt=""><div><b>Pre-approve the routine.</b> Push and PR can go ahead; scientific calls come back to you.</div></li>
     <li><img class="ic" src="assets/icons/gates-scale.png" alt=""><div><b>Never run more agents than you can review.</b></div></li>
   </ul>
   </div>
@@ -1344,7 +1459,7 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
     <div class="layers">
       <div class="layer"><div class="n">1</div><div><h3>Self-check</h3><p>The author checks its change against the coding standards.</p></div></div>
       <div class="layer"><div class="n">2</div><div><h3>A fresh agent</h3><p>One that didn't write the code reviews it before every push.</p></div></div>
-      <div class="layer"><div class="n">3</div><div><h3>A bot, on request</h3><p>Runs on the cluster, so it can run the code on real data. A path map says what it may approve and what needs a person.</p></div></div>
+      <div class="layer"><div class="n">3</div><div><h3>A review bot, on request</h3><p>Can run the code on real data before it approves.</p></div></div>
       <div class="layer" style="border-color:var(--gate)"><div class="n" style="color:var(--gate)">4</div><div><h3>A person</h3><p>Always for specs, decisions, standards and anything substantial.</p></div></div>
     </div>
     <div>
@@ -1357,25 +1472,26 @@ Evidence: evidence/qc_counts_1.py</pre></div>
   </div>
 </section>
 
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="Stretching usage">
-  <h2>Stretching usage</h2>
-  <div class="cols grow">
-    <ul>
-      <li>A fresh session per task.</li>
-      <li>The expensive model plans; cheaper workers execute.</li>
-      <li>Subagents for wide searches: you keep the answer, not the file dumps.</li>
-    </ul>
-    <ul>
-      <li>A lean entry file.</li>
-      <li>Disconnect tools you aren't using: each one costs context in every session.</li>
-      <li>Hand off before the session compacts.</li>
-      <li>The prompt cache stays warm for an hour, so re-reading context is cheap. Past the hour, the next turn pays full price for all of it.</li>
-    </ul>
-  </div>
-  <div class="status stl" style="margin-top:8px"><span class="cy">~/scrna-toy</span><span class="pu">[worktree-toy-orc-3]</span><span class="ye">[m2?1]</span> <span class="ye">[14:32]</span> <span class="k">│</span> <span class="bl">Opus</span> <span class="k">effort:</span><span class="ma">medium</span> <span class="k">ctx:</span><span class="gr">38%</span> <span class="k">5h-left:</span><span class="gr">61%</span></div>
-  <div class="tips">
-    <div><img class="ic" src="assets/icons/usage-gauge.png" alt=""><p><b>Status line.</b> The two numbers to watch: context used, and how much of the 5-hour limit is left.</p></div>
-    <div><img class="ic" src="assets/icons/usage-warm.png" alt=""><p><b><a href="https://github.com/karanb192/cache-tax">Cache Tax</a>, a Claude Code mod.</b> <code>/keepwarm 90m</code> before a break: it pings the idle session at 50 minutes so the cache stays warm, and shows the rewrite cost before a cold send. Pings cost tokens, so pick a window you will be back within.</p></div>
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="Stretching usage" data-steps="1">
+  <h2>Stretching usage: orchestration within your plan</h2>
+  <div class="vmid">
+    <div class="cols" style="grid-template-columns:6fr 5fr;align-items:center">
+      <ul>
+        <li>A fresh session per task; hand off before it compacts.</li>
+        <li>The strongest model orchestrates and plans; workers run a mid-tier model at medium effort.</li>
+        <li>Subagents for wide searches: you keep the answer, not the file dumps.</li>
+        <li>Disconnect tools you aren't using: each one costs context in every session.</li>
+        <li>The prompt cache lasts an hour; past it, the next turn pays full price. <a href="https://github.com/karanb192/cache-tax">Cache Tax</a>'s <code>/keepwarm</code> keeps it warm over a break.</li>
+      </ul>
+      <div>
+        <div class="plans">
+          <div><b>$20</b><span>a month</span><p>One session at a time. Limits come quickly.</p></div>
+          <div><b>$100</b><span>a month</span><p>A few workers in parallel.</p></div>
+          <div><b>$200</b><span>a month</span><p>An orchestrator and many workers.</p></div>
+        </div>
+        <p class="mid rev r1" style="margin-top:22px"><b>Move up a plan</b> once the workflow pays off and you keep hitting the limit. Set the cost against the hours it saves.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1410,7 +1526,7 @@ Evidence: evidence/qc_counts_1.py</pre></div>
         <div class="node">PR</div><span class="arr back" aria-hidden="true"></span>
         <div class="node">Vendor B<small>reviews</small></div>
       </div></div>
-    <div class="blk"><h3>More orchestration</h3><p>An orchestrator per repo under a master, with mission control across machines.</p>
+    <div class="blk"><h3>More orchestration</h3><p>An orchestrator per repo under a master, with one view across machines.</p>
       <div class="dg dg-tree">
         <div class="node o">Master</div>
         <svg viewBox="0 0 348 22" preserveAspectRatio="none" aria-hidden="true"><path d="M174 0V11M55 22V11H293V22M174 11V22"/></svg>
@@ -1480,7 +1596,7 @@ Evidence: evidence/qc_counts_1.py</pre></div>
     <ul class="links iced">
       <li><img class="ic sm" src="assets/icons/res-skills.png" alt=""><div><a href="https://github.com/mattpocock/skills">Matt Pocock's skills</a> and his videos: grilling, specs, tickets, handoffs</div></li>
       <li><img class="ic sm" src="assets/icons/res-docs.png" alt=""><div><a href="https://code.claude.com/docs">Claude Code documentation</a></div></li>
-      <li><img class="ic sm" src="assets/icons/res-herdr.png" alt=""><div><a href="https://herdr.dev">herdr</a>: mission control for agents</div></li>
+      <li><img class="ic sm" src="assets/icons/res-herdr.png" alt=""><div><a href="https://herdr.dev">herdr</a>: a terminal workspace for agents</div></li>
       <li><img class="ic sm" src="assets/icons/res-mic.png" alt=""><div><a href="https://openwhispr.com">OpenWhispr</a>: dictation</div></li>
       <li><img class="ic sm" src="assets/icons/usage-warm.png" alt=""><div><a href="https://github.com/karanb192/cache-tax">Cache Tax</a>: keeps the prompt cache warm</div></li>
       <li><img class="ic sm" src="assets/icons/res-kit.png" alt=""><div>My orchestrator kit: ask me</div></li>
@@ -1567,7 +1683,7 @@ function board(el) {
     {cmd:'/orchestrator', out:'read LOCAL.md, BOARD.md, CHARTER.md · sweep: nothing changed',
      rows:[R('toy-orc-1','#1 QC','working','','build, test first'), R('toy-orc-2','#2 Doublets','working','','build, test first'), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')]},
     {cmd:'sweep', out:'2 changes',
-     rows:[R('toy-orc-1','#1 QC','done','review','PR #11 open, bot requested',1), R('toy-orc-2','#2 Doublets','decision','me: D1','',1), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')],
+     rows:[R('toy-orc-1','#1 QC','done','review','PR #11 open, bot requested',1), R('toy-orc-2','#2 Doublets','decision','you: D1','',1), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')],
      dec:'<b>D1</b> · toy-orc-2 · P07 has 18% predicted doublets; the others have 4 to 7%.<br>&nbsp;&nbsp;a) remove with the default threshold&nbsp;&nbsp; b) set the threshold per sample&nbsp;&nbsp; c) flag P07 and stop'},
     {cmd:'D1 b', out:'D1 → b · sent to toy-orc-2 · logged with today\'s date',
      rows:[R('toy-orc-1','#1 QC','done','review','PR #11 open, bot requested'), R('toy-orc-2','#2 Doublets','working','','per-sample threshold',1), R('toy-orc-3','#3 Integrate','blocked','#2','launch when #2 merges')]},
