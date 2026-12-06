@@ -758,6 +758,23 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .tkt.repo{grid-template-columns:1fr 480px 1fr}
 .recap li{margin-bottom:10px}
 .tkt.repo .tc{line-height:1.45;padding-top:4px;padding-bottom:4px}
+
+/* repo is the memory: the brief entry file on the left, an example of each file it points to on the right */
+.mem{display:grid;grid-template-columns:5fr 6fr;gap:40px;align-items:center}
+.mem pre{font-size:var(--t-md)}
+.mem .ptr{transition:background .4s,color .4s;border-radius:4px}
+.ge1:not(.ge2) .mem .q1,.ge2:not(.ge3) .mem .q2,.ge3 .mem .q3{background:#d5ebe7;color:var(--accent);font-weight:600}
+.mem-r{display:flex;flex-direction:column;gap:16px}
+.mem-r .fname{color:var(--accent);font-weight:600}
+.mem-r pre{font-size:var(--t-sm);padding:10px 16px;white-space:pre}
+.mem-r pre b{color:var(--ink)}
+.mem .why{font-size:var(--t-sm);color:var(--muted);margin-top:6px}
+.mem{grid-template-columns:4fr 5fr;gap:36px}
+.mem pre{font-size:var(--t-sm);line-height:1.45}
+.mem-r{gap:10px}
+.mem-r pre{padding:8px 16px;line-height:1.4}
+.mem-r .fname{padding:6px 16px}
+.mem .why{margin-top:4px}
 </style>
 </head>
 <body>
@@ -1119,40 +1136,32 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="The repo is the memory">
+<section class="slide" data-sec="2 · Structuring the work" data-title="The repo is the memory" data-steps="3">
   <h2>The repo is the memory. Keep the entry file to pointers.</h2>
-  <div class="cols grow">
-    <div class="file"><div class="fname">AGENTS.md · 12 lines · loaded into every session</div><pre># scrna-toy
-Tumour biopsy scRNA-seq, 8 patients. scanpy + scVI.
+  <div class="vmid">
+    <div class="mem">
+      <div>
+        <div class="file"><div class="fname">AGENTS.md · 9 lines · read at every start</div><pre># scrna-toy
+Tumour scRNA-seq, 8 patients. scanpy + scVI.
 
-- Read GLOSSARY.md before using a term.
-- Decisions live in docs/decisions/. Say so
-  before overriding one.
-- Verify any claim about the data against
-  the data itself.
-- Check changes against CODING_STANDARDS.md.
-- Tasks are GitHub issues, one area label each.
-- Personal notes go in CLAUDE.local.md.</pre></div>
-    <div>
-      <div class="file bloat"><div class="fname">CLAUDE.md · 1,400 lines</div><pre>## Project overview
-This project analyses single cell data from tumour biopsies collected across
-several cohorts. The pipeline was originally written in 2023 and has been
-extended several times. Please make sure to always follow the conventions.
-## Conventions
-Always use snake_case. Never use camelCase. Always write docstrings. Always
-add type hints. Never commit to main. Always run the tests. Always check the
-output. Remember that the old loader is deprecated but still used in places.
-## History
-In March we changed the QC thresholds. In April we changed them back. In May
-we tried a different integration method. The results are in the old folder.
-## More conventions
-Use the new plotting helper. Do not use the old plotting helper except where
-the old plotting helper is still needed. See the notebook from last year.
-## Notes to self
-TODO check whether the doublet step still runs. TODO ask about the reference.
-## Even more conventions
-Prefer explicit over implicit. Prefer simple over complex. Prefer readable.</pre><div class="over">Loaded into every session.<br>Half of it stale.</div></div>
-      <p class="small muted" style="margin-top:12px">Detail lives in the glossary, decision records and coding standards, read only when needed.</p>
+<span class="ptr q1">- Read GLOSSARY.md before using a term.</span>
+<span class="ptr q2">- Check changes against CODING_STANDARDS.md.</span>
+<span class="ptr q3">- Decisions are in docs/decisions/.</span>
+- Tasks are GitHub issues.
+- Handoffs go in handoffs/.</pre></div>
+        <p class="mid" style="margin-top:14px"><b>Keep it brief.</b> It is loaded into every session; the detail lives in the files it points to.</p>
+      </div>
+      <div class="mem-r">
+        <div class="rev r1"><div class="file"><div class="fname">GLOSSARY.md</div><pre><b>Sample</b>     one biopsy; the batch key
+<b>Responder</b>  partial or complete response at week 12
+<b>Doublet</b>    two cells in one droplet; removed in QC</pre></div><p class="why">Keeps the language the same for you and every session.</p></div>
+        <div class="rev r2"><div class="file"><div class="fname">CODING_STANDARDS.md</div><pre>- Functions in src/, notebooks only call them
+- Every analysis step has a test on the fixture
+- No thresholds in code; they go in config/</pre></div><p class="why">How code is written here; the independent reviewer checks against it.</p></div>
+        <div class="rev r3"><div class="file"><div class="fname">docs/decisions/2026-11-12-qc-per-sample.md</div><pre><b>Decision</b>  QC thresholds per sample, not global
+<b>Why</b>       biopsies differ in quality
+<b>Rejected</b>  one global cutoff (dropped 2 samples)</pre></div><p class="why">Settled choices stay settled, and a new session sees why.</p></div>
+      </div>
     </div>
   </div>
 </section>
