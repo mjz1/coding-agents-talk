@@ -639,6 +639,24 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .rvw.ge5 .rv-ok{animation:rvin .3s 2.5s both}
 @keyframes rvtype{from{width:0}}
 @keyframes rvin{to{opacity:1}}
+/* Stretching usage: three wide plan cards with the agents each sustains, the caveat on press 1, three ways to stretch on press 2 */
+.plans.wide{gap:22px}
+.plans.wide>div{padding:18px 24px 20px}
+.pl-h{display:flex;align-items:baseline;gap:10px}
+.plans.wide .pl-h span{margin:0;font-size:var(--t-md)}
+.pl-bots{display:flex;align-items:flex-end;gap:6px;height:54px;margin:12px 0}
+.pl-bots img{height:36px;width:auto}
+.pl-bots img.orc{height:52px;margin-right:8px}
+.slide.on .pl-bots img{animation:gbin .45s both;animation-delay:calc(.9s + var(--i)*.13s)}
+.plans.wide p{font-size:var(--t-lg)}
+.pl-cav{margin-top:26px}
+.pl-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.pl-tips>div{display:flex;align-items:center;gap:14px}
+.pl-tips .ic{width:52px;height:52px}
+.pl-tips p{font-size:var(--t-md);line-height:1.35;color:var(--muted)}
+.pl-tips b{color:var(--ink)}
+.pl-tips a{color:var(--accent)}
+.pl-tips code{font-family:var(--mono);color:var(--ink)}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
@@ -1725,26 +1743,21 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
   </div>
 </section>
 
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="Stretching usage" data-steps="1">
-  <h2>Stretching usage: orchestration within your plan</h2>
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="Stretching usage" data-steps="2">
+  <h2>A caveat: scale the subscription to the usage</h2>
   <div class="vmid">
-    <div class="cols" style="grid-template-columns:6fr 5fr;align-items:center">
-      <ul>
-        <li>A fresh session per task; hand off before it compacts.</li>
-        <li>The strongest model orchestrates and plans; workers run a mid-tier model at medium effort.</li>
-        <li>Subagents for wide searches: you keep the answer, not the file dumps.</li>
-        <li>Disconnect tools you aren't using: each one costs context in every session.</li>
-        <li>The prompt cache lasts an hour; past it, the next turn pays full price. <a href="https://github.com/karanb192/cache-tax">Cache Tax</a>'s <code>/keepwarm</code> keeps it warm over a break.</li>
-      </ul>
-      <div>
-        <div class="plans">
-          <div><b>$20</b><span>a month</span><p>One session at a time. Limits come quickly.</p></div>
-          <div><b>$100</b><span>a month</span><p>A few workers in parallel.</p></div>
-          <div><b>$200</b><span>a month</span><p>An orchestrator and many workers.</p></div>
-        </div>
-        <p class="mid rev r1" style="margin-top:22px"><b>Move up a plan</b> once the workflow pays off and you keep hitting the limit. Set the cost against the hours it saves.</p>
-      </div>
+    <div class="plans wide stag">
+      <div><div class="pl-h"><b>$20</b><span>a month</span></div><div class="pl-bots"><img src="assets/agent.png" alt="" style="--i:0"></div><p>One session at a time. Limits come quickly.</p></div>
+      <div><div class="pl-h"><b>$100</b><span>a month</span></div><div class="pl-bots"><img src="assets/agent.png" alt="" style="--i:0"><img src="assets/agent.png" alt="" style="--i:1"><img src="assets/agent.png" alt="" style="--i:2"></div><p>A few workers in parallel.</p></div>
+      <div><div class="pl-h"><b>$200</b><span>a month</span></div><div class="pl-bots"><img class="orc" src="assets/agent.png" alt="" style="--i:0"><img src="assets/agent.png" alt="" style="--i:1"><img src="assets/agent.png" alt="" style="--i:2"><img src="assets/agent.png" alt="" style="--i:3"><img src="assets/agent.png" alt="" style="--i:4"><img src="assets/agent.png" alt="" style="--i:5"><img src="assets/agent.png" alt="" style="--i:6"></div><p>An orchestrator and many workers.</p></div>
     </div>
+    <p class="lead rev r1 pl-cav"><b>Many sessions producing a lot of work go beyond a $20 plan</b>, unless the workers run a lower-tier model.</p>
+    <div class="pl-tips rev r2">
+      <div><img class="ic" src="assets/icons/usage-gauge.png" alt=""><p><b>Lower-tier workers.</b> The strongest model only orchestrates and plans.</p></div>
+      <div><img class="ic" src="assets/icons/rules-one-task.png" alt=""><p><b>Fresh sessions.</b> Low context costs less on every turn.</p></div>
+      <div><img class="ic" src="assets/icons/usage-warm.png" alt=""><p><b>A warm cache.</b> Past an hour idle, the next turn pays full price. <a href="https://github.com/karanb192/cache-tax">Cache Tax</a>'s <code>/keepwarm</code> holds it.</p></div>
+    </div>
+    <p class="mid rev r2" style="margin-top:20px;color:var(--accent)"><b>Move up a plan</b> once the workflow pays off and you keep hitting the limit.</p>
   </div>
 </section>
 
