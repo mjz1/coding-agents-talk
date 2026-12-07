@@ -948,3 +948,25 @@ h2{max-width:none}
 /* the fill follows the questions: deck.js bumps --load each time one lands (the end of a wpass cycle) and lets it drain in the gaps */
 .ge2 .swarm .hfill i{animation:none;height:var(--load,10%);background:#eb8a4a99;transition:height .35s cubic-bezier(.2,.9,.3,1)}
 .ge2 .swarm .headbox,.ge2 .swarm .hd,.ge2 .swarm .burst i{animation:none}
+/* The orchestrator, presses 4 and 5: the question travels as a chip from #2 up the line, through the orchestrator, to you; the answer travels back the same way.
+   Coordinates are inside .otr: the centre line is x=560; #2's top edge y=280, the orchestrator y=151 to 220, the chip beside you (486,35). Only on the press itself, not when the slide is entered at its last step. */
+.otr{position:relative}
+.ot-pkt{position:absolute;left:560px;top:0;z-index:3;font:600 var(--t-md) var(--mono);color:#fff;border-radius:999px;padding:3px 11px;white-space:nowrap;opacity:0;transform:translate(-50%,-50%);pointer-events:none}
+.ot-pkt.q{background:var(--gate)}.ot-pkt.a{background:var(--accent)}
+.slide.ge4:not(.ge5) .ot-pkt.q{animation:otq 2.4s .5s both}
+.slide.ge5:not(.ge6) .ot-pkt.a{animation:ota 2.4s .5s both}
+@keyframes otq{0%{transform:translate(-50%,-50%) translateY(272px) scale(.6);opacity:0;animation-timing-function:ease-in-out}8%{transform:translate(-50%,-50%) translateY(268px);opacity:1;animation-timing-function:ease-in}34%{transform:translate(-50%,-50%) translateY(206px) scale(.8);opacity:1}40%,52%{transform:translate(-50%,-50%) translateY(185px) scale(.8);opacity:.9;animation-timing-function:ease-out}66%{transform:translate(-50%,-50%) translateY(118px);opacity:1;animation-timing-function:ease-in-out}92%{transform:translate(-50%,-50%) translate(-74px,35px);opacity:1}100%{transform:translate(-50%,-50%) translate(-74px,35px);opacity:0}}
+@keyframes ota{0%{transform:translate(-50%,-50%) translate(-74px,35px) scale(.6);opacity:0;animation-timing-function:ease-in-out}8%{transform:translate(-50%,-50%) translate(-74px,35px);opacity:1;animation-timing-function:ease-in-out}30%{transform:translate(-50%,-50%) translateY(118px);opacity:1;animation-timing-function:ease-in}44%,56%{transform:translate(-50%,-50%) translateY(185px) scale(.8);opacity:.9;animation-timing-function:ease-in-out}92%{transform:translate(-50%,-50%) translateY(268px);opacity:1}100%{transform:translate(-50%,-50%) translateY(280px) scale(.6);opacity:0}}
+/* the orchestrator lights up as the chip passes through it */
+.slide.ge4:not(.ge5) .otr .node.o{animation:otthru 2.4s .5s}
+.slide.ge5:not(.ge6) .otr .node.o{animation:otthru2 2.4s .5s}
+@keyframes otthru{0%,36%,60%,100%{box-shadow:0 0 0 0 transparent}46%{box-shadow:0 0 0 6px #b04e0a33}}
+@keyframes otthru2{0%,40%,62%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 6px #0e6f6633}}
+/* the things each chip causes wait for it to land: the question beside you and its callout; #2 resuming */
+.slide.ge4:not(.ge5) .ot-ask{transition-delay:2.6s}
+.slide.ge4:not(.ge5) .otr>.tco.s4{transition-delay:2.8s}
+.slide.ge5:not(.ge6) .ot-q{transition-delay:2.7s}
+.ot-ws .w2{transition:border-color .3s}
+.slide.ge5:not(.ge6) .ot-ws .w2{transition-delay:2.7s}
+.slide.ge5:not(.ge6) .ot-ws .w2 .dot{animation:otwait 2.8s,pulse 1.2s 2.8s infinite}
+@keyframes otwait{0%,99%{background:#fbbf24}100%{background:#60a5fa}}
