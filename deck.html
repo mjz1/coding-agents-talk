@@ -608,6 +608,37 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 @keyframes gfillin{0%{height:0;background:#f0a8508c}33%{height:14%}66%{height:27%}100%{height:40%;background:#f0a8508c}}
 @keyframes gfillbump{0%,30%{height:40%;background:#f0a8508c}50%,62%{height:64%;background:#d8481fc4}82%,100%{height:40%;background:#f0a8508c}}
 @keyframes gshake{0%,44%{transform:none}46%{transform:translate(1px,-1px)}48%{transform:translate(-1px,1px)}50%{transform:translate(2px,-1px)}52%{transform:translate(-2px,1px)}54%{transform:translate(2px,-1px)}56%{transform:translate(-2px,1px)}58%{transform:translate(2px,-1px)}60%{transform:translate(-2px,1px)}62%{transform:translate(1px,-1px)}64%,100%{transform:none}}
+/* Review and evidence: a layer per press, each with its reviewer and a tick; the same tick lands on the pull request's checks; press 5 reruns the evidence script, press 6 the lab notebook */
+.rvw .layer{grid-template-columns:58px 1fr 30px;align-items:center;padding:10px 16px}
+.rvw .layer.person{border-color:var(--gate)}
+.rv-av{position:relative;width:54px;height:54px;display:flex;align-items:center;justify-content:center}
+.rv-av img{max-width:100%;max-height:100%}
+.rv-av.fresh img{filter:hue-rotate(205deg) saturate(.9)}
+.rv-av.bot img:first-child{filter:hue-rotate(70deg)}
+.rv-av .rv-bdg{position:absolute;right:-6px;bottom:-5px;width:24px;height:auto}
+.rvw .layer::after{content:"✓";width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:var(--t-sm);font-weight:700;display:flex;align-items:center;justify-content:center;transform:scale(0)}
+.rvw .layer.person::after{background:var(--gate)}
+.rvw.ge1 .layer.r1::after,.rvw.ge2 .layer.r2::after,.rvw.ge3 .layer.r3::after,.rvw.ge4 .layer.r4::after{transform:scale(1);transition:transform .4s .45s cubic-bezier(.34,1.56,.64,1)}
+.rv-chk{display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 16px;border-top:1px solid var(--line);font-size:var(--t-xs);font-weight:600;color:var(--muted)}
+.rv-chk span{display:flex;align-items:center;gap:6px;transition:color .3s .75s}
+.rv-chk span::before{content:"✓";width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);color:transparent;font-size:11px;display:flex;align-items:center;justify-content:center;transition:background .3s .75s,box-shadow .3s .75s,color .3s .75s}
+.rvw.ge1 .rv-chk span:nth-child(1),.rvw.ge2 .rv-chk span:nth-child(2),.rvw.ge3 .rv-chk span:nth-child(3),.rvw.ge4 .rv-chk span:nth-child(4){color:var(--ink)}
+.rvw.ge1 .rv-chk span:nth-child(1)::before,.rvw.ge2 .rv-chk span:nth-child(2)::before,.rvw.ge3 .rv-chk span:nth-child(3)::before{background:var(--accent);box-shadow:none;color:#fff}
+.rvw.ge4 .rv-chk span:nth-child(4)::before{background:var(--gate);box-shadow:none;color:#fff}
+.rvw mark{background:none;color:inherit;border-radius:3px;transition:background .4s .2s,box-shadow .4s .2s}
+.rvw.ge5 mark{background:#e6f2f0;box-shadow:0 0 0 3px #e6f2f0,inset 0 -2px 0 var(--accent)}
+.rv-ev{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:start;margin-top:18px}
+.rv-ev .ic{width:52px;height:52px}
+.rv-term{margin-top:10px}
+.rv-term .ln{padding:9px 14px}
+.rv-ty{display:inline-block;width:30ch;overflow:hidden;white-space:nowrap;vertical-align:bottom;color:#fff}
+.rv-res,.rv-ok{opacity:0}
+.rv-ok{color:#4ade80;margin-left:8px}
+.rvw.ge5 .rv-ty{animation:rvtype 1s .7s steps(30) both}
+.rvw.ge5 .rv-res{animation:rvin .3s 2s both}
+.rvw.ge5 .rv-ok{animation:rvin .3s 2.5s both}
+@keyframes rvtype{from{width:0}}
+@keyframes rvin{to{opacity:1}}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
@@ -839,9 +870,9 @@ h2{max-width:none}
 .fillcol .rules li{margin-bottom:0;gap:22px}
 .fillcol .rules .ic{width:72px;height:72px}
 /* why orchestrate: what act 2 gave, then the swarm of sessions waiting on you */
-.keep{display:flex;gap:28px;margin-bottom:28px}
-.keep span{display:flex;align-items:center;font-size:var(--t-lg);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px}
-.keep .ic.sm{width:36px;height:36px;margin-right:10px;vertical-align:0}
+.keep{display:flex;gap:12px;margin-bottom:28px}
+.keep span{display:flex;align-items:center;white-space:nowrap;font-size:var(--t-md);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 8px}
+.keep .ic.sm{width:32px;height:32px;margin-right:8px;vertical-align:0}
 /* Why orchestrate: five live session bars whose status flips to a question on their own clocks; packets stream from them into the head, which fills and bursts on a 10s loop */
 .swarm{position:relative;height:350px}
 .swarm .you{position:absolute;left:0;top:14px;width:240px;display:flex;flex-direction:column;align-items:center;font-size:var(--t-lg)}
@@ -868,7 +899,7 @@ h2{max-width:none}
 .keeprow .keep{margin-bottom:0}
 .keep span{transition:border-color .45s,background .45s}
 .ge2 .keep span{border-color:var(--accent);background:#e6f2f0}
-.keep-n{font-size:var(--t-md);font-weight:600;line-height:1.25;color:var(--accent);opacity:0;transform:translateX(-8px);transition:opacity .45s .25s,transform .45s .25s}
+.keep-n{font-size:var(--t-sm);font-weight:600;line-height:1.25;color:var(--accent);opacity:0;transform:translateX(-8px);transition:opacity .45s .25s,transform .45s .25s}
 .ge2 .keep-n{opacity:1;transform:none}
 .swarm-t span{display:block;transition:opacity .45s}
 .swarm-t .cap2{position:absolute;left:0;right:0;top:0;opacity:0;color:var(--ink)}
@@ -1360,22 +1391,35 @@ h2{max-width:none}
   </div>
 </section>
 
-<section class="slide" data-sec="2 · Structuring the work" data-title="Review and evidence">
+<section class="slide rvw" data-sec="2 · Structuring the work" data-title="Review and evidence" data-steps="6">
   <h2>Review in layers, and every number traces to a script</h2>
   <div class="vmid">
-  <div class="cols" style="align-items:center">
+  <div class="cols" style="align-items:center;gap:44px">
     <div class="layers">
-      <div class="layer"><div class="n">1</div><div><h3>Self-check</h3><p>The author checks its change against the coding standards.</p></div></div>
-      <div class="layer"><div class="n">2</div><div><h3>A fresh agent</h3><p>One that didn't write the code reviews it before every push.</p></div></div>
-      <div class="layer"><div class="n">3</div><div><h3>A review bot, on request</h3><p>Can run the code on real data before it approves.</p></div></div>
-      <div class="layer" style="border-color:var(--gate)"><div class="n" style="color:var(--gate)">4</div><div><h3>A person</h3><p>Always for specs, decisions, standards and anything substantial.</p></div></div>
+      <div class="layer rev r1"><div class="rv-av"><img src="assets/agent.png" alt=""></div><div><h3>Self-check</h3><p>The author checks its change against the coding standards.</p></div></div>
+      <div class="layer rev r2"><div class="rv-av fresh"><img src="assets/agent.png" alt=""></div><div><h3>A fresh agent</h3><p>One that didn't write the code reviews it before every push.</p></div></div>
+      <div class="layer rev r3"><div class="rv-av bot"><img src="assets/agent.png" alt=""><img class="rv-bdg" src="assets/icons/goal-robust.png" alt=""></div><div><h3>A review bot, on request</h3><p>Can run the code on real data before it approves.</p></div></div>
+      <div class="layer rev r4 person"><div class="rv-av"><img src="assets/human.png" alt=""></div><div><h3>A person</h3><p>Always for specs, decisions, standards and anything substantial.</p></div></div>
     </div>
     <div>
-      <div class="file"><div class="fname">Pull request #11</div><pre>After QC, 41,280 of 60,112 cells remain.
+      <div class="file">
+        <div class="fname">Pull request #11 · QC per sample</div>
+        <pre>After QC, <mark>41,280</mark> of 60,112 cells remain.
 
-Evidence: evidence/qc_counts_1.py</pre></div>
-      <p class="mid" style="margin-top:20px">Any number or conclusion in a pull request comes with the script that produced it. Rerun it, get the same number.</p>
-      <p class="mid" style="margin-top:14px"><b>A lab notebook that lives in git.</b> The evidence scripts and the dated decisions sit next to the code, for you and for every later session.</p>
+Evidence: <mark>evidence/qc_counts_1.py</mark></pre>
+        <div class="rv-chk"><span>self-check</span><span>fresh agent</span><span>review bot</span><span>approved by you</span></div>
+      </div>
+      <div class="rv-ev rev r5">
+        <img class="ic" src="assets/icons/goal-reproducible.png" alt="">
+        <div>
+          <p class="mid"><b>Every number comes with the script that produced it.</b> Rerun it, get the same number.</p>
+          <div class="term rv-term"><div class="ln"><span class="k">$</span> <span class="rv-ty">python evidence/qc_counts_1.py</span><br><span class="rv-res">41,280 cells remain</span> <span class="rv-ok">✓ same number</span></div></div>
+        </div>
+      </div>
+      <div class="rv-ev rev r6">
+        <img class="ic" src="assets/icons/res-docs.png" alt="">
+        <p class="mid"><b>A lab notebook that lives in git.</b> The evidence scripts and the dated decisions sit next to the code, for you and for every later session.</p>
+      </div>
     </div>
   </div>
   </div>
@@ -1495,10 +1539,11 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
     <div class="keeprow">
       <div class="keep stag">
         <span><img class="ic sm" src="assets/icons/cheat-tickets.png" alt="">Scoped tickets</span>
-        <span><img class="ic sm" src="assets/icons/rules-one-task.png" alt="">A fresh session for each</span>
+        <span><img class="ic sm" src="assets/icons/rules-one-task.png" alt="">Fresh sessions</span>
+        <span><img class="ic sm" src="assets/icons/goal-robust.png" alt="">Independent review</span>
         <span><img class="ic sm" src="assets/icons/rules-state-on-disk.png" alt="">A repo that remembers</span>
       </div>
-      <p class="keep-n">← The orchestrator<br>builds on this structure</p>
+      <p class="keep-n">← The orchestrator<br>builds on this</p>
     </div>
     <div class="swarm rev r1">
       <div class="you"><div class="headbox"><div class="hd"><img src="assets/bottleneck.png" alt=""><div class="hfill"><i></i></div></div><div class="burst"><i style="--dx:118px;--dy:-9px;--r:-18deg;background:#c2570c;width:10px;height:8px"></i><i style="--dx:107px;--dy:24px;--r:61deg;background:#e8935c;width:9px;height:13px"></i><i style="--dx:53px;--dy:76px;--r:46deg;background:#1a1d21;width:11px;height:9px"></i><i style="--dx:38px;--dy:88px;--r:-166deg;background:#0e6f66;width:9px;height:8px"></i><i style="--dx:-44px;--dy:77px;--r:108deg;background:#f0b48a;width:13px;height:9px"></i><i style="--dx:-89px;--dy:66px;--r:-62deg;background:#c2570c;width:9px;height:12px"></i><i style="--dx:-178px;--dy:42px;--r:214deg;background:#e8935c;width:9px;height:7px"></i><i style="--dx:-136px;--dy:-14px;--r:-22deg;background:#1a1d21;width:11px;height:8px"></i><i style="--dx:-140px;--dy:-35px;--r:-175deg;background:#0e6f66;width:13px;height:13px"></i><i style="--dx:-84px;--dy:-117px;--r:-217deg;background:#f0b48a;width:9px;height:11px"></i><i style="--dx:-19px;--dy:-100px;--r:171deg;background:#c2570c;width:11px;height:8px"></i><i style="--dx:30px;--dy:-116px;--r:0deg;background:#e8935c;width:10px;height:8px"></i><i style="--dx:70px;--dy:-83px;--r:188deg;background:#1a1d21;width:7px;height:7px"></i><i style="--dx:129px;--dy:-71px;--r:-77deg;background:#0e6f66;width:11px;height:11px"></i></div></div><b>You</b></div>

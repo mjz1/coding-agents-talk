@@ -600,6 +600,37 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 @keyframes gfillin{0%{height:0;background:#f0a8508c}33%{height:14%}66%{height:27%}100%{height:40%;background:#f0a8508c}}
 @keyframes gfillbump{0%,30%{height:40%;background:#f0a8508c}50%,62%{height:64%;background:#d8481fc4}82%,100%{height:40%;background:#f0a8508c}}
 @keyframes gshake{0%,44%{transform:none}46%{transform:translate(1px,-1px)}48%{transform:translate(-1px,1px)}50%{transform:translate(2px,-1px)}52%{transform:translate(-2px,1px)}54%{transform:translate(2px,-1px)}56%{transform:translate(-2px,1px)}58%{transform:translate(2px,-1px)}60%{transform:translate(-2px,1px)}62%{transform:translate(1px,-1px)}64%,100%{transform:none}}
+/* Review and evidence: a layer per press, each with its reviewer and a tick; the same tick lands on the pull request's checks; press 5 reruns the evidence script, press 6 the lab notebook */
+.rvw .layer{grid-template-columns:58px 1fr 30px;align-items:center;padding:10px 16px}
+.rvw .layer.person{border-color:var(--gate)}
+.rv-av{position:relative;width:54px;height:54px;display:flex;align-items:center;justify-content:center}
+.rv-av img{max-width:100%;max-height:100%}
+.rv-av.fresh img{filter:hue-rotate(205deg) saturate(.9)}
+.rv-av.bot img:first-child{filter:hue-rotate(70deg)}
+.rv-av .rv-bdg{position:absolute;right:-6px;bottom:-5px;width:24px;height:auto}
+.rvw .layer::after{content:"✓";width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:var(--t-sm);font-weight:700;display:flex;align-items:center;justify-content:center;transform:scale(0)}
+.rvw .layer.person::after{background:var(--gate)}
+.rvw.ge1 .layer.r1::after,.rvw.ge2 .layer.r2::after,.rvw.ge3 .layer.r3::after,.rvw.ge4 .layer.r4::after{transform:scale(1);transition:transform .4s .45s cubic-bezier(.34,1.56,.64,1)}
+.rv-chk{display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 16px;border-top:1px solid var(--line);font-size:var(--t-xs);font-weight:600;color:var(--muted)}
+.rv-chk span{display:flex;align-items:center;gap:6px;transition:color .3s .75s}
+.rv-chk span::before{content:"✓";width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);color:transparent;font-size:11px;display:flex;align-items:center;justify-content:center;transition:background .3s .75s,box-shadow .3s .75s,color .3s .75s}
+.rvw.ge1 .rv-chk span:nth-child(1),.rvw.ge2 .rv-chk span:nth-child(2),.rvw.ge3 .rv-chk span:nth-child(3),.rvw.ge4 .rv-chk span:nth-child(4){color:var(--ink)}
+.rvw.ge1 .rv-chk span:nth-child(1)::before,.rvw.ge2 .rv-chk span:nth-child(2)::before,.rvw.ge3 .rv-chk span:nth-child(3)::before{background:var(--accent);box-shadow:none;color:#fff}
+.rvw.ge4 .rv-chk span:nth-child(4)::before{background:var(--gate);box-shadow:none;color:#fff}
+.rvw mark{background:none;color:inherit;border-radius:3px;transition:background .4s .2s,box-shadow .4s .2s}
+.rvw.ge5 mark{background:#e6f2f0;box-shadow:0 0 0 3px #e6f2f0,inset 0 -2px 0 var(--accent)}
+.rv-ev{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:start;margin-top:18px}
+.rv-ev .ic{width:52px;height:52px}
+.rv-term{margin-top:10px}
+.rv-term .ln{padding:9px 14px}
+.rv-ty{display:inline-block;width:30ch;overflow:hidden;white-space:nowrap;vertical-align:bottom;color:#fff}
+.rv-res,.rv-ok{opacity:0}
+.rv-ok{color:#4ade80;margin-left:8px}
+.rvw.ge5 .rv-ty{animation:rvtype 1s .7s steps(30) both}
+.rvw.ge5 .rv-res{animation:rvin .3s 2s both}
+.rvw.ge5 .rv-ok{animation:rvin .3s 2.5s both}
+@keyframes rvtype{from{width:0}}
+@keyframes rvin{to{opacity:1}}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
@@ -831,9 +862,9 @@ h2{max-width:none}
 .fillcol .rules li{margin-bottom:0;gap:22px}
 .fillcol .rules .ic{width:72px;height:72px}
 /* why orchestrate: what act 2 gave, then the swarm of sessions waiting on you */
-.keep{display:flex;gap:28px;margin-bottom:28px}
-.keep span{display:flex;align-items:center;font-size:var(--t-lg);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px}
-.keep .ic.sm{width:36px;height:36px;margin-right:10px;vertical-align:0}
+.keep{display:flex;gap:12px;margin-bottom:28px}
+.keep span{display:flex;align-items:center;white-space:nowrap;font-size:var(--t-md);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 8px}
+.keep .ic.sm{width:32px;height:32px;margin-right:8px;vertical-align:0}
 /* Why orchestrate: five live session bars whose status flips to a question on their own clocks; packets stream from them into the head, which fills and bursts on a 10s loop */
 .swarm{position:relative;height:350px}
 .swarm .you{position:absolute;left:0;top:14px;width:240px;display:flex;flex-direction:column;align-items:center;font-size:var(--t-lg)}
@@ -860,7 +891,7 @@ h2{max-width:none}
 .keeprow .keep{margin-bottom:0}
 .keep span{transition:border-color .45s,background .45s}
 .ge2 .keep span{border-color:var(--accent);background:#e6f2f0}
-.keep-n{font-size:var(--t-md);font-weight:600;line-height:1.25;color:var(--accent);opacity:0;transform:translateX(-8px);transition:opacity .45s .25s,transform .45s .25s}
+.keep-n{font-size:var(--t-sm);font-weight:600;line-height:1.25;color:var(--accent);opacity:0;transform:translateX(-8px);transition:opacity .45s .25s,transform .45s .25s}
 .ge2 .keep-n{opacity:1;transform:none}
 .swarm-t span{display:block;transition:opacity .45s}
 .swarm-t .cap2{position:absolute;left:0;right:0;top:0;opacity:0;color:var(--ink)}
