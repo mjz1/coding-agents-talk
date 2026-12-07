@@ -2,12 +2,14 @@
 
 ## Start here
 
-A 35-slide HTML deck for a 30-40 minute lab meeting talk is built, working, committed and published (state as of Saturday 5 Dec 2026, end of the third review session). The owner is reviewing it slide by slide and dictating notes; apply them.
+A 35-slide HTML deck for a 30-40 minute lab meeting talk is built, working, committed and published (state as of Monday 7 Dec 2026, the talk day). The owner is reviewing it slide by slide and dictating notes; apply them.
 
-- Reviewed in detail: the opening, act 1, all of act 2 (through "No one right way") and the new act 3 opener "Why orchestrate".
-- **Act 3 reworked on 5 Dec evening** from the owner's notes and a read-only description of the real setup from the owner's `scope-orchestrator` session (Remote Control; it can be messaged with questions). Order: Why orchestrate (bottleneck head callback) → The orchestrator (top-down build, five presses) → The board → The setup is plain text (was "The board is the state") → In the terminal (was "Mission control": the owner does not use that term; four-pane mock-up of herdr, orchestrator chat, Claude Code agents view, board viewer) → Decision gates → Review and evidence → Stretching usage (now with $20/$100/$200 plan tiers). All act 3 wording is impersonal.
-- **Next:** the owner's reaction to the reworked act 3, then the close (Where to start, What I'm working on next, Tips and tricks, Cheat sheet, Resources).
-- On the day the agent session runs the live survey: follow "Runbook: live survey results on the day" below.
+- Reviewed and signed off: the opening, act 1, act 2, and in act 3 "Why orchestrate" and "The orchestrator".
+- **Why orchestrate** (final): press 1, five live session bars flip to questions and stream packets into the bottleneck head, which fills and bursts on a loop. Press 2 (loops): an orchestrator node wires to all five, absorbs the stream, bats a tick back to each session as its question comes up, and passes a few questions on to the head; a small script in `deck.js` bumps the head's fill each time one lands and drains it in the gaps (never near bursting). **The orchestrator** (final): six presses, top-down, through D1 going up, "D1 b" coming back down, and PRs #11 to #13; "Your part: one answer, three merges."
+- **Reworked on 5 Dec but not yet reviewed by the owner:** The board, The setup is plain text (was "The board is the state"), In the terminal (replaces "Mission control": the owner does not use that term), Decision gates, Review and evidence, Stretching usage ($20/$100/$200 plan cards). All act 3 wording is impersonal. The owner's real setup was described by the `scope-orchestrator` session (Remote Control; it can be messaged read-only questions); the slides use toy content only.
+- **Next:** review those six act 3 slides, then the close (Where to start, What I'm working on next, Tips and tricks, Cheat sheet, Resources).
+- **Today the agent session also runs the live survey:** follow "Runbook: live survey results on the day" below.
+- Owner decisions: the orchestrator is "the strongest model you have", never a named model. Still open: plan names on the Stretching usage cards (Pro, Max 5x, Max 20x); cuts for time; whether simulations printing only their first frame in the PDF matters.
 
 Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLAUDE.md` has the build, check and preview commands. `OUTLINE.md` has the content of every slide; `git log` has what changed in each round. After each round also regenerate `deck.pdf` and run `tools/publish.sh "message"` (see Open points).
 
