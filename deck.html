@@ -587,6 +587,21 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .links li{font-size:var(--t-lg)}
 p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 
+/* Decision gates: stages arrive on entry, the gates on press 1, a rule per press; with the last rule a head on the right fills as agents are added, bursts, and starts again (10s loop, same keyframes as the bottleneck head) */
+.gsl .gs .g{opacity:0;transform:translateY(-10px);transition:opacity .4s,transform .4s}
+.gsl.ge1 .gs .g{opacity:1;transform:none}
+.gsl .gs:nth-child(3) .g{transition-delay:.15s}.gsl .gs:nth-child(5) .g{transition-delay:.3s}.gsl .gs:nth-child(6) .g{transition-delay:.45s}.gsl .gs:nth-child(7) .g{transition-delay:.6s}.gsl .gs:nth-child(8) .g{transition-delay:.75s}
+.gsrow{display:grid;grid-template-columns:minmax(0,1fr) 290px;column-gap:44px;align-items:center}
+.gbrain .headbox{position:relative;left:auto;top:auto;margin:0 auto;width:200px;height:200px}
+.gbrain .hfill i,.gbrain .headbox,.gbrain .hd,.gbrain .burst i{animation:none}
+.ge4 .gbrain .hfill i{animation:hfill 10s .5s infinite}
+.ge4 .gbrain .headbox{animation:hshake 10s .5s infinite linear}
+.ge4 .gbrain .hd{animation:hpop 10s .5s infinite}
+.ge4 .gbrain .burst i{animation:hburst 10s .5s infinite}
+.gbots{display:flex;justify-content:center;gap:7px;margin-top:10px;height:40px}
+.gbots img{height:40px;width:auto;opacity:0}
+.ge4 .gbots img:nth-child(1){animation:gbot1 10s .5s infinite}.ge4 .gbots img:nth-child(2){animation:gbot2 10s .5s infinite}.ge4 .gbots img:nth-child(3){animation:gbot3 10s .5s infinite}.ge4 .gbots img:nth-child(4){animation:gbot4 10s .5s infinite}.ge4 .gbots img:nth-child(5){animation:gbot5 10s .5s infinite}.ge4 .gbots img:nth-child(6){animation:gbot6 10s .5s infinite}
+@keyframes gbot1{0%,2%{opacity:0;transform:translateY(10px) scale(.4)}5%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot2{0%,13%{opacity:0;transform:translateY(10px) scale(.4)}16%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot3{0%,24%{opacity:0;transform:translateY(10px) scale(.4)}27%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot4{0%,35%{opacity:0;transform:translateY(10px) scale(.4)}38%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot5{0%,46%{opacity:0;transform:translateY(10px) scale(.4)}49%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot6{0%,57%{opacity:0;transform:translateY(10px) scale(.4)}60%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
@@ -1600,10 +1615,10 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
   </div>
 </section>
 
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="Decision gates">
+<section class="slide gsl" data-sec="3 · Orchestrating agents" data-title="Decision gates" data-steps="4">
   <h2>Decision gates: where you stay in the loop</h2>
   <div class="vmid">
-  <div class="gates hum">
+  <div class="gates hum stag">
     <div class="gs"><span class="p">Idea</span><div class="g none">.</div></div>
     <div class="gs"><span class="p">Grill</span><div class="g">your answers</div></div>
     <div class="gs"><span class="p">Spec</span><div class="g">you approve it</div></div>
@@ -1613,11 +1628,17 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
     <div class="gs"><span class="p">Merge</span><div class="g">a person merges</div></div>
     <div class="gs"><span class="p">Results</span><div class="g">you interpret them</div></div>
   </div>
-  <ul class="rules tight">
-    <li><img class="ic" src="assets/icons/gates-barrier.png" alt=""><div><b>Slow down at the gates.</b> Understand what happened before saying yes.</div></li>
-    <li><img class="ic" src="assets/icons/gates-batch.png" alt=""><div><b>Pre-approve the routine.</b> Push and PR can go ahead; scientific calls come back to you.</div></li>
-    <li><img class="ic" src="assets/icons/gates-scale.png" alt=""><div><b>Never run more agents than you can review.</b></div></li>
-  </ul>
+  <div class="gsrow">
+    <ul class="rules tight">
+      <li class="rev r2"><img class="ic" src="assets/icons/gates-barrier.png" alt=""><div><b>Slow down at the gates.</b> Understand what happened before saying yes.</div></li>
+      <li class="rev r3"><img class="ic" src="assets/icons/gates-batch.png" alt=""><div><b>Pre-approve the routine.</b> Push and PR can go ahead; scientific calls come back to you.</div></li>
+      <li class="rev r4"><img class="ic" src="assets/icons/gates-scale.png" alt=""><div><b>Never run more agents than you can review.</b></div></li>
+    </ul>
+    <div class="gbrain rev r4" aria-hidden="true">
+      <div class="headbox"><div class="hd"><img src="assets/bottleneck.png" alt=""><div class="hfill"><i></i></div></div><div class="burst"><i style="--dx:118px;--dy:-9px;--r:-18deg;background:#c2570c;width:10px;height:8px"></i><i style="--dx:107px;--dy:24px;--r:61deg;background:#e8935c;width:9px;height:13px"></i><i style="--dx:53px;--dy:76px;--r:46deg;background:#1a1d21;width:11px;height:9px"></i><i style="--dx:38px;--dy:88px;--r:-166deg;background:#0e6f66;width:9px;height:8px"></i><i style="--dx:-44px;--dy:77px;--r:108deg;background:#f0b48a;width:13px;height:9px"></i><i style="--dx:-89px;--dy:66px;--r:-62deg;background:#c2570c;width:9px;height:12px"></i><i style="--dx:-178px;--dy:42px;--r:214deg;background:#e8935c;width:9px;height:7px"></i><i style="--dx:-136px;--dy:-14px;--r:-22deg;background:#1a1d21;width:11px;height:8px"></i><i style="--dx:-140px;--dy:-35px;--r:-175deg;background:#0e6f66;width:13px;height:13px"></i><i style="--dx:-84px;--dy:-117px;--r:-217deg;background:#f0b48a;width:9px;height:11px"></i><i style="--dx:-19px;--dy:-100px;--r:171deg;background:#c2570c;width:11px;height:8px"></i><i style="--dx:30px;--dy:-116px;--r:0deg;background:#e8935c;width:10px;height:8px"></i><i style="--dx:70px;--dy:-83px;--r:188deg;background:#1a1d21;width:7px;height:7px"></i><i style="--dx:129px;--dy:-71px;--r:-77deg;background:#0e6f66;width:11px;height:11px"></i></div></div>
+      <div class="gbots"><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""></div>
+    </div>
+  </div>
   </div>
 </section>
 
