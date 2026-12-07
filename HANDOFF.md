@@ -67,7 +67,7 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - **Understanding → spec → tickets**: five presses. The dark "Vague prompt" box moves to the top left, is greyed and crossed out as grilling and the plan appear, then the question, tickets, dependencies, sessions.
 - **A ticket an agent can build**: principles on the left, the example issue appears on one press.
 - **Why GitHub**: chain cards arrive one by one; press 1 shows who does each step (planning session with you, fresh build session, a different agent reviews, you merge) and marks the reviewer; press 2 the points and task board.
-- **Recap** (new): four steps arrive one by one; press 1 "Why this works" (low context, less to hold in your head, after the fog); press 2 the hard-decisions line and "Next".
+- **Recap** (new): four steps arrive one by one; press 1 "Why this works" (low context, less to hold in your head, after the fog); press 2 "Next" (the hard-decisions line moved into the first caption of "Why orchestrate" on 7 Dec).
 - **Title**: a row of four icons above the rule (helix, clusters, terminal, agent).
 - **What the room said** (new, after "Quick survey"): nine small bar charts written by `tools/poll.py`, answers sorted biggest first, live during the talk (see the runbook). The owner kept "Quick survey" with its QR for now.
 - **Code is no longer the bottleneck**, graphic: zeros and ones (23px) stream in; the fill inside the head rises and turns from amber to red (only the fill, not the whole head: the owner corrected that); six kinds of result glyph come out (bar, line, scatter, heatmap, document, check).
