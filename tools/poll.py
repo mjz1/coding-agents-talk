@@ -18,7 +18,7 @@ Q = [  # (heading on the slide, [(answer as it is in the form, short label)])
     ('Starting a big analysis', [('one big prompt', 'One big prompt'), ('ask for a plan first', 'Plan first'), ('written spec or issues', 'Spec or issues'), ("I don't use AI for this", 'No AI')]),
     ('Reviewing agent code', [('line by line', 'Line by line'), ('skim it', 'Skim'), ('only the results', 'Results only'), ("I don't use agents", 'No agents')]),
     ('Biggest frustration', [('it forgets things', 'Forgets things'), ("output I can't trust", "Can't trust output"), ('running out of usage', 'Out of usage'), ('waiting around', 'Waiting'), ("don't know where to start", 'Where to start')]),
-    ('Most wanted from this talk', [('how agents work', 'How agents work'), ('structuring the work', 'Structuring work'), ('running several agents', 'Several agents'), ('saving usage', 'Saving usage')]),
+    ('Most want to learn', [('understand what the agent is doing', 'Understand agents'), ('plan and structure an analysis', 'Structure analyses'), ('run several agents at once', 'Run several'), ('make my usage go further', 'Stretch usage')]),
 ]
 FORM = 'https://forms.cloud.microsoft/r/YVH4rtCybg'  # the survey itself; its QR is assets/poll-qr.png, shown beside the results so people can still answer
 norm = lambda s: re.sub(r'[^a-z0-9 ]', '', str(s or '').lower().replace('’', '')).strip()
