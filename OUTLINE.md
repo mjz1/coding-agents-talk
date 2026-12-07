@@ -33,7 +33,7 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 |---|---|---|
 | An agent is a loop | Model, tools, context; your prompt starts it, it loops until it answers, then waits | Loop diagram and terminal, auto-playing |
 | The context window | Everything the agent knows, re-read every turn. As it fills, performance drops, turns cost more and are slower. Stay in the smart zone (first 200k of 1M). Compaction frees space but drops detail | Chat pane on the left ("The session, as you see it": each press adds lines in the colour of the segment they add, with their size; it scrolls as the session grows and collapses to the summary on compaction), context bar on a token scale, three curves, points |
-| Handoff or delegate | Write a handoff and start a fresh session from it, or give a subagent the wide reading: it fills its own window and returns only the answer, so the main session stays fresh. Example prompt shown | Same panel: handoff file between sessions 1 and 2, a subagent bar that fills then empties, notes inside the bars |
+| Handoff or delegate | Write a handoff and start a fresh session from it, or give a subagent the wide reading: it fills its own window and returns only the answer, so the main session stays fresh. Example prompt shown | Same panel with the same chat pane on the left (the long session's last lines, the handoff request, then a new session that reads HANDOFF.md, dispatches a subagent and gets its answer back): handoff file between sessions 1 and 2, a subagent bar that fills then empties, notes inside the bars |
 | Three rules that follow | One task per session. Write things down in files, not in the chat. Keep each session focused | Three rows with icons |
 
 ### Act 2: Structuring the work

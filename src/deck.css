@@ -312,8 +312,12 @@ kbd .arr{width:1em;height:1em;color:inherit}
 /* the chat beside the bar (first context slide): each line carries the colour of the segment it adds; the body scrolls as the session grows */
 .sim.meter.split{display:grid;grid-template-columns:432px minmax(0,1fr);column-gap:28px}
 .split>.mlog,.split>.mlegend,.split>.mpts{grid-column:1/-1}
-.split>.mchat{grid-column:1;grid-row:2}
-.split>.mbar{grid-column:2;grid-row:2}
+.split>.mchat{grid-column:1;grid-row:2/span 4}
+.split>.mbar,.split>.hand{grid-column:2}
+.split>.mlegend{order:8;margin:0}
+.split>.mpts{order:9;margin-top:16px}
+.split>.mbar:last-child{margin-bottom:16px}
+.split.multi .mstats,.split>.hand{font-size:var(--t-xs)}
 .split .mzone::after{left:-2px;transform:translate(0,50%)}
 .mchat{position:relative;margin-bottom:16px;background:var(--panel-2);border-radius:9px;overflow:hidden;font-family:var(--mono);font-size:var(--t-sm);line-height:1.35}
 .mchd{padding:7px 14px;font-family:var(--sans);font-size:var(--t-xs);font-weight:600;color:var(--panel-muted);border-bottom:1px solid #2a323c}

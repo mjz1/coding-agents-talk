@@ -18,7 +18,7 @@ function meter(el, cfg) {
   /* optional chat beside the first bar: each line carries the colour of the segment it adds, and its size */
   const chat = cfg.chat ? '<div class="mchat"><div class="mchd">The session, as you see it</div><div class="mcbody">' +
     cfg.chat.map(c => `<div class="mcl${c.you ? ' you' : ''}${c.c ? '' : ' plain'}" data-from="${c.from}" data-until="${c.until == null ? 99 : c.until}"><i class="c-${c.c || 'none'}"></i><span>${c.html}</span><em>${c.k ? '+' + c.k + 'k' : ''}</em></div>`).join('') + '</div></div>' : '';
-  el.classList.toggle('split', !!cfg.chat);
+  el.classList.toggle('split', !!cfg.chat); el.classList.toggle('multi', cfg.bars.length > 1);
   el.innerHTML = '<div class="mlog"></div>' + chat + cfg.bars.map((b, i) => (b.before || '') +
     `<div class="mbar${b.mini ? ' mini' : ''}"><div class="mhead"><span>${b.name}</span><span class="mstats">` +
     (b.plain || cfg.points ? '' : 'recall of early details<b class="mrec"></b><u>·</u>cost per turn<b class="mcost"></b><u>·</u>') + '<b class="mpct"></b></span></div>' +
@@ -290,10 +290,24 @@ const SIMS = {
           'The usual answer is compaction: the session is replaced by a summary of itself.']
   }),
   meter9: el => meter(el, {
+    chat: [
+      {c:'talk', from:0, until:2, you:1, html:'no, the other plot'},
+      {c:'talk', from:0, until:2, you:1, html:'still wrong, check the units'},
+      {c:'talk', from:0, until:2, html:'… an hour of back and forth'},
+      {c:'req', from:1, until:2, you:1, html:'write a handoff for a new session'},
+      {c:'hand', from:1, until:2, html:'Write HANDOFF.md'},
+      {from:2, html:'new session'},
+      {c:'base', from:2, k:20, html:'system prompt, tool definitions'},
+      {c:'instr', from:2, k:5, html:'CLAUDE.md'},
+      {c:'hand', from:2, k:10, html:'Read HANDOFF.md'},
+      {c:'req', from:2, k:5, you:1, html:'continue: fix the plotting bug'},
+      {c:'sub', from:3, html:'Agent: find where sample IDs change'},
+      {from:3, until:4, html:'subagent reading 40 files in its own window …'},
+      {c:'sub', from:4, k:10, html:'← renamed in load_data.py:88'}],
     bars: [
       {name:'Session 1', dimAt:2, segs: session().map(s => ({...s, from:0})), recall: Array(5).fill(['thinning','low'])},
       {name:'Session 2, fresh', from:2, mini:true,
-       before:'<div class="hand rev r1"><span><b>HANDOFF.md</b> &nbsp; Start here · What was built · Decided · Open points · Next steps</span><em>↑ written · ↓ read first</em></div>',
+       before:'<div class="hand rev r1"><span><b>HANDOFF.md</b> &nbsp; Start here · Built · Decided · Open points · Next steps</span></div>',
        segs:[{c:'base',l:'System + tools',k:20,from:2},{c:'instr',l:'Instructions',k:5,from:2},{c:'hand',l:'Handoff',k:10,from:2},{c:'req',l:'Request',k:5,from:2},{c:'sub',l:'Answer',k:10,from:4}],
        notes:[{from:2, until:4, html:'← starts from the handoff alone, not the 800k'},{from:4, html:'← only the 10k answer comes back: still fresh'}]},
       {name:'Subagent: its own window', from:3, mini:true, plain:true,
