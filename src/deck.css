@@ -714,15 +714,18 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 @keyframes rcq2{0%,25%{opacity:0}29%,94%{opacity:1}100%{opacity:0}}
 @keyframes rca2{0%,42%{opacity:0}46%,94%{opacity:1}100%{opacity:0}}
 @keyframes rca{0%,62%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}
-/* dictation: a waveform, and the words appearing */
-.tv-dic .wv{display:flex;align-items:center;gap:4px;height:34px;margin-bottom:4px}
-.tv-dic .wv i{width:4px;height:30%;border-radius:2px;background:var(--c-instr)}
-.slide.on .tv-dic .wv i{animation:tvwave .8s ease-in-out infinite alternate}
-.tv-dic .wv i:nth-child(2n){animation-delay:.15s}.tv-dic .wv i:nth-child(3n){animation-delay:.32s}.tv-dic .wv i:nth-child(4n){animation-delay:.5s}.tv-dic .wv i:nth-child(5n){animation-delay:.62s}
-@keyframes tvwave{from{height:18%}to{height:100%}}
-.tv-ty{display:inline-block;overflow:hidden;vertical-align:bottom;width:28ch;color:#fff}
-.slide.on .tv-ty{animation:tvtype 6s steps(28,end) infinite}
-@keyframes tvtype{0%{width:0}45%,92%{width:28ch}100%{width:0}}
+/* dictation: a recording dot, a voice waveform (each bar has its own height, speed and phase), and the words appearing */
+.tv-dic .wv{display:flex;align-items:center;gap:2px;height:34px;margin-bottom:5px}
+.tv-dic .wv em{flex:none;width:9px;height:9px;margin-right:7px;border-radius:50%;background:#f87171}
+.tv-dic .wv i{flex:none;width:3px;height:100%;border-radius:2px;background:var(--c-instr);transform:scaleY(var(--h))}
+.slide.on .tv-dic .wv i{animation:tvwave var(--d) var(--o) ease-in-out infinite alternate}
+.slide.on .tv-dic .wv em{animation:pulse 1.2s infinite}
+@keyframes tvwave{from{transform:scaleY(var(--l))}to{transform:scaleY(var(--h))}}
+.tv-ty{display:inline-block;overflow:hidden;vertical-align:bottom;width:20ch;color:#fff}
+.slide.on .tv-ty{animation:tvtype 6s steps(20,end) infinite}
+@keyframes tvtype{0%{width:0}45%,92%{width:20ch}100%{width:0}}
+.tv b.gr{font-weight:700}
+.tv-clock{font-variant-numeric:tabular-nums;color:#fff}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}

@@ -445,6 +445,13 @@ if (pollSlide && location.protocol.startsWith('http')) {
   }, 1000);
 }
 
+/* Tips and tricks: the keep-warm row counts down, a second at a time, while its slide is on screen */
+const clocks = [...document.querySelectorAll('.tv-clock')].map(e => ({e, s: +e.dataset.s, slide: e.closest('.slide')}));
+if (clocks.length) setInterval(() => clocks.forEach(c => {
+  c.s = c.slide.classList.contains('on') && c.s > 0 ? c.s - 1 : +c.e.dataset.s;
+  c.e.textContent = Math.floor(c.s / 60) + ':' + String(c.s % 60).padStart(2, '0');
+}), 1000);
+
 /* optional real screenshots: drop a file into assets/ and it replaces the mock-up */
 document.querySelectorAll('img.slot').forEach(img => {
   const ok = () => img.parentElement.classList.add('has-img');
