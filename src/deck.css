@@ -735,6 +735,14 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .pq{display:flex;flex-direction:column}
 .pq small{display:block;font-size:var(--t-mini);font-weight:400;color:var(--muted)}
 .prow b{transition:width .9s cubic-bezier(.16,1,.3,1),background-color .4s}
+/* the survey QR beside the results, for people who have not answered yet */
+.pollw{display:grid;grid-template-columns:minmax(0,1fr) 214px;column-gap:34px;align-items:center}
+.pollw .poll{gap:18px 28px}
+.pollqr{text-align:center}
+.pollqr b{display:block;font-size:var(--t-md);margin-bottom:8px}
+.pollqr img{display:block;width:214px;height:214px;border-radius:8px;background:#fff}
+.pollqr a{display:block;margin-top:8px;font-family:var(--mono);font-size:var(--t-xs);line-height:1.35;color:var(--accent)}
+.pollqr span{display:block;margin-top:6px;font-size:var(--t-xs);color:var(--muted)}
 
 /* tips and tricks */
 .tricks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:10px}

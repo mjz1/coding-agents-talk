@@ -20,6 +20,7 @@ Q = [  # (heading on the slide, [(answer as it is in the form, short label)])
     ('Biggest frustration', [('it forgets things', 'Forgets things'), ("output I can't trust", "Can't trust output"), ('running out of usage', 'Out of usage'), ('waiting around', 'Waiting'), ("don't know where to start", 'Where to start')]),
     ('Most wanted from this talk', [('how agents work', 'How agents work'), ('structuring the work', 'Structuring work'), ('running several agents', 'Several agents'), ('saving usage', 'Saving usage')]),
 ]
+FORM = 'https://forms.cloud.microsoft/r/YVH4rtCybg'  # the survey itself; its QR is assets/poll-qr.png, shown beside the results so people can still answer
 norm = lambda s: re.sub(r'[^a-z0-9 ]', '', str(s or '').lower().replace('’', '')).strip()
 
 def rows_of(path, data=None):
@@ -127,8 +128,11 @@ def slide(res, n, note):
         cards.append(f'    <div class="pq"><h3>{html.escape(title)}{f" <small>{kind}</small>" if kind else ""}</h3>{cells}</div>')
     return f'''<section class="slide" data-sec="Open" data-title="What the room said">
   <h2>What the room said <span class="pn">{note}</span></h2>
+  <div class="pollw">
   <div class="poll stag{"" if res else " empty"}">
 {chr(10).join(cards)}
+  </div>
+  <div class="pollqr"><b>Not answered yet?</b><img src="assets/poll-qr.png" alt="QR code for the survey"><a href="{FORM}">{FORM.split("//")[1].replace("/r/", "<br>/r/")}</a><span>Answers appear here live.</span></div>
   </div>
 </section>
 '''
@@ -142,7 +146,7 @@ if __name__ == '__main__':
     unknown = {}
     if arg == '--demo':
         random.seed(4); counts = [('', c, [str(v) for v in c]) for c in ([random.randint(0, 9) for _ in o] for _, o in Q)]; n = 14; note = 'made-up numbers, layout check only'
-    elif arg.startswith('http'):
+    elif arg and arg.startswith('http'):
         counts, n = tally_web(web(arg, 'form'), web(arg), unknown); note = f'{n} responses'
     elif arg:
         counts, n = tally(rows_of(Path(arg)), unknown); note = f'{n} responses'
