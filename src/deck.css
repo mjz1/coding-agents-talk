@@ -631,6 +631,24 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .rvw.ge5 .rv-ok{animation:rvin .3s 2.5s both}
 @keyframes rvtype{from{width:0}}
 @keyframes rvin{to{opacity:1}}
+/* Stretching usage: three wide plan cards with the agents each sustains, the caveat on press 1, three ways to stretch on press 2 */
+.plans.wide{gap:22px}
+.plans.wide>div{padding:18px 24px 20px}
+.pl-h{display:flex;align-items:baseline;gap:10px}
+.plans.wide .pl-h span{margin:0;font-size:var(--t-md)}
+.pl-bots{display:flex;align-items:flex-end;gap:6px;height:54px;margin:12px 0}
+.pl-bots img{height:36px;width:auto}
+.pl-bots img.orc{height:52px;margin-right:8px}
+.slide.on .pl-bots img{animation:gbin .45s both;animation-delay:calc(.9s + var(--i)*.13s)}
+.plans.wide p{font-size:var(--t-lg)}
+.pl-cav{margin-top:26px}
+.pl-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.pl-tips>div{display:flex;align-items:center;gap:14px}
+.pl-tips .ic{width:52px;height:52px}
+.pl-tips p{font-size:var(--t-md);line-height:1.35;color:var(--muted)}
+.pl-tips b{color:var(--ink)}
+.pl-tips a{color:var(--accent)}
+.pl-tips code{font-family:var(--mono);color:var(--ink)}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
