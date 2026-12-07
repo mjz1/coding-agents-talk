@@ -56,7 +56,7 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 - **The goal**: four blocks, one per press.
 - **Menu (three acts)**: acts appear one per press, each with a looping preview.
 - **An agent is a loop**: auto-plays and repeats; "Your prompt" enters from the top.
-- **The context window**: since 7 Dec a simulated chat sits left of the bar (`chat` in the `meter8` config, `.mchat` styles; "Handoff or delegate" has the same pane via `meter9`; `.split` is the grid, legend and points are moved under both columns with `order`). One bar on a 1M-token scale, curves for performance, speed and cost underneath on the same axis, points appearing below, smart zone introduced on its own step, compaction last.
+- **The context window**: since 7 Dec a simulated chat sits left of the bar (`chat` in the `meter8` config, `.mchat` styles; "Handoff or delegate" has the same pane via `meter9`; `.split` is the grid, legend and points are moved under both columns with `order`; the two slides share one geometry on purpose: chat 308px, legend at the same y, a block of 87px under it (`.mpts` or `.mafter`), so a change in height on one must be matched on the other). One bar on a 1M-token scale, curves for performance, speed and cost underneath on the same axis, points appearing below, smart zone introduced on its own step, compaction last.
 - **Handoff or delegate**: same panel; ends with a subagent bar and the example prompt.
 
 - **Handoff or delegate**: four presses. The handoff file sits between sessions 1 and 2; the subagent bar fills, then empties while a small answer segment lands in session 2. Notes inside the bars say why.

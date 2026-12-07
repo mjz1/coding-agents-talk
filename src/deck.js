@@ -24,7 +24,8 @@ function meter(el, cfg) {
     (b.plain || cfg.points ? '' : 'recall of early details<b class="mrec"></b><u>·</u>cost per turn<b class="mcost"></b><u>·</u>') + '<b class="mpct"></b></span></div>' +
     `<div class="mwrap"><div class="mtrack">${b.segs.map(s => `<div class="seg c-${s.c}${s.k < (cfg.chat ? 150 : 100) ? ' sm' : ''}"><span>${s.l}</span></div>`).join('')}${(b.notes || []).map(n => `<em class="mnote">${n.html}</em>`).join('')}<i class="scan"></i></div>${i === 0 ? scale + (cfg.points ? GRAPH : '') + '<div class="mzone"></div>' : ''}</div></div>` +
     (i === 0 ? legend : '')).join('') +
-    (cfg.points ? `<ul class="mpts">${cfg.points.map(p => `<li data-from="${p.from}">${p.html}</li>`).join('')}</ul>` : '');
+    (cfg.points ? `<ul class="mpts">${cfg.points.map(p => `<li data-from="${p.from}">${p.html}</li>`).join('')}</ul>` : '') +
+    (cfg.after ? `<div class="mafter rev r1">${cfg.after}</div>` : '');
   const bars = [...el.querySelectorAll('.mbar')];
   return {
     max: cfg.log.length - 1,
@@ -290,6 +291,7 @@ const SIMS = {
           'The usual answer is compaction: the session is replaced by a summary of itself.']
   }),
   meter9: el => meter(el, {
+    after: '<b>What you type</b><br><q>"Write a handoff I can pick up in a new session, and give me the prompt to paste into a fresh one."</q><br><span>A handoff skill turns this into one command; the plain sentence works just as well.</span>',
     chat: [
       {c:'talk', from:0, until:2, you:1, html:'no, the other plot'},
       {c:'talk', from:0, until:2, you:1, html:'still wrong, check the units'},

@@ -310,13 +310,19 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .mnote.on{display:flex}
 @keyframes noteIn{from{opacity:0}}
 /* the chat beside the bar (first context slide): each line carries the colour of the segment it adds; the body scrolls as the session grows */
-.sim.meter.split{display:grid;grid-template-columns:432px minmax(0,1fr);column-gap:28px}
+.sim.meter.split{padding:17px 28px;display:grid;grid-template-columns:432px minmax(0,1fr);column-gap:28px}
 .split>.mlog,.split>.mlegend,.split>.mpts{grid-column:1/-1}
-.split>.mchat{grid-column:1;grid-row:2/span 4}
+.split>.mchat{grid-column:1;grid-row:2/span 4;height:308px}
 .split>.mbar,.split>.hand{grid-column:2}
 .split>.mlegend{order:8;margin:0}
 .split>.mpts{order:9;margin-top:16px}
-.split>.mbar:last-child{margin-bottom:16px}
+/* both context slides share one geometry: chat 308px tall, legend and the block under it at the same height, so the panel does not move between them */
+.split .mgraph{height:186px}
+.split.multi>.hand{margin-bottom:8px;padding:6px 16px}
+.split.multi>.hand+.mbar{margin-bottom:8px}
+.split.multi .mbar.mini .mtrack{height:31px}
+.mafter{grid-column:1/-1;order:9;margin-top:16px;min-height:87px;font-size:var(--t-md);line-height:1.4;color:var(--panel-ink)}
+.mafter b{color:#fff}.mafter q{quotes:none;font-family:var(--mono);font-size:var(--t-sm);color:#fff}.mafter span{color:var(--panel-muted)}
 .split.multi .mstats,.split>.hand{font-size:var(--t-xs)}
 .split .mzone::after{left:-2px;transform:translate(0,50%)}
 .mchat{position:relative;margin-bottom:16px;background:var(--panel-2);border-radius:9px;overflow:hidden;font-family:var(--mono);font-size:var(--t-sm);line-height:1.35}
