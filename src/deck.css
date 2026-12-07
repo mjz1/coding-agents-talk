@@ -579,21 +579,27 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .links li{font-size:var(--t-lg)}
 p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 
-/* Decision gates: stages arrive on entry, the gates on press 1, a rule per press; with the last rule a head on the right fills as agents are added, bursts, and starts again (10s loop, same keyframes as the bottleneck head) */
+/* Decision gates: stages arrive on entry, the gates on press 1, a rule per press; with the last rule a head on the right that copes (see below) */
 .gsl .gs .g{opacity:0;transform:translateY(-10px);transition:opacity .4s,transform .4s}
 .gsl.ge1 .gs .g{opacity:1;transform:none}
 .gsl .gs:nth-child(3) .g{transition-delay:.15s}.gsl .gs:nth-child(5) .g{transition-delay:.3s}.gsl .gs:nth-child(6) .g{transition-delay:.45s}.gsl .gs:nth-child(7) .g{transition-delay:.6s}.gsl .gs:nth-child(8) .g{transition-delay:.75s}
 .gsrow{display:grid;grid-template-columns:minmax(0,1fr) 290px;column-gap:44px;align-items:center}
 .gbrain .headbox{position:relative;left:auto;top:auto;margin:0 auto;width:200px;height:200px}
 .gbrain .hfill i,.gbrain .headbox,.gbrain .hd,.gbrain .burst i{animation:none}
-.ge4 .gbrain .hfill i{animation:hfill 10s .5s infinite}
-.ge4 .gbrain .headbox{animation:hshake 10s .5s infinite linear}
-.ge4 .gbrain .hd{animation:hpop 10s .5s infinite}
-.ge4 .gbrain .burst i{animation:hburst 10s .5s infinite}
-.gbots{display:flex;justify-content:center;gap:7px;margin-top:10px;height:40px}
+/* the head copes: three agents arrive and the fill settles at a level it holds; every 8s a fourth is added, the fill climbs and the head trembles, the fourth is taken away and it settles again */
+.ge4 .gbrain .hfill i{animation:gfillin 3s .5s both,gfillbump 8s 4s infinite}
+.ge4 .gbrain .headbox{animation:gshake 8s 4s infinite linear}
+.gbots{position:relative;display:flex;justify-content:center;gap:7px;margin-top:10px;height:40px}
 .gbots img{height:40px;width:auto;opacity:0}
-.ge4 .gbots img:nth-child(1){animation:gbot1 10s .5s infinite}.ge4 .gbots img:nth-child(2){animation:gbot2 10s .5s infinite}.ge4 .gbots img:nth-child(3){animation:gbot3 10s .5s infinite}.ge4 .gbots img:nth-child(4){animation:gbot4 10s .5s infinite}.ge4 .gbots img:nth-child(5){animation:gbot5 10s .5s infinite}.ge4 .gbots img:nth-child(6){animation:gbot6 10s .5s infinite}
-@keyframes gbot1{0%,2%{opacity:0;transform:translateY(10px) scale(.4)}5%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot2{0%,13%{opacity:0;transform:translateY(10px) scale(.4)}16%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot3{0%,24%{opacity:0;transform:translateY(10px) scale(.4)}27%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot4{0%,35%{opacity:0;transform:translateY(10px) scale(.4)}38%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot5{0%,46%{opacity:0;transform:translateY(10px) scale(.4)}49%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot6{0%,57%{opacity:0;transform:translateY(10px) scale(.4)}60%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}
+.gbots img:nth-child(4){position:absolute;left:calc(50% + 77px);top:0}
+.ge4 .gbots img{animation:gbin .5s both}
+.ge4 .gbots img:nth-child(1){animation-delay:.6s}.ge4 .gbots img:nth-child(2){animation-delay:1.5s}.ge4 .gbots img:nth-child(3){animation-delay:2.4s}
+.ge4 .gbots img:nth-child(4){animation:gb4 8s 4s infinite}
+@keyframes gbin{from{opacity:0;transform:translateY(10px) scale(.4)}to{opacity:1;transform:none}}
+@keyframes gb4{0%,30%{opacity:0;transform:translateY(10px) scale(.4)}34%,62%{opacity:1;transform:none}68%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}
+@keyframes gfillin{0%{height:0;background:#f0a8508c}33%{height:14%}66%{height:27%}100%{height:40%;background:#f0a8508c}}
+@keyframes gfillbump{0%,30%{height:40%;background:#f0a8508c}50%,62%{height:64%;background:#d8481fc4}82%,100%{height:40%;background:#f0a8508c}}
+@keyframes gshake{0%,44%{transform:none}46%{transform:translate(1px,-1px)}48%{transform:translate(-1px,1px)}50%{transform:translate(2px,-1px)}52%{transform:translate(-2px,1px)}54%{transform:translate(2px,-1px)}56%{transform:translate(-2px,1px)}58%{transform:translate(2px,-1px)}60%{transform:translate(-2px,1px)}62%{transform:translate(1px,-1px)}64%,100%{transform:none}}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
