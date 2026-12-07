@@ -41,7 +41,7 @@ Working folder: `/Users/zatzmanm/Documents/presentations/mcpher-pres-dec7`. `CLA
 
 ## How the deck works
 
-- Keys: right/space next, left back, M menu, F fullscreen, R resets the current slide's steps. On the ladder slide, 1 to 6 set "you are here" and 0 clears it.
+- Keys: right/space next, left back, M menu, F fullscreen, R resets the current slide's steps. The ladder slide has no keys of its own: since 7 Dec each rung shows its count from the survey's first question ("4 of 6") and the most-chosen rung or rungs are outlined (`rungFromSurvey` in `deck.js`; built-in numbers at load, live ones while that slide or "What the room said" is on screen; the row labels in `RUNG` must match the short labels of Q1 in `tools/poll.py`).
 - Steps: a slide with `data-steps="n"` gets classes `ge1`..`gen` as the presenter advances; `.rev.r1`..`.r4` reveal on those. A slide with `data-sim` is driven by a simulation in `deck.js` (`meter`, `board`, and `scene` for stepped or auto-looping scenes).
 - Slide changes cross-fade: the old slide stays under the new one for half a second.
 - The menu's act links find their target by `data-title`.

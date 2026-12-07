@@ -439,11 +439,12 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .ladder div:nth-child(2){margin-left:36px}.ladder div:nth-child(3){margin-left:72px}.ladder div:nth-child(4){margin-left:108px}.ladder div:nth-child(5){margin-left:144px}.ladder div:nth-child(6){margin-left:180px}
 .ladder div span{float:right;font-size:var(--t-xs);color:var(--muted);margin-top:5px}
 /* "you are here": set live from the survey by clicking a rung or pressing 1 to 6 (0 clears) */
-.ladder div{position:relative;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.ladder div{position:relative;transition:border-color .2s,box-shadow .2s}
 .ladder div.here{border-color:var(--accent);box-shadow:0 0 0 3px #0e6f6622}
-.youare{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font-style:normal;font-size:var(--t-sm);font-weight:600;color:var(--accent)}
+.youare{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font-style:normal;font-size:var(--t-sm);font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.youare.lead{font-weight:700;color:var(--accent)}
 .youare .arr{color:inherit;margin-right:6px}
-.has-here .rung-hint{visibility:hidden}
+.rung-cap{visibility:hidden}.has-here .rung-cap{visibility:visible}
 
 /* phone */
 .phone{width:262px;height:440px;border-radius:34px;background:#111;padding:12px;margin:0 auto;position:relative}
@@ -1789,7 +1790,7 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
         <div><i class="lic bots"><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""></i>Parallel sessions</div>
         <div><i class="lic orcs"><svg viewBox="0 0 137 60" aria-hidden="true"><image href="assets/agent.png" x="0" y="18" width="44.2" height="42"/><image href="assets/agent.png" x="49.2" y="35" width="26.3" height="25"/><image href="assets/agent.png" x="79.5" y="35" width="26.3" height="25"/><image href="assets/agent.png" x="109.8" y="35" width="26.3" height="25"/><path d="M35 24Q52 8 62.4 34"/><path d="M35 24Q68 0 92.7 34"/><path d="M35 24Q84 -8 123 34"/></svg></i>Orchestrator <span>4 to 8 agents</span></div>
       </div>
-      <p class="note rung-hint" style="margin-top:16px">From the survey: click a rung, or press 1 to 6.</p>
+      <p class="note rung-cap" style="margin-top:16px">From the survey: how many of us work on each rung.</p>
     </div>
     <div>
       <ul class="need big">
@@ -2276,28 +2277,39 @@ addEventListener('keydown', e => {
   else if (k === 'Home') go(0);
   else if (k === 'End') go(slides.length - 1);
   else if (k === 'r' || k === 'R') { steps[cur] = 0; apply(cur); foot(); }
-  else if (slides[cur] === ladderSlide && /^[0-6]$/.test(k)) setRung(+k);
   else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 });
 
-/* ladder slide: "you are here", set live from the survey. Click a rung or press 1 to 6; 0 clears. Kept across reloads. */
+/* ladder slide: each rung shows how many chose it in the survey's first question (pick all that apply), and the most-chosen
+   rung or rungs are outlined. See rungFromSurvey below: built-in numbers at load, live ones as they arrive. Nothing to press. */
 const rungs = [...document.querySelectorAll('.ladder div')];
 const ladderSlide = rungs[0].closest('.slide');
-const youare = document.createElement('em');
-youare.className = 'youare';
-youare.innerHTML = '<i class="arr back" aria-hidden="true"></i>Most of us';
-function setRung(n) {
-  rungs.forEach((r, i) => r.classList.toggle('here', i === n - 1));
-  ladderSlide.classList.toggle('has-here', n > 0);
-  if (n > 0) rungs[n - 1].appendChild(youare); else youare.remove();
-  try { n > 0 ? localStorage.setItem('deck.rung', n) : localStorage.removeItem('deck.rung'); } catch (e) {}
-}
-rungs.forEach((r, i) => r.onclick = () => setRung(r.classList.contains('here') ? 0 : i + 1));
-try { setRung(+localStorage.getItem('deck.rung') || 0); } catch (e) {}
+try { localStorage.removeItem('deck.rung'); } catch (e) {}
 
 /* survey results: while "What the room said" is on screen, fetch poll-live.json (tools/poll_watch.py) every few seconds
    and move the bars. Opened from file://, or no watcher, or anything odd: keep what was built in, silently. */
 const pollSlide = slides.find(s => s.dataset.title === 'What the room said');
+/* the ladder's counts: the first chart's rows that are rungs; no answers, no counts */
+const RUNG = {'Chat': 1, 'Agent in editor': 2, 'Desktop app': 3, 'Agent in terminal': 4, 'Several agents': 5, 'Orchestrator': 6};
+function rungFromSurvey() {
+  const c = rungs.map(() => 0);
+  if (pollSlide) pollSlide.querySelector('.pq').querySelectorAll('.prow').forEach(r => {
+    const n = RUNG[r.querySelector('span').textContent];
+    if (n) c[n - 1] = +r.querySelector('em').textContent || 0;
+  });
+  const total = pollSlide ? parseInt(pollSlide.querySelector('.pn').textContent) || 0 : 0, top = Math.max(...c);
+  ladderSlide.classList.toggle('has-here', total > 0);
+  rungs.forEach((r, i) => {
+    let e = r.querySelector('.youare');
+    const lead = total > 0 && top > 0 && c[i] === top;
+    r.classList.toggle('here', lead);
+    if (!total) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('em'); e.className = 'youare'; r.appendChild(e); }
+    e.classList.toggle('lead', lead);
+    e.textContent = `${c[i]} of ${total}`;
+  });
+}
+rungFromSurvey();
 if (pollSlide && location.protocol.startsWith('http')) {
   const cards = [...pollSlide.querySelectorAll('.pq')];
   let last = '', tick = 0;
@@ -2320,9 +2332,10 @@ if (pollSlide && location.protocol.startsWith('http')) {
     });
     pollSlide.querySelector('.poll').classList.toggle('empty', !d.n);
     pollSlide.querySelector('.pn').textContent = d.note;
+    rungFromSurvey();
   };
   setInterval(() => {
-    if (slides[cur] !== pollSlide) return (tick = 0);
+    if (slides[cur] !== pollSlide && slides[cur] !== ladderSlide) return (tick = 0);  // the ladder's marker follows the same numbers
     if (tick++ % 3) return;  // on arrival, then every 3 s
     fetch('poll-live.json', {cache: 'no-store'})
       .then(r => r.status === 200 ? r.text() : '')

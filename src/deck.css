@@ -431,11 +431,12 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .ladder div:nth-child(2){margin-left:36px}.ladder div:nth-child(3){margin-left:72px}.ladder div:nth-child(4){margin-left:108px}.ladder div:nth-child(5){margin-left:144px}.ladder div:nth-child(6){margin-left:180px}
 .ladder div span{float:right;font-size:var(--t-xs);color:var(--muted);margin-top:5px}
 /* "you are here": set live from the survey by clicking a rung or pressing 1 to 6 (0 clears) */
-.ladder div{position:relative;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.ladder div{position:relative;transition:border-color .2s,box-shadow .2s}
 .ladder div.here{border-color:var(--accent);box-shadow:0 0 0 3px #0e6f6622}
-.youare{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font-style:normal;font-size:var(--t-sm);font-weight:600;color:var(--accent)}
+.youare{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font-style:normal;font-size:var(--t-sm);font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.youare.lead{font-weight:700;color:var(--accent)}
 .youare .arr{color:inherit;margin-right:6px}
-.has-here .rung-hint{visibility:hidden}
+.rung-cap{visibility:hidden}.has-here .rung-cap{visibility:visible}
 
 /* phone */
 .phone{width:262px;height:440px;border-radius:34px;background:#111;padding:12px;margin:0 auto;position:relative}

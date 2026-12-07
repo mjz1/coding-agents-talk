@@ -378,28 +378,39 @@ addEventListener('keydown', e => {
   else if (k === 'Home') go(0);
   else if (k === 'End') go(slides.length - 1);
   else if (k === 'r' || k === 'R') { steps[cur] = 0; apply(cur); foot(); }
-  else if (slides[cur] === ladderSlide && /^[0-6]$/.test(k)) setRung(+k);
   else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 });
 
-/* ladder slide: "you are here", set live from the survey. Click a rung or press 1 to 6; 0 clears. Kept across reloads. */
+/* ladder slide: each rung shows how many chose it in the survey's first question (pick all that apply), and the most-chosen
+   rung or rungs are outlined. See rungFromSurvey below: built-in numbers at load, live ones as they arrive. Nothing to press. */
 const rungs = [...document.querySelectorAll('.ladder div')];
 const ladderSlide = rungs[0].closest('.slide');
-const youare = document.createElement('em');
-youare.className = 'youare';
-youare.innerHTML = '<i class="arr back" aria-hidden="true"></i>Most of us';
-function setRung(n) {
-  rungs.forEach((r, i) => r.classList.toggle('here', i === n - 1));
-  ladderSlide.classList.toggle('has-here', n > 0);
-  if (n > 0) rungs[n - 1].appendChild(youare); else youare.remove();
-  try { n > 0 ? localStorage.setItem('deck.rung', n) : localStorage.removeItem('deck.rung'); } catch (e) {}
-}
-rungs.forEach((r, i) => r.onclick = () => setRung(r.classList.contains('here') ? 0 : i + 1));
-try { setRung(+localStorage.getItem('deck.rung') || 0); } catch (e) {}
+try { localStorage.removeItem('deck.rung'); } catch (e) {}
 
 /* survey results: while "What the room said" is on screen, fetch poll-live.json (tools/poll_watch.py) every few seconds
    and move the bars. Opened from file://, or no watcher, or anything odd: keep what was built in, silently. */
 const pollSlide = slides.find(s => s.dataset.title === 'What the room said');
+/* the ladder's counts: the first chart's rows that are rungs; no answers, no counts */
+const RUNG = {'Chat': 1, 'Agent in editor': 2, 'Desktop app': 3, 'Agent in terminal': 4, 'Several agents': 5, 'Orchestrator': 6};
+function rungFromSurvey() {
+  const c = rungs.map(() => 0);
+  if (pollSlide) pollSlide.querySelector('.pq').querySelectorAll('.prow').forEach(r => {
+    const n = RUNG[r.querySelector('span').textContent];
+    if (n) c[n - 1] = +r.querySelector('em').textContent || 0;
+  });
+  const total = pollSlide ? parseInt(pollSlide.querySelector('.pn').textContent) || 0 : 0, top = Math.max(...c);
+  ladderSlide.classList.toggle('has-here', total > 0);
+  rungs.forEach((r, i) => {
+    let e = r.querySelector('.youare');
+    const lead = total > 0 && top > 0 && c[i] === top;
+    r.classList.toggle('here', lead);
+    if (!total) { if (e) e.remove(); return; }
+    if (!e) { e = document.createElement('em'); e.className = 'youare'; r.appendChild(e); }
+    e.classList.toggle('lead', lead);
+    e.textContent = `${c[i]} of ${total}`;
+  });
+}
+rungFromSurvey();
 if (pollSlide && location.protocol.startsWith('http')) {
   const cards = [...pollSlide.querySelectorAll('.pq')];
   let last = '', tick = 0;
@@ -422,9 +433,10 @@ if (pollSlide && location.protocol.startsWith('http')) {
     });
     pollSlide.querySelector('.poll').classList.toggle('empty', !d.n);
     pollSlide.querySelector('.pn').textContent = d.note;
+    rungFromSurvey();
   };
   setInterval(() => {
-    if (slides[cur] !== pollSlide) return (tick = 0);
+    if (slides[cur] !== pollSlide && slides[cur] !== ladderSlide) return (tick = 0);  // the ladder's marker follows the same numbers
     if (tick++ % 3) return;  // on arrival, then every 3 s
     fetch('poll-live.json', {cache: 'no-store'})
       .then(r => r.status === 200 ? r.text() : '')
