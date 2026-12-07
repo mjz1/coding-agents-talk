@@ -735,6 +735,15 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .dg .nbot.alt{filter:hue-rotate(205deg) saturate(.9)}
 .dg .wkr{display:flex;justify-content:center;gap:3px;margin-top:7px}
 .dg .wkr img{height:16px;width:auto}
+/* cheat sheet: an icon on every heading and every point, spread over the page */
+.cheat.iced{gap:38px 64px}
+.cheat.iced .blk{padding-top:16px}
+.cheat.iced h3{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cheat.iced h3 .ic{width:48px;height:48px}
+.cheat.iced ul{list-style:none;padding:0}
+.cheat.iced li{display:flex;align-items:center;gap:16px;margin:0 0 13px;font-size:var(--t-lg);line-height:1.3}
+.cheat.iced li:last-child{margin-bottom:0}
+.cheat.iced li .ic{width:40px;height:40px}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
