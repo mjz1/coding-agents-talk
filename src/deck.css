@@ -877,7 +877,7 @@ h2{max-width:none}
 .otr>.tco{transition:opacity .45s .2s,transform .45s .2s}
 .ge1 .otr .s1,.ge2 .otr .s2,.ge3 .otr .s3,.ge4 .otr .s4,.ge6 .otr .s6,.ge6 .ot-end{opacity:1;transform:none}
 /* In the terminal: a mock-up of the four-pane window (herdr sidebar, orchestrator chat, agents view, board); each pane lights up with its caption */
-.tw{display:grid;grid-template-columns:200px 1fr 390px;grid-template-rows:auto auto;gap:6px;background:var(--panel);border-radius:12px;padding:8px;color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-xs);line-height:1.5;height:392px}
+.tw{display:grid;grid-template-columns:200px 1fr 390px;grid-template-rows:auto 1fr;gap:6px;background:var(--panel);border-radius:12px;padding:8px;color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-xs);line-height:1.5;height:420px}
 .tw-p{position:relative;border:1.5px solid #2a323c;border-radius:6px;padding:10px 12px;overflow:hidden;transition:border-color .35s,box-shadow .35s}
 .tw-side{grid-row:1/3;background:#0d1014}
 .tw-chat{grid-row:1/3;display:flex;flex-direction:column;gap:7px}
@@ -893,7 +893,7 @@ h2{max-width:none}
 .tw-sl{margin-top:auto;color:var(--panel-muted);border-top:1px solid #2a323c;padding-top:6px}
 .tw-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#2a323c;color:var(--panel-ink);font:600 var(--t-xs) var(--sans)}
 .tw-p>.tw-n{position:absolute;right:8px;top:8px;transition:background .35s}
-.ge1 .tw .p1,.ge2 .tw .p2,.ge3 .tw .p3,.ge4 .tw .p4{border-color:var(--c-instr);box-shadow:0 0 0 3px #2dd4bf33}
+.ge1:not(.ge2) .tw .p1,.ge2:not(.ge3) .tw .p2,.ge3:not(.ge4) .tw .p3,.ge4:not(.ge5) .tw .p4{border-color:var(--c-instr);box-shadow:0 0 0 3px #2dd4bf33}
 .ge1 .tw .p1>.tw-n,.ge2 .tw .p2>.tw-n,.ge3 .tw .p3>.tw-n,.ge4 .tw .p4>.tw-n{background:var(--accent);color:#fff}
 .tw-cap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:18px}
 .tw-cap p{font-size:var(--t-sm);color:var(--muted);line-height:1.35}
@@ -972,3 +972,23 @@ h2{max-width:none}
 @keyframes otwait{0%,99%{background:#fbbf24}100%{background:#60a5fa}}
 /* once answered, the box beside you hands over to the travelling chip and goes */
 .slide.ge5 .ot-ask{opacity:0;transform:none;transition:opacity .3s .7s}
+/* In the terminal, presses 5 and 6: a simulated sweep and a decision. .b5/.b6 rows go at that press, .u5/.u6 rows arrive (after --w); the pane captions swap for what the example shows */
+.tw .u5,.tw .u6{display:none}
+.ge5 .tw .u5,.ge6 .tw .u6{display:block;animation:twin .35s var(--w,0s) both}
+.ge5 .tw .b5,.ge6 .tw .b6{display:none}
+@keyframes twin{from{opacity:0;transform:translateY(4px)}}
+.tw i.ye{color:#fbbf24}
+.tw{flex-shrink:0}
+.tw-caps{position:relative;margin-top:18px}
+.tw-caps .tw-cap{margin-top:0;transition:opacity .3s}
+.ge5 .tw-caps .tw-cap{opacity:0}
+.tw-cap2{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tw-cap2 p{font-size:var(--t-lg);line-height:1.35}
+.tw-cap2 b{color:var(--accent)}
+.ge6 .rev.r6{opacity:1;transform:none}
+/* In the terminal starts as an empty window (dashed pane outlines); each pane's rows arrive one after another on its press, with its caption, and only the pane being introduced glows */
+.tw-p{border-style:dashed}
+.tw-p>*{opacity:0;transition:opacity .35s}
+.ge1 .tw .p1,.ge2 .tw .p2,.ge3 .tw .p3,.ge4 .tw .p4{border-style:solid}
+.ge1 .tw .p1>*,.ge2 .tw .p2>*,.ge3 .tw .p3>*,.ge4 .tw .p4>*{opacity:1}
+.tw-p>:nth-child(2){transition-delay:0.07s}.tw-p>:nth-child(3){transition-delay:0.14s}.tw-p>:nth-child(4){transition-delay:0.21s}.tw-p>:nth-child(5){transition-delay:0.28s}.tw-p>:nth-child(6){transition-delay:0.35s}.tw-p>:nth-child(7){transition-delay:0.42s}.tw-p>:nth-child(8){transition-delay:0.49s}.tw-p>:nth-child(9){transition-delay:0.56s}.tw-p>:nth-child(10){transition-delay:0.63s}.tw-p>:nth-child(11){transition-delay:0.70s}.tw-p>:nth-child(12){transition-delay:0.77s}.tw-p>:nth-child(13){transition-delay:0.84s}.tw-p>:nth-child(14){transition-delay:0.91s}.tw-p>:nth-child(15){transition-delay:0.98s}.tw-p>:nth-child(16){transition-delay:1.05s}.tw-p>:nth-child(17){transition-delay:1.12s}

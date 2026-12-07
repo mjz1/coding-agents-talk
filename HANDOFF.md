@@ -2,11 +2,12 @@
 
 ## Start here
 
-A 35-slide HTML deck for a 30-40 minute lab meeting talk is built, working, committed and published (state as of Monday 7 Dec 2026, the talk day). The owner is reviewing it slide by slide and dictating notes; apply them.
+A 34-slide HTML deck for a 30-40 minute lab meeting talk is built, working, committed and published (state as of Monday 7 Dec 2026, the talk day). The owner is reviewing it slide by slide and dictating notes; apply them.
 
 - Reviewed and signed off: the opening, act 1, act 2, and in act 3 "Why orchestrate" and "The orchestrator".
 - **Why orchestrate** (final): press 1, five live session bars flip to questions and stream packets into the bottleneck head, which fills and bursts on a loop. Press 2 (loops): an orchestrator node wires to all five, absorbs the stream, bats a tick back to each session as its question comes up, and passes a few questions on to the head; a small script in `deck.js` bumps the head's fill each time one lands and drains it in the gaps (never near bursting). **The orchestrator** (final): six presses, top-down, through D1 going up, "D1 b" coming back down, and PRs #11 to #13; "Your part: one answer, three merges."
 - **Reworked on 5 Dec but not yet reviewed by the owner:** The board, The setup is plain text (was "The board is the state"), In the terminal (replaces "Mission control": the owner does not use that term), Decision gates, Review and evidence, Stretching usage ($20/$100/$200 plan cards). All act 3 wording is impersonal. The owner's real setup was described by the `scope-orchestrator` session (Remote Control; it can be messaged read-only questions); the slides use toy content only.
+- **7 Dec changes in act 3:** "Why orchestrate" and "The orchestrator" both say the orchestrator keeps the agent work organized and builds on the act 2 structure; on "The orchestrator" the D1 question and answer travel as chips. "In the terminal" now follows "The orchestrator", starts as an empty window, builds pane by pane, then plays a simulated sweep and decision. "The setup is plain text" follows it (markdown files plus the /orchestrator restart skill; restartable; tunable). "The board" is out of the order (file kept).
 - **Next:** review those six act 3 slides, then the close (Where to start, What I'm working on next, Tips and tricks, Cheat sheet, Resources).
 - **Today the agent session also runs the live survey:** follow "Runbook: live survey results on the day" below.
 - Owner decisions: the orchestrator is "the strongest model you have", never a named model. Still open: plan names on the Stretching usage cards (Pro, Max 5x, Max 20x); cuts for time; whether simulations printing only their first frame in the PDF matters.
@@ -82,7 +83,7 @@ Decided in a grilling session on 5 Dec: survey sent by Slack on Monday morning (
 - **PDF**: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=deck.pdf "file://$PWD/deck.html"` gives 36 pages with final reveal states. `deck.pdf` is not in git.
 - **Tips and tricks**: seven cards in four columns (status line, worktrees, skills, plugins and mods, herdr, Remote Control, dictation). The owner may add more.
 - **Timing**: 35 slides; next candidates to cut are not decided.
-- **Out of the order, files kept**: Shared versus personal, Levels of automation, Stage 1: a session per ticket (its Remote Control point moved to Tips and tricks). "A grilling session" sits after Resources as an appendix.
+- **Out of the order, files kept**: Shared versus personal, Levels of automation, Stage 1: a session per ticket, The board (its Remote Control point moved to Tips and tricks). "A grilling session" sits after Resources as an appendix.
 - **Headings**: `h2` now uses the full width (`max-width:none`); every heading fits on one line. Keep new headings to about 50 characters at 42px.
 - **Patterns the owner liked on 5 Dec**: an object in the middle that builds one piece per press with callouts on alternating sides (`.tkt` grid on "A ticket an agent can build", reused as `.tkt.repo` on "Set up the repo"); callouts take no row height (`height:0` flex trick). Class names checked against `deck.css` first (`.bot` is the robot, `.top` was avoided).
 - **PDF**: simulations print only their first frame ("A grilling session" is mostly empty); the owner has not said whether that matters.

@@ -1,21 +1,25 @@
 <section class="slide" data-sec="3 · Orchestrating agents" data-title="The setup is plain text" data-steps="3">
-  <h2>It is all plain text, built with an agent</h2>
+  <h2>Underneath: markdown files and one skill</h2>
   <div class="vmid">
     <div class="cols" style="grid-template-columns:540px 1fr;align-items:center">
-      <div class="file"><div class="fname">The setup is files in git</div><pre><b>kit/</b>               shared, its own repo
+      <div>
+        <div class="file"><div class="fname">The setup is files in git</div><pre><b>kit/</b>               shared, its own repo
   CHARTER.md       the orchestrator's role
   RULES.md         for every worker
   BRIEF_TEMPLATE.md
   COMMANDS.md      launch, message, merge
   board.py         the only board editor
+  <b style="color:var(--accent)">SKILL.md         /orchestrator: start or restart</b>
 <b>state/</b>             private, never pushed
   BOARD.md         decisions, workers
   LOCAL.md         your standing answers
   briefs/  log/  DONE.md</pre></div>
+        <div class="prompt rev r1" style="font-size:var(--t-sm);padding:12px 16px;margin-top:12px">/orchestrator<br><span style="color:var(--panel-muted)">read CHARTER.md, LOCAL.md, BOARD.md · 2 workers running, 1 PR to merge · carrying on</span></div>
+      </div>
       <ul class="rules">
-        <li class="rev r1"><img class="ic" src="assets/icons/rules-state-on-disk.png" alt=""><div><b>The board is the state.</b> Clear the orchestrator at any time and lose nothing: act 1, applied to itself.</div></li>
+        <li class="rev r1"><img class="ic" src="assets/icons/rules-state-on-disk.png" alt=""><div><b>Restart the orchestrator at any time.</b> A fresh session runs the skill, reads the board and carries on. Nothing is lost: act 1, applied to itself.</div></li>
         <li class="rev r2"><img class="ic" src="assets/icons/levels-skill.png" alt=""><div><b>Standing answers accumulate.</b> Each correction becomes a rule, in your words with the date, so the same question is not asked twice.</div></li>
-        <li class="rev r3"><img class="ic" src="assets/icons/res-kit.png" alt=""><div><b>Built, not installed.</b> Iterated with Claude Code until it fit the work. Take it as far as you want.</div></li>
+        <li class="rev r3"><img class="ic" src="assets/icons/res-kit.png" alt=""><div><b>Tune it to how you work.</b> Built by iterating with an agent, not installed. Change the rules, the gates, the board.</div></li>
       </ul>
     </div>
   </div>

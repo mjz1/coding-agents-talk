@@ -21,9 +21,8 @@ the-repo-is-the-memory
 no-one-right-way
 why-orchestrate
 stage-3-the-orchestrator
-the-board
-the-board-is-the-state
 in-the-terminal
+the-board-is-the-state
 decision-gates
 review-and-evidence
 stretching-usage
