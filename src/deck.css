@@ -730,6 +730,8 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .mocks .blk h3{display:flex;align-items:center;gap:12px}
 .mocks .blk h3 .ic{width:46px;height:46px}
 .dg .nbot{display:block;height:34px;width:auto;margin:0 auto 4px}
+.vlogo{display:block;width:30px;height:30px;margin:0 auto 5px;fill:currentColor}
+.dg .vrow{display:flex;justify-content:center;gap:10px}.dg .vrow .vlogo{margin:0 0 5px}
 .dg .nbot.alt{filter:hue-rotate(205deg) saturate(.9)}
 .dg .wkr{display:flex;justify-content:center;gap:3px;margin-top:7px}
 .dg .wkr img{height:16px;width:auto}
