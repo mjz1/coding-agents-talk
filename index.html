@@ -1360,6 +1360,27 @@ h2{max-width:none}
   </div>
 </section>
 
+<section class="slide" data-sec="2 · Structuring the work" data-title="Review and evidence">
+  <h2>Review in layers, and every number traces to a script</h2>
+  <div class="vmid">
+  <div class="cols" style="align-items:center">
+    <div class="layers">
+      <div class="layer"><div class="n">1</div><div><h3>Self-check</h3><p>The author checks its change against the coding standards.</p></div></div>
+      <div class="layer"><div class="n">2</div><div><h3>A fresh agent</h3><p>One that didn't write the code reviews it before every push.</p></div></div>
+      <div class="layer"><div class="n">3</div><div><h3>A review bot, on request</h3><p>Can run the code on real data before it approves.</p></div></div>
+      <div class="layer" style="border-color:var(--gate)"><div class="n" style="color:var(--gate)">4</div><div><h3>A person</h3><p>Always for specs, decisions, standards and anything substantial.</p></div></div>
+    </div>
+    <div>
+      <div class="file"><div class="fname">Pull request #11</div><pre>After QC, 41,280 of 60,112 cells remain.
+
+Evidence: evidence/qc_counts_1.py</pre></div>
+      <p class="mid" style="margin-top:20px">Any number or conclusion in a pull request comes with the script that produced it. Rerun it, get the same number.</p>
+      <p class="mid" style="margin-top:14px"><b>A lab notebook that lives in git.</b> The evidence scripts and the dated decisions sit next to the code, for you and for every later session.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
 <section class="slide" data-sec="2 · Structuring the work" data-title="Recap: from a prompt to tickets" data-steps="2">
   <h2>Recap: from a vague prompt to work tickets</h2>
   <div class="vmid" style="padding-bottom:0">
@@ -1645,25 +1666,6 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
       <div class="gbots"><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""></div>
     </div>
   </div>
-  </div>
-</section>
-
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="Review and evidence">
-  <h2>Review in layers, and every number traces to a script</h2>
-  <div class="cols grow">
-    <div class="layers">
-      <div class="layer"><div class="n">1</div><div><h3>Self-check</h3><p>The author checks its change against the coding standards.</p></div></div>
-      <div class="layer"><div class="n">2</div><div><h3>A fresh agent</h3><p>One that didn't write the code reviews it before every push.</p></div></div>
-      <div class="layer"><div class="n">3</div><div><h3>A review bot, on request</h3><p>Can run the code on real data before it approves.</p></div></div>
-      <div class="layer" style="border-color:var(--gate)"><div class="n" style="color:var(--gate)">4</div><div><h3>A person</h3><p>Always for specs, decisions, standards and anything substantial.</p></div></div>
-    </div>
-    <div>
-      <div class="file"><div class="fname">Pull request #11</div><pre>After QC, 41,280 of 60,112 cells remain.
-
-Evidence: evidence/qc_counts_1.py</pre></div>
-      <p class="mid" style="margin-top:20px">Any number or conclusion in a pull request comes with the script that produced it. Rerun it, get the same number.</p>
-      <p class="small muted" style="margin-top:12px">Verification, human gates and reproducibility are what keep the science sound.</p>
-    </div>
   </div>
 </section>
 
