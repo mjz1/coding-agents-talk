@@ -74,17 +74,17 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 
 ## Survey questions
 
-All nine are in for now; cut later.
+All nine are in. Questions 1, 3 and 8 changed on 7 Dec (owner approved in the "Live survey sync" session); `Q` in `tools/poll.py` must match the form.
 
-1. Main way you use AI for code (choose any): chat / editor autocomplete / agent in the editor / agent in the terminal / agent in a desktop app / several agents in parallel / I don't
+1. How you use AI for code (choose any): chat / editor autocomplete / agent in the editor / agent in the terminal / agent in a desktop app / several agents in parallel / orchestrator running several agents / I don't. The options cover the six rungs of "Where to start"
 2. How often do you use a coding agent: daily / weekly / rarely / never
-3. Have you run more than one agent at once: yes / no
+3. Do you use GitHub issues or pull requests: yes / only to store code / no
 4. Could you explain what a context window is and what happens when it fills: yes / roughly / no
 5. Does your main project have a CLAUDE.md or AGENTS.md: yes / no / what's that
 6. How do you start a big analysis: one big prompt / ask for a plan first / written spec or issues / I don't use AI for this
 7. Do you review the code an agent writes: line by line / skim it / only the results / I don't use agents
-8. Biggest frustration: it forgets things / output I can't trust / running out of usage / waiting around / don't know where to start
-9. What would you most like from this talk: how agents work / structuring the work / running several agents / saving usage
+8. Biggest frustration (pick up to two; was ranked until 7 Dec): it forgets things / output I can't trust / running out of usage / waiting around / don't know where to start
+9. What would you most like from this talk (ranked): how agents work / structuring the work / running several agents / saving usage
 
 Poll tool: Microsoft Forms in Present mode (fallback: Poll Everywhere free plan).
 

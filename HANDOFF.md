@@ -11,6 +11,7 @@ A 33-slide HTML deck for a 30-40 minute lab meeting talk is built, working, comm
 - **Not yet reviewed:** Stretching usage ($20/$100/$200 plan cards), then the close (Where to start, What I'm working on next, Tips and tricks, Cheat sheet, Resources). `OUTLINE.md` has each slide's content and build; `git log` has each round.
 - All act 3 wording is impersonal. The owner's real setup was described by the `scope-orchestrator` session (Remote Control; it can be messaged read-only questions); the slides use toy content only.
 - **The talk is at about 3pm today.** The agent session also runs the live survey: follow "Runbook: live survey results on the day" below. State at about 6am: the summary link answers, all nine questions match `tools/poll.py`, 0 responses (nothing to delete). The Slack message in `slack-draft.md` has not been sent; the owner sends it. Bake the numbers in at about 2:40pm, then stop the agent's `deck` preview server so port 8765 is free for the owner's own Terminal.
+- **Survey reworded on 7 Dec** (owner approved in the "Live survey sync" session; the "forms-poll" session edits the form): Q1 gains "orchestrator running several agents", Q3 is now GitHub issues or pull requests (yes / only to store code / no), Q8 becomes pick-up-to-two instead of ranked. `Q`, "Quick survey" and `OUTLINE.md` are updated; the final match check against the form must pass before the Slack invite goes out.
 - The owner wants a readability pass over the whole deck once the slide-by-slide review is done (said 7 Dec); do not start it unasked.
 - Owner decisions: the orchestrator is "the strongest model you have", never a named model. Still open: plan names on the Stretching usage cards (Pro, Max 5x, Max 20x); cuts for time; whether simulations printing only their first frame in the PDF matters.
 
@@ -106,7 +107,7 @@ The owner has asked the agent session to run this on the day (Monday 7 Dec 2026)
 
 **Before the survey is sent out (owner's yes needed for step 1).**
 1. Delete any test responses (the form was reset to 0 on 5 Dec; only needed if more tests are submitted). Forms, Responses, "...", Delete all responses. This cannot be undone, so confirm with the owner first, and never do it once real responses are in.
-2. Check the link answers: `python3 tools/poll.py "$(cat poll-link.txt)"` prints the count per question. A line starting `!` lists answers that match no option, meaning the form was reworded: fix the option text in `Q` in `tools/poll.py`. Then `git checkout src/slides/what-the-room-said.html` if this was only a check.
+2. Check the link answers: `python3 tools/poll.py "$(cat poll-link.txt)"` prints the count per question. A line starting `!` lists options or answers that differ between the form and `Q` (since 7 Dec it compares the form's own option lists too, so it works with 0 responses), meaning the form was reworded: fix the option text in `Q` in `tools/poll.py`. Then `git checkout src/slides/what-the-room-said.html` if this was only a check.
 3. If the form's questions or options are edited in Forms, `Q` must be edited to match (same order, same option wording), then step 2 again.
 
 **Shortly before the talk.**

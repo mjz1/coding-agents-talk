@@ -10,9 +10,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 Q = [  # (heading on the slide, [(answer as it is in the form, short label)])
-    ('Main way of using AI for code', [('chat', 'Chat'), ('editor autocomplete', 'Autocomplete'), ('agent in the editor', 'Agent in editor'), ('agent in the terminal', 'Agent in terminal'), ('agent in a desktop app', 'Desktop app'), ('several agents in parallel', 'Several agents'), ("I don't", "Don't")]),
+    ('How we use AI for code', [('chat', 'Chat'), ('editor autocomplete', 'Autocomplete'), ('agent in the editor', 'Agent in editor'), ('agent in the terminal', 'Agent in terminal'), ('agent in a desktop app', 'Desktop app'), ('several agents in parallel', 'Several agents'), ('orchestrator running several agents', 'Orchestrator'), ("I don't", "Don't")]),
     ('How often a coding agent', [('daily', 'Daily'), ('weekly', 'Weekly'), ('rarely', 'Rarely'), ('never', 'Never')]),
-    ('More than one agent at once', [('yes', 'Yes'), ('no', 'No')]),
+    ('GitHub issues or pull requests', [('yes', 'Yes'), ('only to store code', 'Store code only'), ('no', 'No')]),
     ('Could explain a context window', [('yes', 'Yes'), ('roughly', 'Roughly'), ('no', 'No')]),
     ('CLAUDE.md or AGENTS.md in the project', [('yes', 'Yes'), ('no', 'No'), ("what's that", "What's that")]),
     ('Starting a big analysis', [('one big prompt', 'One big prompt'), ('ask for a plan first', 'Plan first'), ('written spec or issues', 'Spec or issues'), ("I don't use AI for this", 'No AI')]),
@@ -106,6 +106,18 @@ def tally_web(form, agg, unknown=None):
         if odd and unknown is not None: unknown[title] = odd
     return out, n
 
+def form_diff(form):
+    """Per question title: options in Q that the form does not have, and the reverse. Catches a reworded form before any response exists."""
+    import json
+    out = {}
+    for (title, opts), fq in zip(Q, sorted(form['questions'], key=lambda q: q['order'])):
+        info = json.loads(fq.get('questionInfo') or '{}')
+        have = [norm(c.get('Description') or c.get('displayText') or '') for c in (info.get('Choices') or fq.get('choices') or [])]
+        keys = [norm(a) for a, _ in opts]
+        odd = [k for k in keys if k not in have] + [h for h in have if h not in keys]
+        if odd: out[title] = odd
+    return out
+
 def bars(res):
     """Per question: (kind, [(label, bar width %, number shown, is top)])."""
     out = []
@@ -139,7 +151,7 @@ def slide(res, n, note):
 
 def report(counts, unknown):
     for (t, o), (k, c, labs) in zip(Q, counts): print(f'  {t}{" [" + k + "]" if k else ""}: ' + ', '.join(f'{l} {v}' for (_, l), v in zip(o, labs)))
-    for t, odd in unknown.items(): print(f'  ! {t}: answers matching no option (fix Q in tools/poll.py): {"; ".join(odd)}')
+    for t, odd in unknown.items(): print(f'  ! {t}: options or answers that differ between the form and Q (fix Q in tools/poll.py): {"; ".join(odd)}')
 
 if __name__ == '__main__':
     arg = sys.argv[1] if len(sys.argv) > 1 else None
@@ -147,7 +159,8 @@ if __name__ == '__main__':
     if arg == '--demo':
         random.seed(4); counts = [('', c, [str(v) for v in c]) for c in ([random.randint(0, 9) for _ in o] for _, o in Q)]; n = 14; note = 'made-up numbers, layout check only'
     elif arg and arg.startswith('http'):
-        counts, n = tally_web(web(arg, 'form'), web(arg), unknown); note = f'{n} responses'
+        form = web(arg, 'form'); counts, n = tally_web(form, web(arg), unknown); note = f'{n} responses'
+        for title, odd in form_diff(form).items(): unknown[title] = sorted(set(unknown.get(title, []) + odd))
     elif arg:
         counts, n = tally(rows_of(Path(arg)), unknown); note = f'{n} responses'
     else:
