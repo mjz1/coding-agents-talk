@@ -587,21 +587,27 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .links li{font-size:var(--t-lg)}
 p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 
-/* Decision gates: stages arrive on entry, the gates on press 1, a rule per press; with the last rule a head on the right fills as agents are added, bursts, and starts again (10s loop, same keyframes as the bottleneck head) */
+/* Decision gates: stages arrive on entry, the gates on press 1, a rule per press; with the last rule a head on the right that copes (see below) */
 .gsl .gs .g{opacity:0;transform:translateY(-10px);transition:opacity .4s,transform .4s}
 .gsl.ge1 .gs .g{opacity:1;transform:none}
 .gsl .gs:nth-child(3) .g{transition-delay:.15s}.gsl .gs:nth-child(5) .g{transition-delay:.3s}.gsl .gs:nth-child(6) .g{transition-delay:.45s}.gsl .gs:nth-child(7) .g{transition-delay:.6s}.gsl .gs:nth-child(8) .g{transition-delay:.75s}
 .gsrow{display:grid;grid-template-columns:minmax(0,1fr) 290px;column-gap:44px;align-items:center}
 .gbrain .headbox{position:relative;left:auto;top:auto;margin:0 auto;width:200px;height:200px}
 .gbrain .hfill i,.gbrain .headbox,.gbrain .hd,.gbrain .burst i{animation:none}
-.ge4 .gbrain .hfill i{animation:hfill 10s .5s infinite}
-.ge4 .gbrain .headbox{animation:hshake 10s .5s infinite linear}
-.ge4 .gbrain .hd{animation:hpop 10s .5s infinite}
-.ge4 .gbrain .burst i{animation:hburst 10s .5s infinite}
-.gbots{display:flex;justify-content:center;gap:7px;margin-top:10px;height:40px}
+/* the head copes: three agents arrive and the fill settles at a level it holds; every 8s a fourth is added, the fill climbs and the head trembles, the fourth is taken away and it settles again */
+.ge4 .gbrain .hfill i{animation:gfillin 3s .5s both,gfillbump 8s 4s infinite}
+.ge4 .gbrain .headbox{animation:gshake 8s 4s infinite linear}
+.gbots{position:relative;display:flex;justify-content:center;gap:7px;margin-top:10px;height:40px}
 .gbots img{height:40px;width:auto;opacity:0}
-.ge4 .gbots img:nth-child(1){animation:gbot1 10s .5s infinite}.ge4 .gbots img:nth-child(2){animation:gbot2 10s .5s infinite}.ge4 .gbots img:nth-child(3){animation:gbot3 10s .5s infinite}.ge4 .gbots img:nth-child(4){animation:gbot4 10s .5s infinite}.ge4 .gbots img:nth-child(5){animation:gbot5 10s .5s infinite}.ge4 .gbots img:nth-child(6){animation:gbot6 10s .5s infinite}
-@keyframes gbot1{0%,2%{opacity:0;transform:translateY(10px) scale(.4)}5%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot2{0%,13%{opacity:0;transform:translateY(10px) scale(.4)}16%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot3{0%,24%{opacity:0;transform:translateY(10px) scale(.4)}27%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot4{0%,35%{opacity:0;transform:translateY(10px) scale(.4)}38%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot5{0%,46%{opacity:0;transform:translateY(10px) scale(.4)}49%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}@keyframes gbot6{0%,57%{opacity:0;transform:translateY(10px) scale(.4)}60%,72%{opacity:1;transform:none}76%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}
+.gbots img:nth-child(4){position:absolute;left:calc(50% + 77px);top:0}
+.ge4 .gbots img{animation:gbin .5s both}
+.ge4 .gbots img:nth-child(1){animation-delay:.6s}.ge4 .gbots img:nth-child(2){animation-delay:1.5s}.ge4 .gbots img:nth-child(3){animation-delay:2.4s}
+.ge4 .gbots img:nth-child(4){animation:gb4 8s 4s infinite}
+@keyframes gbin{from{opacity:0;transform:translateY(10px) scale(.4)}to{opacity:1;transform:none}}
+@keyframes gb4{0%,30%{opacity:0;transform:translateY(10px) scale(.4)}34%,62%{opacity:1;transform:none}68%,100%{opacity:0;transform:translateY(-30px) scale(.5)}}
+@keyframes gfillin{0%{height:0;background:#f0a8508c}33%{height:14%}66%{height:27%}100%{height:40%;background:#f0a8508c}}
+@keyframes gfillbump{0%,30%{height:40%;background:#f0a8508c}50%,62%{height:64%;background:#d8481fc4}82%,100%{height:40%;background:#f0a8508c}}
+@keyframes gshake{0%,44%{transform:none}46%{transform:translate(1px,-1px)}48%{transform:translate(-1px,1px)}50%{transform:translate(2px,-1px)}52%{transform:translate(-2px,1px)}54%{transform:translate(2px,-1px)}56%{transform:translate(-2px,1px)}58%{transform:translate(2px,-1px)}60%{transform:translate(-2px,1px)}62%{transform:translate(1px,-1px)}64%,100%{transform:none}}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
@@ -1636,7 +1642,7 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
     </ul>
     <div class="gbrain rev r4" aria-hidden="true">
       <div class="headbox"><div class="hd"><img src="assets/bottleneck.png" alt=""><div class="hfill"><i></i></div></div><div class="burst"><i style="--dx:118px;--dy:-9px;--r:-18deg;background:#c2570c;width:10px;height:8px"></i><i style="--dx:107px;--dy:24px;--r:61deg;background:#e8935c;width:9px;height:13px"></i><i style="--dx:53px;--dy:76px;--r:46deg;background:#1a1d21;width:11px;height:9px"></i><i style="--dx:38px;--dy:88px;--r:-166deg;background:#0e6f66;width:9px;height:8px"></i><i style="--dx:-44px;--dy:77px;--r:108deg;background:#f0b48a;width:13px;height:9px"></i><i style="--dx:-89px;--dy:66px;--r:-62deg;background:#c2570c;width:9px;height:12px"></i><i style="--dx:-178px;--dy:42px;--r:214deg;background:#e8935c;width:9px;height:7px"></i><i style="--dx:-136px;--dy:-14px;--r:-22deg;background:#1a1d21;width:11px;height:8px"></i><i style="--dx:-140px;--dy:-35px;--r:-175deg;background:#0e6f66;width:13px;height:13px"></i><i style="--dx:-84px;--dy:-117px;--r:-217deg;background:#f0b48a;width:9px;height:11px"></i><i style="--dx:-19px;--dy:-100px;--r:171deg;background:#c2570c;width:11px;height:8px"></i><i style="--dx:30px;--dy:-116px;--r:0deg;background:#e8935c;width:10px;height:8px"></i><i style="--dx:70px;--dy:-83px;--r:188deg;background:#1a1d21;width:7px;height:7px"></i><i style="--dx:129px;--dy:-71px;--r:-77deg;background:#0e6f66;width:11px;height:11px"></i></div></div>
-      <div class="gbots"><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""></div>
+      <div class="gbots"><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""><img src="assets/agent.png" alt=""></div>
     </div>
   </div>
   </div>
