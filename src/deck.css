@@ -655,6 +655,16 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .pl-tips b{color:var(--ink)}
 .pl-tips a{color:var(--accent)}
 .pl-tips code{font-family:var(--mono);color:var(--ink)}
+/* the ladder with an icon on each rung; rungs arrive bottom to top (.stag) */
+.ladder.iced div{display:flex;align-items:center;gap:8px;width:400px;padding:6px 16px 6px 12px;min-height:50px}
+.ladder.iced div::before{width:1.1em}
+.ladder.iced div span{float:none;margin:2px 0 0 auto}
+.lic{display:flex;align-items:center;justify-content:center;flex:none;width:58px;height:38px}
+.lic img{max-height:36px;max-width:44px}
+.lic.bots{gap:2px}.lic.bots img{height:19px}
+.lic.orcs{width:82px}
+.lic svg{height:35px;width:auto;overflow:visible}
+.lic path{fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
