@@ -318,13 +318,19 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .mnote.on{display:flex}
 @keyframes noteIn{from{opacity:0}}
 /* the chat beside the bar (first context slide): each line carries the colour of the segment it adds; the body scrolls as the session grows */
-.sim.meter.split{display:grid;grid-template-columns:432px minmax(0,1fr);column-gap:28px}
+.sim.meter.split{padding:17px 28px;display:grid;grid-template-columns:432px minmax(0,1fr);column-gap:28px}
 .split>.mlog,.split>.mlegend,.split>.mpts{grid-column:1/-1}
-.split>.mchat{grid-column:1;grid-row:2/span 4}
+.split>.mchat{grid-column:1;grid-row:2/span 4;height:308px}
 .split>.mbar,.split>.hand{grid-column:2}
 .split>.mlegend{order:8;margin:0}
 .split>.mpts{order:9;margin-top:16px}
-.split>.mbar:last-child{margin-bottom:16px}
+/* both context slides share one geometry: chat 308px tall, legend and the block under it at the same height, so the panel does not move between them */
+.split .mgraph{height:186px}
+.split.multi>.hand{margin-bottom:8px;padding:6px 16px}
+.split.multi>.hand+.mbar{margin-bottom:8px}
+.split.multi .mbar.mini .mtrack{height:31px}
+.mafter{grid-column:1/-1;order:9;margin-top:16px;min-height:87px;font-size:var(--t-md);line-height:1.4;color:var(--panel-ink)}
+.mafter b{color:#fff}.mafter q{quotes:none;font-family:var(--mono);font-size:var(--t-sm);color:#fff}.mafter span{color:var(--panel-muted)}
 .split.multi .mstats,.split>.hand{font-size:var(--t-xs)}
 .split .mzone::after{left:-2px;transform:translate(0,50%)}
 .mchat{position:relative;margin-bottom:16px;background:var(--panel-2);border-radius:9px;overflow:hidden;font-family:var(--mono);font-size:var(--t-sm);line-height:1.35}
@@ -1198,13 +1204,13 @@ h2{max-width:none}
 <section class="slide ctx" data-sec="1 · How agents work" data-title="The context window" data-sim="meter8">
   <h2>The context window: why long sessions get worse</h2>
   <div class="sim meter"></div>
-  <p class="note" style="margin-top:12px">Token counts and curves are illustrative.</p>
+  <p class="note" style="margin-top:8px">Token counts and curves are illustrative.</p>
 </section>
 
 <section class="slide ctx" data-sec="1 · How agents work" data-title="Handoff or delegate" data-sim="meter9">
   <h2>The fix: write a handoff, or delegate</h2>
   <div class="sim meter"></div>
-  <p class="small rev r1" style="margin-top:16px"><b>What you type:</b> <span style="font-family:var(--mono);font-size:var(--t-sm)">"Write a handoff I can pick up in a new session, and give me the prompt to paste into a fresh one."</span><br><span class="muted">A handoff skill turns this into one command; the plain sentence works just as well.</span></p>
+  <p class="note" style="margin-top:8px">Token counts are illustrative.</p>
 </section>
 
 <section class="slide" data-sec="1 · How agents work" data-title="Three rules that follow">
@@ -1797,7 +1803,8 @@ function meter(el, cfg) {
     (b.plain || cfg.points ? '' : 'recall of early details<b class="mrec"></b><u>·</u>cost per turn<b class="mcost"></b><u>·</u>') + '<b class="mpct"></b></span></div>' +
     `<div class="mwrap"><div class="mtrack">${b.segs.map(s => `<div class="seg c-${s.c}${s.k < (cfg.chat ? 150 : 100) ? ' sm' : ''}"><span>${s.l}</span></div>`).join('')}${(b.notes || []).map(n => `<em class="mnote">${n.html}</em>`).join('')}<i class="scan"></i></div>${i === 0 ? scale + (cfg.points ? GRAPH : '') + '<div class="mzone"></div>' : ''}</div></div>` +
     (i === 0 ? legend : '')).join('') +
-    (cfg.points ? `<ul class="mpts">${cfg.points.map(p => `<li data-from="${p.from}">${p.html}</li>`).join('')}</ul>` : '');
+    (cfg.points ? `<ul class="mpts">${cfg.points.map(p => `<li data-from="${p.from}">${p.html}</li>`).join('')}</ul>` : '') +
+    (cfg.after ? `<div class="mafter rev r1">${cfg.after}</div>` : '');
   const bars = [...el.querySelectorAll('.mbar')];
   return {
     max: cfg.log.length - 1,
@@ -2063,6 +2070,7 @@ const SIMS = {
           'The usual answer is compaction: the session is replaced by a summary of itself.']
   }),
   meter9: el => meter(el, {
+    after: '<b>What you type</b><br><q>"Write a handoff I can pick up in a new session, and give me the prompt to paste into a fresh one."</q><br><span>A handoff skill turns this into one command; the plain sentence works just as well.</span>',
     chat: [
       {c:'talk', from:0, until:2, you:1, html:'no, the other plot'},
       {c:'talk', from:0, until:2, you:1, html:'still wrong, check the units'},
