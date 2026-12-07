@@ -18,7 +18,7 @@ Q = [  # (heading on the slide, [(answer as it is in the form, short label)])
     ('Starting a big analysis', [('one big prompt', 'One big prompt'), ('ask for a plan first', 'Plan first'), ('written spec or issues', 'Spec or issues'), ("I don't use AI for this", 'No AI')]),
     ('Reviewing agent code', [('line by line', 'Line by line'), ('skim it', 'Skim'), ('only the results', 'Results only'), ('another agent reviews it', 'Another agent'), ("I don't use agents", 'No agents')]),
     ('Biggest frustration', [('it forgets things', 'Forgets things'), ("output I can't trust", "Can't trust output"), ('running out of usage', 'Out of usage'), ('waiting around', 'Waiting'), ("don't know where to start", 'Where to start')]),
-    ('Most want to learn', [('understand what the agent is doing', 'Understand agents'), ('plan and structure an analysis', 'Structure analyses'), ('run several agents at once', 'Run several'), ('make my usage go further', 'Stretch usage')]),
+    ('Most want to learn', [('understand what the agent is doing', 'Understand agents'), ('plan and structure an analysis', 'Structure analyses'), ('run several agents at once', 'Run several'), ('make my usage go further', 'Stretch usage'), ('check and trust its output', 'Trust its output'), ('keep it on track in long sessions', 'Keep on track')]),
 ]
 FORM = 'https://forms.cloud.microsoft/r/YVH4rtCybg'  # the survey itself; its QR is assets/poll-qr.png, shown beside the results so people can still answer
 norm = lambda s: re.sub(r'[^a-z0-9 ]', '', str(s or '').lower().replace('’', '')).strip()
@@ -65,7 +65,7 @@ def tally(rows, unknown=None):
         if many and all(len(v) == len(keys) for v in many):  # ranking: Borda points for the bar, average position as the number
             full = [v for v in ans if len(v) == len(keys)]
             pts = [sum(len(keys) - v.index(k) for v in full) for k in keys]
-            out.append(('ranked · bar = points, number = average position', pts, [f'{sum(v.index(k) + 1 for v in full) / len(full):.1f}' for k in keys]))
+            out.append(('ranked · number = average rank', pts, [f'{sum(v.index(k) + 1 for v in full) / len(full):.1f}' for k in keys]))
         else:
             c = [sum(k in v for v in ans) for k in keys]
             out.append(('choose any' if many else '', c, [str(v) for v in c]))
@@ -97,7 +97,7 @@ def tally_web(form, agg, unknown=None):
             got = {name.get(r['id'], str(r['id'])): r['rankingCount'] for r in d.get('rankingData') or []}
             pts = [sum((len(keys) - rc['rank'] + 1) * rc['count'] for rc in got.get(k, [])) for k in keys]
             avg = [(sum(rc['rank'] * rc['count'] for rc in got.get(k, [])), sum(rc['count'] for rc in got.get(k, []))) for k in keys]
-            out.append(('ranked · bar = points, number = average position', pts, [f'{s / c:.1f}' if c else '' for s, c in avg]))
+            out.append(('ranked · number = average rank', pts, [f'{s / c:.1f}' if c else '' for s, c in avg]))
         else:
             got = {norm(c['id']): c['count'] for c in d.get('formChoiceData') or []}
             c = [got.get(k, 0) for k in keys]

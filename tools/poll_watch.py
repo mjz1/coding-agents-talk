@@ -65,7 +65,7 @@ def simulate(people=18, seconds=60):
         for qi, (_, o) in enumerate(Q):
             if qi in ranked:
                 k = len(o); ps = pos[qi]
-                out.append(('ranked · bar = points, number = average position', [sum(k - p + 1 for p in x) for x in ps], [f'{sum(x) / len(x):.1f}' if x else '' for x in ps]))
+                out.append(('ranked · number = average rank', [sum(k - p + 1 for p in x) for x in ps], [f'{sum(x) / len(x):.1f}' if x else '' for x in ps]))
             else:
                 out.append(('choose any' if qi in multi else '', counts[qi][:], [str(v) for v in counts[qi]]))
         return out
