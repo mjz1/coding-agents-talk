@@ -83,7 +83,7 @@ All nine are in. Questions 1, 3, 7, 8 and 9 changed on 7 Dec (owner approved in 
 5. Does your main project have a CLAUDE.md or AGENTS.md: yes / no / what's that
 6. How do you start a big analysis: one big prompt / ask for a plan first / written spec or issues / I don't use AI for this
 7. How do you review the code an agent writes (choose any): line by line / skim it / only the results / another agent reviews it (added 7 Dec) / I don't use agents
-8. What frustrates you most about coding with AI (pick up to two; was ranked until 7 Dec): it forgets things / output I can't trust / running out of usage / waiting around / don't know where to start
+8. What frustrates you most about coding with AI (pick up to two; was ranked until 7 Dec): it forgets things / output I can't trust / running out of usage / waiting around / don't know where to start / organizing the agent's work (added 7 Dec, 13:30, with 6 responses already in)
 9. What do you most want to learn to do with agents (ranked; reworded 7 Dec): understand what the agent is doing / plan and structure an analysis / run several agents at once / make my usage go further / check and trust its output / keep it on track in long sessions (the last two added 7 Dec)
 
 Poll tool: Microsoft Forms in Present mode (fallback: Poll Everywhere free plan).
