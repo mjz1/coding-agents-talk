@@ -309,6 +309,23 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .mnote{display:none;font-style:normal;align-items:center;padding-left:12px;font-size:var(--t-xs);font-weight:600;color:var(--panel-ink);white-space:nowrap;animation:noteIn .5s .5s both}
 .mnote.on{display:flex}
 @keyframes noteIn{from{opacity:0}}
+/* the chat beside the bar (first context slide): each line carries the colour of the segment it adds; the body scrolls as the session grows */
+.sim.meter.split{display:grid;grid-template-columns:432px minmax(0,1fr);column-gap:28px}
+.split>.mlog,.split>.mlegend,.split>.mpts{grid-column:1/-1}
+.split>.mchat{grid-column:1;grid-row:2}
+.split>.mbar{grid-column:2;grid-row:2}
+.split .mzone::after{left:-2px;transform:translate(0,50%)}
+.mchat{position:relative;margin-bottom:16px;background:var(--panel-2);border-radius:9px;overflow:hidden;font-family:var(--mono);font-size:var(--t-sm);line-height:1.35}
+.mchd{padding:7px 14px;font-family:var(--sans);font-size:var(--t-xs);font-weight:600;color:var(--panel-muted);border-bottom:1px solid #2a323c}
+.mcbody{position:absolute;left:0;right:0;top:34px;bottom:0;overflow:hidden;padding:8px 0}
+.mcbody.more{-webkit-mask-image:linear-gradient(#0000,#000 26px);mask-image:linear-gradient(#0000,#000 26px)}
+.mcl{display:none;grid-template-columns:4px minmax(0,1fr) auto;column-gap:10px;padding:4px 14px;animation:mclIn .45s both}
+.mcl.on{display:grid}
+.mcl i{border-radius:2px}
+.mcl em{font-style:normal;color:var(--panel-muted)}
+.mcl.you span{color:#fff}.mcl.you span::before{content:"you › ";color:var(--panel-muted)}
+.mcl.plain span{color:var(--panel-muted)}
+@keyframes mclIn{from{opacity:0;transform:translateY(6px)}}
 .lost{margin-top:18px}
 .lost b{color:var(--gate)}
 

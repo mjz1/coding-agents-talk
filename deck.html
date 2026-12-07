@@ -317,6 +317,23 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .mnote{display:none;font-style:normal;align-items:center;padding-left:12px;font-size:var(--t-xs);font-weight:600;color:var(--panel-ink);white-space:nowrap;animation:noteIn .5s .5s both}
 .mnote.on{display:flex}
 @keyframes noteIn{from{opacity:0}}
+/* the chat beside the bar (first context slide): each line carries the colour of the segment it adds; the body scrolls as the session grows */
+.sim.meter.split{display:grid;grid-template-columns:432px minmax(0,1fr);column-gap:28px}
+.split>.mlog,.split>.mlegend,.split>.mpts{grid-column:1/-1}
+.split>.mchat{grid-column:1;grid-row:2}
+.split>.mbar{grid-column:2;grid-row:2}
+.split .mzone::after{left:-2px;transform:translate(0,50%)}
+.mchat{position:relative;margin-bottom:16px;background:var(--panel-2);border-radius:9px;overflow:hidden;font-family:var(--mono);font-size:var(--t-sm);line-height:1.35}
+.mchd{padding:7px 14px;font-family:var(--sans);font-size:var(--t-xs);font-weight:600;color:var(--panel-muted);border-bottom:1px solid #2a323c}
+.mcbody{position:absolute;left:0;right:0;top:34px;bottom:0;overflow:hidden;padding:8px 0}
+.mcbody.more{-webkit-mask-image:linear-gradient(#0000,#000 26px);mask-image:linear-gradient(#0000,#000 26px)}
+.mcl{display:none;grid-template-columns:4px minmax(0,1fr) auto;column-gap:10px;padding:4px 14px;animation:mclIn .45s both}
+.mcl.on{display:grid}
+.mcl i{border-radius:2px}
+.mcl em{font-style:normal;color:var(--panel-muted)}
+.mcl.you span{color:#fff}.mcl.you span::before{content:"you › ";color:var(--panel-muted)}
+.mcl.plain span{color:var(--panel-muted)}
+@keyframes mclIn{from{opacity:0;transform:translateY(6px)}}
 .lost{margin-top:18px}
 .lost b{color:var(--gate)}
 
@@ -1767,10 +1784,14 @@ const GRAPH = '<div class="mgraph"><svg viewBox="0 0 1000 122" preserveAspectRat
 function meter(el, cfg) {
   const legend = `<div class="mlegend">${Object.keys(CAT).map(c => `<span><i class="c-${c}"></i>${CAT[c]}</span>`).join('')}</div>`;
   const scale = '<div class="mscale"><em>smart zone</em>' + [0, 200, 400, 600, 800, 1000].map(k => `<i style="left:${k / 10}%">${k === 1000 ? '1M' : k ? k + 'k' : '0'}</i>`).join('') + '</div>';
-  el.innerHTML = '<div class="mlog"></div>' + cfg.bars.map((b, i) => (b.before || '') +
+  /* optional chat beside the first bar: each line carries the colour of the segment it adds, and its size */
+  const chat = cfg.chat ? '<div class="mchat"><div class="mchd">The session, as you see it</div><div class="mcbody">' +
+    cfg.chat.map(c => `<div class="mcl${c.you ? ' you' : ''}${c.c ? '' : ' plain'}" data-from="${c.from}" data-until="${c.until == null ? 99 : c.until}"><i class="c-${c.c || 'none'}"></i><span>${c.html}</span><em>${c.k ? '+' + c.k + 'k' : ''}</em></div>`).join('') + '</div></div>' : '';
+  el.classList.toggle('split', !!cfg.chat);
+  el.innerHTML = '<div class="mlog"></div>' + chat + cfg.bars.map((b, i) => (b.before || '') +
     `<div class="mbar${b.mini ? ' mini' : ''}"><div class="mhead"><span>${b.name}</span><span class="mstats">` +
     (b.plain || cfg.points ? '' : 'recall of early details<b class="mrec"></b><u>·</u>cost per turn<b class="mcost"></b><u>·</u>') + '<b class="mpct"></b></span></div>' +
-    `<div class="mwrap"><div class="mtrack">${b.segs.map(s => `<div class="seg c-${s.c}${s.k < 100 ? ' sm' : ''}"><span>${s.l}</span></div>`).join('')}${(b.notes || []).map(n => `<em class="mnote">${n.html}</em>`).join('')}<i class="scan"></i></div>${i === 0 ? scale + (cfg.points ? GRAPH : '') + '<div class="mzone"></div>' : ''}</div></div>` +
+    `<div class="mwrap"><div class="mtrack">${b.segs.map(s => `<div class="seg c-${s.c}${s.k < (cfg.chat ? 150 : 100) ? ' sm' : ''}"><span>${s.l}</span></div>`).join('')}${(b.notes || []).map(n => `<em class="mnote">${n.html}</em>`).join('')}<i class="scan"></i></div>${i === 0 ? scale + (cfg.points ? GRAPH : '') + '<div class="mzone"></div>' : ''}</div></div>` +
     (i === 0 ? legend : '')).join('') +
     (cfg.points ? `<ul class="mpts">${cfg.points.map(p => `<li data-from="${p.from}">${p.html}</li>`).join('')}</ul>` : '');
   const bars = [...el.querySelectorAll('.mbar')];
@@ -1804,6 +1825,10 @@ function meter(el, cfg) {
       });
       $('.mwrap', el).classList.toggle('zone', step >= (cfg.zoneFrom || 0));
       el.querySelectorAll('.mpts li').forEach(li => li.classList.toggle('on', step >= +li.dataset.from));
+      el.querySelectorAll('.mcl').forEach(l => l.classList.toggle('on', step >= +l.dataset.from && step < +l.dataset.until));
+      const cb = $('.mcbody', el);
+      if (cb) cb.classList.toggle('more', cb.scrollHeight > cb.clientHeight + 2);
+      if (cb) cb.scrollTo({top: cb.scrollHeight, behavior: still || document.hidden ? 'auto' : 'smooth'});
       $('.mlog', el).textContent = cfg.log[step];
     }
   };
@@ -1998,6 +2023,25 @@ const session = until => [
 const SIMS = {
   meter8: el => meter(el, {
     zoneFrom: 6,
+    chat: [
+      {c:'base', from:0, k:20, html:'system prompt, tool definitions'},
+      {c:'instr', from:0, k:5, html:'CLAUDE.md'},
+      {c:'req', from:1, until:7, k:5, you:1, html:'run QC on the 8 biopsies'},
+      {c:'files', from:1, until:7, k:45, html:'Read load_data.py, config.yaml'},
+      {c:'out', from:2, until:7, k:45, html:'Bash run_qc.py: the whole log'},
+      {c:'talk', from:2, until:7, you:1, html:'why a 15% mito cutoff?'},
+      {c:'talk', from:2, until:7, k:30, html:'it explains; you settle on 10%'},
+      {c:'req', from:3, until:7, you:1, html:'also fix the plotting bug'},
+      {c:'files', from:3, until:7, k:100, html:'Read plots.py and 14 more files'},
+      {c:'out', from:3, until:7, k:80, html:'Edit plots.py, rerun, long output'},
+      {c:'out', from:4, until:7, k:80, html:'✗ KeyError: \'sample\' · retry'},
+      {c:'out', from:4, until:7, k:70, html:'✗ empty figure · retry'},
+      {c:'out', from:4, until:7, k:80, html:'✗ wrong axis · retry'},
+      {c:'talk', from:5, until:7, you:1, html:'no, the other plot'},
+      {c:'talk', from:5, until:7, you:1, html:'still wrong, check the units'},
+      {c:'talk', from:5, until:7, k:240, html:'… an hour of back and forth'},
+      {c:'sum', from:7, k:70, html:'Compacted: a summary replaces the conversation'},
+      {from:7, html:'not kept: the cutoff discussion, the error messages'}],
     bars: [{name:'One session', segs: [...session(7), {c:'sum', l:'Summary', k:70, from:7}]}],
     points: [
       {from:2, html:'<b>Every turn re-reads the whole context.</b>'},
