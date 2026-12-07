@@ -74,7 +74,7 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 
 ## Survey questions
 
-All nine are in. Questions 1, 3, 8 and 9 changed on 7 Dec (owner approved in the "Live survey sync" session); `Q` in `tools/poll.py` must match the form.
+All nine are in. Questions 1, 3, 7, 8 and 9 changed on 7 Dec (owner approved in the "Live survey sync" session); `Q` in `tools/poll.py` must match the form.
 
 1. How you use AI for code (choose any): chat / editor autocomplete / agent in the editor / agent in the terminal / agent in a desktop app / several agents in parallel / orchestrator running several agents / I don't. The options cover the six rungs of "Where to start"
 2. How often do you use a coding agent: daily / weekly / rarely / never
@@ -82,7 +82,7 @@ All nine are in. Questions 1, 3, 8 and 9 changed on 7 Dec (owner approved in the
 4. Could you explain what a context window is and what happens when it fills: yes / roughly / no
 5. Does your main project have a CLAUDE.md or AGENTS.md: yes / no / what's that
 6. How do you start a big analysis: one big prompt / ask for a plan first / written spec or issues / I don't use AI for this
-7. Do you review the code an agent writes: line by line / skim it / only the results / I don't use agents
+7. How do you review the code an agent writes (choose any): line by line / skim it / only the results / another agent reviews it (added 7 Dec) / I don't use agents
 8. Biggest frustration (pick up to two; was ranked until 7 Dec): it forgets things / output I can't trust / running out of usage / waiting around / don't know where to start
 9. What do you most want to learn to do with agents (ranked; reworded 7 Dec): understand what the agent is doing / plan and structure an analysis / run several agents at once / make my usage go further
 

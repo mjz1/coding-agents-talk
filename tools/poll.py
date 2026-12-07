@@ -16,7 +16,7 @@ Q = [  # (heading on the slide, [(answer as it is in the form, short label)])
     ('Could explain a context window', [('yes', 'Yes'), ('roughly', 'Roughly'), ('no', 'No')]),
     ('CLAUDE.md or AGENTS.md in the project', [('yes', 'Yes'), ('no', 'No'), ("what's that", "What's that")]),
     ('Starting a big analysis', [('one big prompt', 'One big prompt'), ('ask for a plan first', 'Plan first'), ('written spec or issues', 'Spec or issues'), ("I don't use AI for this", 'No AI')]),
-    ('Reviewing agent code', [('line by line', 'Line by line'), ('skim it', 'Skim'), ('only the results', 'Results only'), ("I don't use agents", 'No agents')]),
+    ('Reviewing agent code', [('line by line', 'Line by line'), ('skim it', 'Skim'), ('only the results', 'Results only'), ('another agent reviews it', 'Another agent'), ("I don't use agents", 'No agents')]),
     ('Biggest frustration', [('it forgets things', 'Forgets things'), ("output I can't trust", "Can't trust output"), ('running out of usage', 'Out of usage'), ('waiting around', 'Waiting'), ("don't know where to start", 'Where to start')]),
     ('Most want to learn', [('understand what the agent is doing', 'Understand agents'), ('plan and structure an analysis', 'Structure analyses'), ('run several agents at once', 'Run several'), ('make my usage go further', 'Stretch usage')]),
 ]
