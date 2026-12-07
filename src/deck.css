@@ -164,7 +164,7 @@ kbd .arr{width:1em;height:1em;color:inherit}
 .pick::before{content:"What we'll do";position:absolute;right:0;top:-31px;z-index:1;padding:5px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:var(--t-sm);font-weight:600;line-height:1;opacity:0;transition:opacity .4s .3s}
 .ge3 .pick::before{opacity:1}
 .rev.dimme{transition:opacity .6s,transform .45s}
-.ge3 .rev.dimme{opacity:.3}
+.ge3 .rev.dimme{opacity:.45}
 .goal{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px}
 .goal h3{font-size:var(--t-lead)}
 /* generated icons (assets/icons); every candidate is kept in assets/nominees */
