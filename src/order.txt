@@ -15,6 +15,7 @@ reach-a-shared-understanding-first
 understanding-spec-tickets
 a-ticket-an-agent-can-build
 why-github
+review-and-evidence
 recap-structuring-the-work
 set-up-the-repo
 the-repo-is-the-memory
@@ -24,7 +25,6 @@ stage-3-the-orchestrator
 in-the-terminal
 the-board-is-the-state
 decision-gates
-review-and-evidence
 stretching-usage
 the-ladder
 what-im-working-on-next
