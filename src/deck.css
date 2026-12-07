@@ -666,6 +666,63 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .lic.orcs{width:82px}
 .lic svg{height:35px;width:auto;overflow:visible}
 .lic path{fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
+/* Tips and tricks: eight equal cards (4 x 2), each with a header, two lines and a dark mini-graphic of the same height; herdr, Remote Control and dictation are animated loops */
+.tricks.eq{gap:16px 18px;margin-top:0}
+.tricks.eq .trick{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 14px 14px;gap:0}
+.tricks.eq .th{align-items:center;gap:12px}
+.tricks.eq .th .ic{width:40px;height:40px}
+.tricks.eq h3{margin:0}
+.tricks.eq p{margin-top:8px;min-height:44px;font-size:var(--t-sm);line-height:1.35;color:var(--muted)}
+.tricks.eq p a{color:var(--accent)}
+.tv{margin-top:10px;height:92px;border-radius:8px;background:var(--panel);color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-mini);line-height:1.6;padding:9px 12px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;position:relative;white-space:nowrap}
+.tv .k{color:var(--panel-muted)}.tv .pu{color:#c9a0f5;font-weight:600}.tv .bl{color:#7aa7d9}.tv .gr{color:#4ade80}
+.tv-bar{display:inline-block;vertical-align:middle;width:110px;height:7px;border-radius:4px;background:#2a323c;overflow:hidden}
+.tv-bar b{display:block;height:100%;width:72%;background:#4ade80}
+.slide.on .tv-bar b{animation:tvbar 7s ease-in-out infinite alternate}
+@keyframes tvbar{from{width:22%;background:#4ade80}to{width:86%;background:#fbbf24}}
+/* herdr: a sidebar of agents and four panes; output streams in each pane, the focus hops from pane to pane, one agent goes from working to waiting to done */
+.tv-herdr{display:grid;grid-template-columns:66px 1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;padding:8px}
+.tv-herdr .hs{grid-row:1/3;display:flex;flex-direction:column;justify-content:center;gap:1px;border-right:1px solid #2a323c}
+.tv-herdr .hs i{font-style:normal;display:flex;align-items:center;gap:5px}
+.tv-herdr .dot{width:7px;height:7px}
+.tv-herdr .hp{border:1.5px solid #2a323c;border-radius:4px;padding:5px 6px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.tv-herdr .hp b{display:block;height:3px;border-radius:2px;background:#4a5563;width:70%}
+.tv-herdr .hp b:nth-child(2){width:90%}.tv-herdr .hp b:nth-child(3){width:45%}
+.slide.on .tv-herdr .hp{animation:tvfocus 6s infinite}
+.slide.on .tv-herdr .hp:nth-child(3){animation-delay:1.5s}.slide.on .tv-herdr .hp:nth-child(5){animation-delay:3s}.slide.on .tv-herdr .hp:nth-child(4){animation-delay:4.5s}
+.slide.on .tv-herdr .hp b{animation:tvline 2.6s ease-out infinite}
+.slide.on .tv-herdr .hp b:nth-child(2){animation-delay:.5s}.slide.on .tv-herdr .hp b:nth-child(3){animation-delay:1s}
+.slide.on .tv-herdr .hp:nth-child(odd) b{animation-duration:3.4s}
+.slide.on .tv-herdr .hw{animation:tvdot 6s infinite}
+.tv-herdr .hw{background:#60a5fa}
+@keyframes tvfocus{0%,22%{border-color:var(--c-instr)}27%,100%{border-color:#2a323c}}
+@keyframes tvline{0%{transform:scaleX(.08)}55%,100%{transform:none}}
+.tv-herdr .hp b{transform-origin:0 50%}
+@keyframes tvdot{0%,38%{background:#60a5fa}44%,72%{background:#fbbf24}78%,100%{background:#4ade80}}
+/* Remote Control: a question leaves the terminal, reaches the phone, is answered there, and the answer comes back */
+.tv-rc{flex-direction:row;align-items:center;justify-content:space-between;padding:8px 12px}
+.rc-t{width:118px;height:62px;border:1.5px solid #2a323c;border-radius:5px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center}
+.rc-l{flex:1;height:2px;background:#2a323c;position:relative;margin:0 6px}
+.rc-l i{position:absolute;top:-3px;left:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--c-instr);opacity:0}
+.rc-p{width:46px;height:74px;border:2px solid #7f8a96;border-radius:10px;background:#f7f5f0;padding:9px 4px 4px;display:flex;flex-direction:column;gap:4px;font-family:var(--sans)}
+.rc-p span{border-radius:7px;padding:0 5px;line-height:1.5}
+.rc-q2{background:#e2ded4;color:#1a1d21;align-self:flex-start}
+.rc-a2{background:var(--accent);color:#fff;align-self:flex-end}
+.slide.on .rc-q{animation:rcq 7s infinite}.slide.on .rc-l i{animation:rcdot 7s infinite}.slide.on .rc-q2{animation:rcq2 7s infinite}.slide.on .rc-a2{animation:rca2 7s infinite}.slide.on .rc-a{animation:rca 7s infinite}
+@keyframes rcq{0%,4%{opacity:0}9%,94%{opacity:1}100%{opacity:0}}
+@keyframes rcdot{0%,12%{opacity:0;left:0}13%{opacity:1;left:0}24%{opacity:1;left:100%}25%,49%{opacity:0;left:100%}50%{opacity:1;left:100%}61%{opacity:1;left:0}62%,100%{opacity:0;left:0}}
+@keyframes rcq2{0%,25%{opacity:0}29%,94%{opacity:1}100%{opacity:0}}
+@keyframes rca2{0%,42%{opacity:0}46%,94%{opacity:1}100%{opacity:0}}
+@keyframes rca{0%,62%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}
+/* dictation: a waveform, and the words appearing */
+.tv-dic .wv{display:flex;align-items:center;gap:4px;height:34px;margin-bottom:4px}
+.tv-dic .wv i{width:4px;height:30%;border-radius:2px;background:var(--c-instr)}
+.slide.on .tv-dic .wv i{animation:tvwave .8s ease-in-out infinite alternate}
+.tv-dic .wv i:nth-child(2n){animation-delay:.15s}.tv-dic .wv i:nth-child(3n){animation-delay:.32s}.tv-dic .wv i:nth-child(4n){animation-delay:.5s}.tv-dic .wv i:nth-child(5n){animation-delay:.62s}
+@keyframes tvwave{from{height:18%}to{height:100%}}
+.tv-ty{display:inline-block;overflow:hidden;vertical-align:bottom;width:28ch;color:#fff}
+.slide.on .tv-ty{animation:tvtype 6s steps(28,end) infinite}
+@keyframes tvtype{0%{width:0}45%,92%{width:28ch}100%{width:0}}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}

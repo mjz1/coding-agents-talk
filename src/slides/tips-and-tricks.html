@@ -1,36 +1,48 @@
 <section class="slide" data-sec="Close" data-title="Tips and tricks">
   <h2>Tips and tricks</h2>
   <div class="vmid">
-  <div class="tricks stag">
+  <div class="tricks eq stag">
     <div class="trick">
-      <div class="th"><img class="ic" src="assets/icons/usage-gauge.png" alt=""><div><h3><a href="https://code.claude.com/docs/en/statusline">Status line</a></h3><p>Context used and limit left, always visible.</p></div></div>
-      <div class="term"><div class="sl stl"><span class="pu">[toy-qc-1]</span> <span class="bl">Opus</span> <span class="k">ctx:</span><span class="gr">72%</span> <span class="k">5h-left:</span><span class="gr">34%</span></div></div>
+      <div class="th"><img class="ic" src="assets/icons/usage-gauge.png" alt=""><h3><a href="https://code.claude.com/docs/en/statusline">Status line</a></h3></div>
+      <p>Context used and limit left, always visible.</p>
+      <div class="tv"><div><span class="pu">[toy-qc-1]</span> <span class="bl">Opus</span></div><div><span class="k">ctx</span> <i class="tv-bar"><b></b></i></div><div><span class="k">5h left</span> <span class="gr">34%</span></div></div>
     </div>
     <div class="trick">
-      <div class="th"><img class="ic" src="assets/icons/tips-worktree.png" alt=""><div><h3><a href="https://git-scm.com/docs/git-worktree">Worktrees</a></h3><p>One checkout per session, so parallel agents never edit the same files.</p></div></div>
-      <div class="term"><div class="ln"><span class="k">$</span> git worktree add ../toy-qc qc-1<br><span class="k">scrna-toy/ · toy-qc/ · toy-dbl/</span></div></div>
+      <div class="th"><img class="ic" src="assets/icons/tips-worktree.png" alt=""><h3><a href="https://git-scm.com/docs/git-worktree">Worktrees</a></h3></div>
+      <p>A checkout per session, so agents never edit the same files.</p>
+      <div class="tv"><div><span class="k">$</span> git worktree add ../toy-qc</div><div class="k">scrna-toy/ · toy-qc/ · toy-dbl/</div></div>
     </div>
     <div class="trick">
-      <div class="th"><img class="ic" src="assets/icons/res-skills.png" alt=""><div><h3><a href="https://github.com/mattpocock/skills">Skills</a></h3><p>A prompt you keep retyping, saved as a file the agent loads by name.</p></div></div>
-      <div class="term"><div class="ln"><span class="k">›</span> /grilling the doublet filter<br><span class="k">loaded .claude/skills/grilling/SKILL.md</span></div></div>
+      <div class="th"><img class="ic" src="assets/icons/res-skills.png" alt=""><h3><a href="https://github.com/mattpocock/skills">Skills</a></h3></div>
+      <p>A prompt you keep retyping, saved as a file loaded by name.</p>
+      <div class="tv"><div><span class="k">›</span> /grilling the doublet filter</div><div class="k">loaded skills/grilling/SKILL.md</div></div>
     </div>
     <div class="trick">
-      <div class="th"><img class="ic" src="assets/icons/tips-plugin.png" alt=""><div><h3><a href="https://code.claude.com/docs/en/plugins">Plugins and mods</a></h3><p>Small additions to Claude Code, such as <a href="https://github.com/karanb192/cache-tax">Cache Tax</a>.</p></div></div>
-      <div class="term"><div class="ln"><span class="k">›</span> /keepwarm 90m<br><span class="k">cache kept warm until 16:02</span></div></div>
+      <div class="th"><img class="ic" src="assets/icons/tips-plugin.png" alt=""><h3><a href="https://code.claude.com/docs/en/plugins">Plugins and mods</a></h3></div>
+      <p>Small additions to Claude Code, such as <a href="https://github.com/karanb192/cache-tax">Cache Tax</a>.</p>
+      <div class="tv"><div><span class="k">›</span> /keepwarm 90m</div><div class="k">cache kept warm until 16:02</div></div>
     </div>
     <div class="trick">
-      <div class="th"><img class="ic" src="assets/icons/res-herdr.png" alt=""><div><h3><a href="https://herdr.dev">herdr</a></h3><p>Every agent's state at a glance: working, waiting, done.</p></div></div>
-      <div class="term"><div class="ln"><span class="dot done"></span> #1 qc<br><span class="dot waiting"></span> #2 doublets: waiting for you<br><span class="dot working"></span> #3 integrate</div></div>
+      <div class="th"><img class="ic" src="assets/icons/rules-only-needed.png" alt=""><h3><a href="https://code.claude.com/docs/en/sub-agents">Subagents</a></h3></div>
+      <p>For wide searches: you keep the answer, not the file dumps.</p>
+      <div class="tv"><div><span class="k">›</span> where do sample IDs change?</div><div class="k">subagent · 40 files read</div><div><span class="gr">→</span> load_data.py:88</div></div>
     </div>
     <div class="trick">
-      <div class="th"><img class="ic" src="assets/icons/tips-remote.png" alt=""><div><h3><a href="https://code.claude.com/docs">Remote Control</a></h3><p>Step away and still check in from your phone.</p></div></div>
-      <div class="term"><div class="ln"><span class="k">toy-qc-1 · waiting</span><br><span class="k">›</span> Per sample. Keep P07.</div></div>
+      <div class="th"><img class="ic" src="assets/icons/res-herdr.png" alt=""><h3><a href="https://herdr.dev">herdr</a></h3></div>
+      <p>Every agent's state at a glance: working, waiting, done.</p>
+      <div class="tv tv-herdr" aria-hidden="true"><div class="hs"><i><span class="dot done"></span>orc-1</i><i><span class="dot hw"></span>orc-2</i><i><span class="dot working"></span>orc-3</i></div><div class="hp"><b></b><b></b><b></b></div><div class="hp"><b></b><b></b><b></b></div><div class="hp"><b></b><b></b><b></b></div><div class="hp"><b></b><b></b><b></b></div></div>
     </div>
     <div class="trick">
-      <div class="th"><img class="ic" src="assets/icons/res-mic.png" alt=""><div><h3><a href="https://openwhispr.com">Dictation</a></h3><p>Faster than typing, and the agent gets more context.</p></div></div>
-      <div class="term"><div class="ln in">Per-sample threshold for P07, the default for the rest.</div></div>
+      <div class="th"><img class="ic" src="assets/icons/tips-remote.png" alt=""><h3><a href="https://code.claude.com/docs">Remote Control</a></h3></div>
+      <p>Step away and still check in from your phone.</p>
+      <div class="tv tv-rc" aria-hidden="true"><div class="rc-t"><span class="rc-q">D1: per sample?</span><span class="rc-a gr">D1 → b</span></div><div class="rc-l"><i></i></div><div class="rc-p"><span class="rc-q2">D1?</span><span class="rc-a2">b</span></div></div>
+    </div>
+    <div class="trick">
+      <div class="th"><img class="ic" src="assets/icons/res-mic.png" alt=""><h3><a href="https://openwhispr.com">Dictation</a></h3></div>
+      <p>Faster than typing, and the agent gets more context.</p>
+      <div class="tv tv-dic" aria-hidden="true"><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><span class="k">›</span> <span class="tv-ty">per-sample threshold for P07</span></div></div>
     </div>
   </div>
   </div>
-  <p class="note" style="margin-top:14px">Mock-ups, toy content.</p>
+  <p class="note" style="margin-top:10px">Mock-ups, toy content.</p>
 </section>
