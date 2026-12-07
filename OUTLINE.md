@@ -78,7 +78,7 @@ All nine are in. Questions 1, 3, 8 and 9 changed on 7 Dec (owner approved in the
 
 1. How you use AI for code (choose any): chat / editor autocomplete / agent in the editor / agent in the terminal / agent in a desktop app / several agents in parallel / orchestrator running several agents / I don't. The options cover the six rungs of "Where to start"
 2. How often do you use a coding agent: daily / weekly / rarely / never
-3. Do you use GitHub issues or pull requests: yes / only to store code / no
+3. How do you use GitHub for your analyses: not at all / just to store code / also issues or pull requests
 4. Could you explain what a context window is and what happens when it fills: yes / roughly / no
 5. Does your main project have a CLAUDE.md or AGENTS.md: yes / no / what's that
 6. How do you start a big analysis: one big prompt / ask for a plan first / written spec or issues / I don't use AI for this

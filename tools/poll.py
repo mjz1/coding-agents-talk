@@ -12,7 +12,7 @@ root = Path(__file__).resolve().parent.parent
 Q = [  # (heading on the slide, [(answer as it is in the form, short label)])
     ('How we use AI for code', [('chat', 'Chat'), ('editor autocomplete', 'Autocomplete'), ('agent in the editor', 'Agent in editor'), ('agent in the terminal', 'Agent in terminal'), ('agent in a desktop app', 'Desktop app'), ('several agents in parallel', 'Several agents'), ('orchestrator running several agents', 'Orchestrator'), ("I don't", "Don't")]),
     ('How often a coding agent', [('daily', 'Daily'), ('weekly', 'Weekly'), ('rarely', 'Rarely'), ('never', 'Never')]),
-    ('GitHub issues or pull requests', [('yes', 'Yes'), ('only to store code', 'Store code only'), ('no', 'No')]),
+    ('How we use GitHub', [('not at all', 'Not at all'), ('just to store code', 'Store code only'), ('also issues or pull requests', 'Issues or PRs')]),
     ('Could explain a context window', [('yes', 'Yes'), ('roughly', 'Roughly'), ('no', 'No')]),
     ('CLAUDE.md or AGENTS.md in the project', [('yes', 'Yes'), ('no', 'No'), ("what's that", "What's that")]),
     ('Starting a big analysis', [('one big prompt', 'One big prompt'), ('ask for a plan first', 'Plan first'), ('written spec or issues', 'Spec or issues'), ("I don't use AI for this", 'No AI')]),
