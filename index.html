@@ -885,7 +885,7 @@ h2{max-width:none}
 .otr>.tco{transition:opacity .45s .2s,transform .45s .2s}
 .ge1 .otr .s1,.ge2 .otr .s2,.ge3 .otr .s3,.ge4 .otr .s4,.ge6 .otr .s6,.ge6 .ot-end{opacity:1;transform:none}
 /* In the terminal: a mock-up of the four-pane window (herdr sidebar, orchestrator chat, agents view, board); each pane lights up with its caption */
-.tw{display:grid;grid-template-columns:200px 1fr 390px;grid-template-rows:auto auto;gap:6px;background:var(--panel);border-radius:12px;padding:8px;color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-xs);line-height:1.5;height:392px}
+.tw{display:grid;grid-template-columns:200px 1fr 390px;grid-template-rows:auto 1fr;gap:6px;background:var(--panel);border-radius:12px;padding:8px;color:var(--panel-ink);font-family:var(--mono);font-size:var(--t-xs);line-height:1.5;height:420px}
 .tw-p{position:relative;border:1.5px solid #2a323c;border-radius:6px;padding:10px 12px;overflow:hidden;transition:border-color .35s,box-shadow .35s}
 .tw-side{grid-row:1/3;background:#0d1014}
 .tw-chat{grid-row:1/3;display:flex;flex-direction:column;gap:7px}
@@ -901,7 +901,7 @@ h2{max-width:none}
 .tw-sl{margin-top:auto;color:var(--panel-muted);border-top:1px solid #2a323c;padding-top:6px}
 .tw-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#2a323c;color:var(--panel-ink);font:600 var(--t-xs) var(--sans)}
 .tw-p>.tw-n{position:absolute;right:8px;top:8px;transition:background .35s}
-.ge1 .tw .p1,.ge2 .tw .p2,.ge3 .tw .p3,.ge4 .tw .p4{border-color:var(--c-instr);box-shadow:0 0 0 3px #2dd4bf33}
+.ge1:not(.ge2) .tw .p1,.ge2:not(.ge3) .tw .p2,.ge3:not(.ge4) .tw .p3,.ge4:not(.ge5) .tw .p4{border-color:var(--c-instr);box-shadow:0 0 0 3px #2dd4bf33}
 .ge1 .tw .p1>.tw-n,.ge2 .tw .p2>.tw-n,.ge3 .tw .p3>.tw-n,.ge4 .tw .p4>.tw-n{background:var(--accent);color:#fff}
 .tw-cap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:18px}
 .tw-cap p{font-size:var(--t-sm);color:var(--muted);line-height:1.35}
@@ -980,6 +980,26 @@ h2{max-width:none}
 @keyframes otwait{0%,99%{background:#fbbf24}100%{background:#60a5fa}}
 /* once answered, the box beside you hands over to the travelling chip and goes */
 .slide.ge5 .ot-ask{opacity:0;transform:none;transition:opacity .3s .7s}
+/* In the terminal, presses 5 and 6: a simulated sweep and a decision. .b5/.b6 rows go at that press, .u5/.u6 rows arrive (after --w); the pane captions swap for what the example shows */
+.tw .u5,.tw .u6{display:none}
+.ge5 .tw .u5,.ge6 .tw .u6{display:block;animation:twin .35s var(--w,0s) both}
+.ge5 .tw .b5,.ge6 .tw .b6{display:none}
+@keyframes twin{from{opacity:0;transform:translateY(4px)}}
+.tw i.ye{color:#fbbf24}
+.tw{flex-shrink:0}
+.tw-caps{position:relative;margin-top:18px}
+.tw-caps .tw-cap{margin-top:0;transition:opacity .3s}
+.ge5 .tw-caps .tw-cap{opacity:0}
+.tw-cap2{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tw-cap2 p{font-size:var(--t-lg);line-height:1.35}
+.tw-cap2 b{color:var(--accent)}
+.ge6 .rev.r6{opacity:1;transform:none}
+/* In the terminal starts as an empty window (dashed pane outlines); each pane's rows arrive one after another on its press, with its caption, and only the pane being introduced glows */
+.tw-p{border-style:dashed}
+.tw-p>*{opacity:0;transition:opacity .35s}
+.ge1 .tw .p1,.ge2 .tw .p2,.ge3 .tw .p3,.ge4 .tw .p4{border-style:solid}
+.ge1 .tw .p1>*,.ge2 .tw .p2>*,.ge3 .tw .p3>*,.ge4 .tw .p4>*{opacity:1}
+.tw-p>:nth-child(2){transition-delay:0.07s}.tw-p>:nth-child(3){transition-delay:0.14s}.tw-p>:nth-child(4){transition-delay:0.21s}.tw-p>:nth-child(5){transition-delay:0.28s}.tw-p>:nth-child(6){transition-delay:0.35s}.tw-p>:nth-child(7){transition-delay:0.42s}.tw-p>:nth-child(8){transition-delay:0.49s}.tw-p>:nth-child(9){transition-delay:0.56s}.tw-p>:nth-child(10){transition-delay:0.63s}.tw-p>:nth-child(11){transition-delay:0.70s}.tw-p>:nth-child(12){transition-delay:0.77s}.tw-p>:nth-child(13){transition-delay:0.84s}.tw-p>:nth-child(14){transition-delay:0.91s}.tw-p>:nth-child(15){transition-delay:0.98s}.tw-p>:nth-child(16){transition-delay:1.05s}.tw-p>:nth-child(17){transition-delay:1.12s}
 </style>
 </head>
 <body>
@@ -1462,75 +1482,91 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
   </div>
 </section>
 
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="The board" data-sim="board">
-  <h2>The board: one row per worker, decisions numbered</h2>
-  <div class="sim board"></div>
-  <p class="mid" style="margin-top:14px">A sweep checks every session, PR and job against the board and prints only what changed. Each decision is a numbered question with options; the answer is a few characters.</p>
+<section class="slide" data-sec="3 · Orchestrating agents" data-title="In the terminal" data-steps="6">
+  <h2>In the terminal: every session in one window</h2>
+  <div class="vmid" style="padding-bottom:0">
+    <div class="tw">
+      <div class="tw-p tw-side p1"><b class="tw-n">1</b>
+        <div class="tw-h">spaces</div>
+        <div class="tw-on">scrna-toy <span>main</span></div>
+        <div class="tw-sel">├ orchestrator</div><div>├ orc-1 qc</div><div>├ orc-2 doublets</div><div>└ orc-3 integrate</div>
+        <div class="tw-h" style="margin-top:14px">agents</div>
+        <div class="b5"><span class="dot working"></span> orc-1 <i>working</i></div><div class="u5"><span class="dot done"></span> orc-1 <i>done</i></div>
+        <div class="b5"><span class="dot working"></span> orc-2 <i>working</i></div><div class="u5 b6"><span class="dot waiting"></span> orc-2 <i class="ye">input</i></div><div class="u6"><span class="dot working"></span> orc-2 <i>working</i></div>
+        <div><span class="dot working"></span> orc-3 <i>working</i></div>
+      </div>
+      <div class="tw-p tw-chat p2"><b class="tw-n">2</b>
+        <div class="tw-in">/orchestrator</div>
+        <div>Read the board. 3 workers running, 0 decisions open.</div>
+        <div class="tw-in u5">sweep</div>
+        <div class="u5" style="--w:.5s">2 changes.</div>
+        <div class="u5" style="--w:.8s"><b>#1 qc</b>: PR #11 reviewed by a fresh agent, ready to merge.</div>
+        <div class="u5" style="--w:1.1s"><b>#2 doublets</b>: P07 has 18% predicted doublets; the others 4 to 7%.</div>
+        <div class="tw-d u5" style="--w:1.5s"><b>D1</b> orc-2: (a) the default threshold; (b) a threshold per sample, the worker's pick; (c) flag P07 and stop.</div>
+        <div class="tw-in u6">D1 b</div>
+        <div class="tw-m u6" style="--w:.5s">D1 → b · sent to orc-2 · logged</div>
+        <div class="tw-sl">orchestrator · strongest model · high · ctx 23%</div>
+      </div>
+      <div class="tw-p p3"><b class="tw-n">3</b>
+        <div class="tw-h b5">agents · 3 working</div><div class="tw-h u5 b6" style="--w:1.5s">agents · 1 input · 1 working</div><div class="tw-h u6" style="--w:.5s">agents · 2 working</div>
+        <div class="tw-g u5 b6" style="--w:1.5s">Needs input</div><div class="u5 b6" style="--w:1.5s"><span class="ye">*</span> orchestrator <i>D1: threshold per sample?</i></div><div class="tw-g u6" style="--w:.5s">Needs input <i>0</i></div>
+        <div class="tw-g">Working</div>
+        <div class="b5"><span class="bl">*</span> orc-1 <i>tests first</i></div>
+        <div class="b5"><span class="bl">*</span> orc-2 <i>tests first</i></div><div class="u6" style="--w:.5s"><span class="bl">*</span> orc-2 <i>per-sample threshold</i></div>
+        <div><span class="bl">*</span> orc-3 <i>tests first</i></div>
+        <div class="tw-g b5">Completed <i>0</i></div><div class="tw-g u5">Completed <i>1</i></div>
+      </div>
+      <div class="tw-p p4"><b class="tw-n">4</b>
+        <div class="tw-h">board</div>
+        <div class="tw-g b5">WAITING ON YOU (0)</div>
+        <div class="tw-g ye u5 b6" style="--w:1.5s">WAITING ON YOU (2)</div><div class="u5 b6" style="--w:1.5s">D1 orc-2 <i>threshold per sample?</i></div>
+        <div class="tw-g ye u6" style="--w:.5s">WAITING ON YOU (1)</div>
+        <div class="u5" style="--w:1.5s">PR #11 <i>merge</i></div>
+        <div class="tw-g b5">ACTIVE (3)</div><div class="tw-g u5">ACTIVE (2)</div>
+        <div class="b5">orc-1 #1 qc <i>working</i></div>
+        <div class="b5">orc-2 #2 doublets <i>working</i></div><div class="u5 b6" style="--w:1.5s">orc-2 #2 doublets <i class="ye">decision D1</i></div><div class="u6" style="--w:.5s">orc-2 #2 doublets <i>working</i></div>
+        <div>orc-3 #3 integrate <i>working</i></div>
+        <div class="tw-g">WATCHING (1)</div><div>#4 cluster <i>after #3 merges</i></div>
+      </div>
+    </div>
+    <div class="tw-caps">
+      <div class="tw-cap">
+        <p class="rev r1"><b><span class="tw-n">1</span>herdr</b>A workspace per worker. Attach to any session to watch or step in.</p>
+        <p class="rev r2"><b><span class="tw-n">2</span>The orchestrator</b>The one conversation you talk to. It reads the board and runs the workers.</p>
+        <p class="rev r3"><b><span class="tw-n">3</span>Agents view</b>Claude Code's list of background sessions: needs input, working, done.</p>
+        <p class="rev r4"><b><span class="tw-n">4</span>The board</b>What waits on you at the top, then a row per worker. Redraws when the board file changes.</p>
+      </div>
+      <div class="tw-cap2">
+        <p class="rev r5"><b>A sweep</b> checks every session, PR and job against the board and prints only what changed.</p>
+        <p class="rev r6"><b>A decision</b> is a numbered question with options. The answer is a few characters.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="slide" data-sec="3 · Orchestrating agents" data-title="The setup is plain text" data-steps="3">
-  <h2>It is all plain text, built with an agent</h2>
+  <h2>Underneath: markdown files and one skill</h2>
   <div class="vmid">
     <div class="cols" style="grid-template-columns:540px 1fr;align-items:center">
-      <div class="file"><div class="fname">The setup is files in git</div><pre><b>kit/</b>               shared, its own repo
+      <div>
+        <div class="file"><div class="fname">The setup is files in git</div><pre><b>kit/</b>               shared, its own repo
   CHARTER.md       the orchestrator's role
   RULES.md         for every worker
   BRIEF_TEMPLATE.md
   COMMANDS.md      launch, message, merge
   board.py         the only board editor
+  <b style="color:var(--accent)">SKILL.md         /orchestrator: start or restart</b>
 <b>state/</b>             private, never pushed
   BOARD.md         decisions, workers
   LOCAL.md         your standing answers
   briefs/  log/  DONE.md</pre></div>
+        <div class="prompt rev r1" style="font-size:var(--t-sm);padding:12px 16px;margin-top:12px">/orchestrator<br><span style="color:var(--panel-muted)">read CHARTER.md, LOCAL.md, BOARD.md · 2 workers running, 1 PR to merge · carrying on</span></div>
+      </div>
       <ul class="rules">
-        <li class="rev r1"><img class="ic" src="assets/icons/rules-state-on-disk.png" alt=""><div><b>The board is the state.</b> Clear the orchestrator at any time and lose nothing: act 1, applied to itself.</div></li>
+        <li class="rev r1"><img class="ic" src="assets/icons/rules-state-on-disk.png" alt=""><div><b>Restart the orchestrator at any time.</b> A fresh session runs the skill, reads the board and carries on. Nothing is lost: act 1, applied to itself.</div></li>
         <li class="rev r2"><img class="ic" src="assets/icons/levels-skill.png" alt=""><div><b>Standing answers accumulate.</b> Each correction becomes a rule, in your words with the date, so the same question is not asked twice.</div></li>
-        <li class="rev r3"><img class="ic" src="assets/icons/res-kit.png" alt=""><div><b>Built, not installed.</b> Iterated with Claude Code until it fit the work. Take it as far as you want.</div></li>
+        <li class="rev r3"><img class="ic" src="assets/icons/res-kit.png" alt=""><div><b>Tune it to how you work.</b> Built by iterating with an agent, not installed. Change the rules, the gates, the board.</div></li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-sec="3 · Orchestrating agents" data-title="In the terminal" data-steps="4">
-  <h2>In the terminal: every session in one window</h2>
-  <div class="vmid">
-    <div class="tw">
-      <div class="tw-p tw-side p1"><b class="tw-n">1</b>
-        <div class="tw-h">spaces</div>
-        <div class="tw-on">scrna-toy <span>main</span></div>
-        <div>├ orchestrator</div><div>├ orc-1 qc</div><div class="tw-sel">├ orc-2 doublets</div><div>├ orc-3 integrate</div><div>└ orc-review-11</div>
-        <div class="tw-h" style="margin-top:14px">agents</div>
-        <div><span class="dot done"></span> orc-1 <i>done</i></div><div><span class="dot waiting"></span> orc-2 <i>input</i></div><div><span class="dot working"></span> orc-3 <i>working</i></div>
-      </div>
-      <div class="tw-p tw-chat p2"><b class="tw-n">2</b>
-        <div class="tw-in">sweep</div>
-        <div>2 changes.</div>
-        <div><b>#1 qc</b>: the review bot approved PR #11; merged under your standing rule.</div>
-        <div><b>#2 doublets</b>: P07 has 18% predicted doublets; the others 4 to 7%.</div>
-        <div class="tw-d"><b>D1</b> orc-2: (a) the default threshold; (b) a threshold per sample, the worker's pick; (c) flag P07 and stop.</div>
-        <div class="tw-in">D1 b</div>
-        <div class="tw-m">D1 → b · sent to orc-2 · logged</div>
-        <div class="tw-sl">orchestrator · strongest model · high · ctx 23%</div>
-      </div>
-      <div class="tw-p p3"><b class="tw-n">3</b>
-        <div class="tw-h">agents · 1 input · 2 working</div>
-        <div class="tw-g">Needs input</div><div><span class="ye">*</span> orchestrator <i>D1: threshold per sample?</i></div>
-        <div class="tw-g">Working</div><div><span class="bl">*</span> orc-2 <i>per-sample threshold</i></div><div><span class="bl">*</span> orc-3 <i>tests first</i></div>
-        <div class="tw-g">Completed <i>4</i></div>
-      </div>
-      <div class="tw-p p4"><b class="tw-n">4</b>
-        <div class="tw-h">board</div>
-        <div class="tw-g ye">WAITING ON YOU (0)</div>
-        <div class="tw-g">ACTIVE (2)</div>
-        <div>orc-2 #2 doublets <i>working</i></div><div>orc-3 #3 integrate <i>working</i></div>
-        <div class="tw-g">WATCHING (1)</div><div>#4 cluster <i>after #3 merges</i></div>
-      </div>
-    </div>
-    <div class="tw-cap">
-      <p class="rev r1"><b><span class="tw-n">1</span>herdr</b>A workspace per worker. Attach to any session to watch or step in.</p>
-      <p class="rev r2"><b><span class="tw-n">2</span>The orchestrator</b>The one conversation you talk to.</p>
-      <p class="rev r3"><b><span class="tw-n">3</span>Agents view</b>Claude Code's list of background sessions: needs input, working, done.</p>
-      <p class="rev r4"><b><span class="tw-n">4</span>The board</b>A viewer that redraws whenever the board file changes.</p>
     </div>
   </div>
 </section>
