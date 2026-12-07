@@ -783,6 +783,10 @@ h2{max-width:none}
 .small-rules .ic{width:52px;height:52px}
 .small-rules b{font-size:var(--t-lg)}
 .small-rules .muted{font-size:var(--t-md)}
+.fillcol{display:flex;flex-direction:column}
+.fillcol .rules{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.fillcol .rules li{margin-bottom:0;gap:22px}
+.fillcol .rules .ic{width:72px;height:72px}
 /* why orchestrate: what act 2 gave, then the swarm of sessions waiting on you */
 .keep{display:flex;gap:28px;margin-bottom:28px}
 .keep span{display:flex;align-items:center;font-size:var(--t-lg);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px}
@@ -1331,9 +1335,9 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
 <section class="slide" data-sec="2 · Structuring the work" data-title="No one right way" data-steps="1">
   <h2>There is no one right way. Iterate on the workflow itself.</h2>
   <div class="vmid">
-    <div class="cols" style="align-items:center;gap:48px">
-      <div>
-        <p class="mid" style="margin-bottom:16px"><b>Find what works for you.</b> This is one way; many setups get similar results. What they share:</p>
+    <div class="cols" style="align-items:stretch;gap:48px">
+      <div class="fillcol">
+        <p class="mid" style="margin-bottom:12px"><b>Find what works for you.</b> This is one way; many setups get similar results. What they share:</p>
         <ul class="rules small-rules">
           <li><img class="ic" src="assets/icons/rules-only-needed.png" alt=""><div><b>Manage the context window.</b><br><span class="muted">Each session holds only what its task needs.</span></div></li>
           <li><img class="ic" src="assets/icons/rules-one-task.png" alt=""><div><b>A session for each task.</b><br><span class="muted">Scoped in advance, with a start and an end.</span></div></li>
@@ -1349,6 +1353,7 @@ Tumour scRNA-seq, 8 patients. scanpy + scVI.
   → Add it to GLOSSARY.md.
 - Two sessions edited the same plotting helper.
   → Add a rule to CODING_STANDARDS.md.</pre></div>
+        <p class="note" style="margin-top:12px">Ready-made: Matt Pocock's <a href="https://github.com/mattpocock/skills">"retro" skill</a>, a session retrospective.</p>
       </div>
     </div>
   </div>
