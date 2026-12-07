@@ -31,4 +31,3 @@ what-im-working-on-next
 tips-and-tricks
 cheat-sheet
 resources-and-your-tricks
-a-grilling-session

@@ -2,7 +2,7 @@
 
 ## Start here
 
-A 34-slide HTML deck for a 30-40 minute lab meeting talk is built, working, committed and published (state as of Monday 7 Dec 2026, the talk day). The owner is reviewing it slide by slide and dictating notes; apply them.
+A 33-slide HTML deck for a 30-40 minute lab meeting talk is built, working, committed and published (state as of Monday 7 Dec 2026, the talk day). The owner is reviewing it slide by slide and dictating notes; apply them.
 
 - **Order of act 3 now:** Why orchestrate, The orchestrator, In the terminal, The setup is plain text, Decision gates, Review and evidence, Stretching usage. "The board" is out of the order (file kept); its content is the simulated example on "In the terminal".
 - **Reviewed by the owner:** the opening, act 1, act 2 (on 7 Dec "No one right way" got balanced columns and a note on Matt Pocock's "retro" skill), and in act 3 "Why orchestrate" and "The orchestrator".
@@ -82,12 +82,12 @@ Decided in a grilling session on 5 Dec: survey sent by Slack on Monday morning (
 - **Public slides**: https://mjz1.github.io/coding-agents-talk/ (repo `mjz1/coding-agents-talk`, local checkout `../coding-agents-talk-site`). `tools/publish.sh "message"` copies `deck.html` (as `index.html`), `deck.pdf` and the referenced assets, and pushes. The link is on "Resources and your tricks".
 - **PDF**: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=deck.pdf "file://$PWD/deck.html"` gives 36 pages with final reveal states. `deck.pdf` is not in git.
 - **Tips and tricks**: seven cards in four columns (status line, worktrees, skills, plugins and mods, herdr, Remote Control, dictation). The owner may add more.
-- **Timing**: 35 slides; next candidates to cut are not decided.
-- **Out of the order, files kept**: Shared versus personal, Levels of automation, Stage 1: a session per ticket, The board (its Remote Control point moved to Tips and tricks). "A grilling session" sits after Resources as an appendix.
+- **Timing**: 33 slides; next candidates to cut are not decided.
+- **Out of the order, files kept**: Shared versus personal, Levels of automation, Stage 1: a session per ticket, The board (its Remote Control point moved to Tips and tricks). "A grilling session" (was the appendix) is out of the order too since 7 Dec: kept in the roster, not in this presentation.
 - **Patterns from 7 Dec**: side callouts that must line up with a part use the `.otr>.tco` rules: zero height, centred on the part with `--dy` (half the connector above it) and a leader of length `--tk` that reaches the part. A stepped terminal mock-up uses `.b5`/`.u5` rows (gone at / arriving on that press, `--w` delay) inside a fixed-height `.tw`; a `.vmid` child with a fixed height needs `flex-shrink:0`, or it shrinks on the presses where its content is shorter. One-shot travel animations are scoped to the press itself (`.slide.ge4:not(.ge5) ...`) so they do not replay when the slide is entered at its last step.
 - **Headings**: `h2` now uses the full width (`max-width:none`); every heading fits on one line. Keep new headings to about 50 characters at 42px.
 - **Patterns the owner liked on 5 Dec**: an object in the middle that builds one piece per press with callouts on alternating sides (`.tkt` grid on "A ticket an agent can build", reused as `.tkt.repo` on "Set up the repo"); callouts take no row height (`height:0` flex trick). Class names checked against `deck.css` first (`.bot` is the robot, `.top` was avoided).
-- **PDF**: simulations print only their first frame ("A grilling session" is mostly empty); the owner has not said whether that matters.
+- **PDF**: simulations print only their first frame; the owner has not said whether that matters.
 
 ## Runbook: live survey results on the day
 

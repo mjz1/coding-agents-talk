@@ -92,10 +92,4 @@ Poll tool: Microsoft Forms in Present mode (fallback: Poll Everywhere free plan)
 
 - Optional: real screenshots for "Stage 1: a session per ticket" and "Stage 2: mission control".
 
-Out of the order (files kept): Shared versus personal (cut 5 Dec for time), Levels of automation (cut 5 Dec: not critical), Stage 1: a session per ticket (cut 5 Dec; Remote Control became a tip). The board (cut 7 Dec: it did not animate or flow well; its content moved into the simulated example on "In the terminal").
-
-### Appendix
-
-| Slide | Content | Visual |
-|---|---|---|
-| A grilling session | What a grilling session looks like: a round of questions, each with options and a recommended answer; answers typed back; a follow-up round; then the spec is written. Skill from Matt Pocock. Moved to the appendix on 5 Dec for time | Simulated terminal, four presses |
+Out of the order (files kept): Shared versus personal (cut 5 Dec for time), Levels of automation (cut 5 Dec: not critical), Stage 1: a session per ticket (cut 5 Dec; Remote Control became a tip). The board (cut 7 Dec: it did not animate or flow well; its content moved into the simulated example on "In the terminal"). A grilling session (was the appendix; out of this presentation on 7 Dec, kept in the roster: simulated terminal, four presses: a round of questions with options and a recommended answer, answers typed back, a follow-up round, the spec written).
