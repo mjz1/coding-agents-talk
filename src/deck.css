@@ -726,6 +726,13 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 @keyframes tvtype{0%{width:0}45%,92%{width:20ch}100%{width:0}}
 .tv b.gr{font-weight:700}
 .tv-clock{font-variant-numeric:tabular-nums;color:#fff}
+/* What I'm working on next: an icon on each heading, robots in the diagrams */
+.mocks .blk h3{display:flex;align-items:center;gap:12px}
+.mocks .blk h3 .ic{width:46px;height:46px}
+.dg .nbot{display:block;height:34px;width:auto;margin:0 auto 4px}
+.dg .nbot.alt{filter:hue-rotate(205deg) saturate(.9)}
+.dg .wkr{display:flex;justify-content:center;gap:3px;margin-top:7px}
+.dg .wkr img{height:16px;width:auto}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
