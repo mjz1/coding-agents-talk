@@ -804,6 +804,17 @@ h2{max-width:none}
 @keyframes wpk{0%{transform:translate(452px,var(--y)) translate(-50%,-50%);opacity:0}12%,78%{opacity:1}100%{transform:translate(120px,124px) translate(-50%,-50%) scale(.3);opacity:0}}
 .swarm-t{position:absolute;left:460px;right:0;bottom:0;color:var(--muted)}
 .swarm-n{margin-top:24px;color:var(--accent)}
+/* press 2: the caption swaps to what the orchestrator does, and the three chips light up as what it builds on */
+.keeprow{display:flex;align-items:center;gap:20px;margin-bottom:28px}
+.keeprow .keep{margin-bottom:0}
+.keep span{transition:border-color .45s,background .45s}
+.ge2 .keep span{border-color:var(--accent);background:#e6f2f0}
+.keep-n{font-size:var(--t-md);font-weight:600;line-height:1.25;color:var(--accent);opacity:0;transform:translateX(-8px);transition:opacity .45s .25s,transform .45s .25s}
+.ge2 .keep-n{opacity:1;transform:none}
+.swarm-t span{display:block;transition:opacity .45s}
+.swarm-t .cap2{position:absolute;left:0;right:0;top:0;opacity:0;color:var(--ink)}
+.ge2 .swarm-t .cap1{opacity:0}
+.ge2 .swarm-t .cap2{opacity:1;transition-delay:.3s}
 /* tips: seven cards, four columns */
 .tricks{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 26px}
 .trick h3{font-size:var(--t-lg)}
