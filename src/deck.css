@@ -639,6 +639,10 @@ p.ask{font-family:var(--serif);font-size:var(--t-lead);line-height:1.25}
 .pl-bots{display:flex;align-items:flex-end;gap:6px;height:54px;margin:12px 0}
 .pl-bots img{height:36px;width:auto}
 .pl-bots img.orc{height:52px;margin-right:8px}
+.plans.wide .pl-grp{display:flex;align-items:flex-end;gap:4px;margin:0}
+.pl-bots.two{gap:14px}
+.pl-bots.two img{height:27px}
+.pl-bots.two img.orc{height:46px;margin-right:3px}
 .slide.on .pl-bots img{animation:gbin .45s both;animation-delay:calc(.9s + var(--i)*.13s)}
 .plans.wide p{font-size:var(--t-lg)}
 .pl-cav{margin-top:26px}
