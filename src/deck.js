@@ -458,7 +458,8 @@ document.querySelectorAll('img.slot').forEach(img => {
   if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok);
 });
 
-const fit = () => stage.style.setProperty('--s', Math.min(innerWidth / 1280, innerHeight / 720));
+/* the root element's size, not innerWidth: on phones innerWidth can report a wider layout than the screen, which cropped the slide */
+const fit = () => { const d = document.documentElement; stage.style.setProperty('--s', Math.min(d.clientWidth / 1280, d.clientHeight / 720)); };
 addEventListener('resize', fit); fit();
 addEventListener('beforeprint', () => { still = true; slides.forEach((s, i) => { steps[i] = s._max; apply(i); }); });
 addEventListener('afterprint', () => { still = calm; });
@@ -474,6 +475,21 @@ addEventListener('hashchange', () => { const n = +location.hash.slice(1); if (n 
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+})();
+/* touch: tap the right two thirds for next, the left third for back; a sideways swipe does the same.
+   Links, buttons and the menu keep their own behaviour; nothing happens while the page is pinch-zoomed. */
+(() => {
+  let t0 = null;
+  addEventListener('touchstart', e => { t0 = e.touches.length === 1 ? {x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp} : null; }, {passive: true});
+  addEventListener('touchend', e => {
+    if (!t0 || e.touches.length) { t0 = null; return; }
+    const c = e.changedTouches[0], dx = c.clientX - t0.x, dy = c.clientY - t0.y, dt = e.timeStamp - t0.t;
+    t0 = null;
+    if (window.visualViewport && visualViewport.scale > 1.01) return;
+    if (e.target.closest && e.target.closest('a,button,[data-go],.menu')) return;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) { dx < 0 ? next() : prev(); return; }
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && dt < 500) { c.clientX < document.documentElement.clientWidth / 3 ? prev() : next(); }
+  }, {passive: true});
 })();
 window.deck = {go, next, prev, slides};
 go((+location.hash.slice(1) || 1) - 1);

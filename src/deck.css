@@ -1199,3 +1199,9 @@ h2{max-width:none}
 .tqr b{display:block;font-size:var(--t-md);margin-bottom:10px}
 .tqr img{display:block;width:250px;height:250px;border-radius:8px;background:#fff}
 .tqr a{display:block;margin-top:10px;font-family:var(--mono);font-size:var(--t-sm);line-height:1.35;color:var(--accent)}
+
+/* phones and tablets: no double-tap zoom on the stage (taps turn slides), and a hint on the title slide */
+.stage{touch-action:manipulation}
+.thint{display:none;position:absolute;left:80px;bottom:50px;font-size:var(--t-lead);color:var(--accent)}
+@media (hover:none) and (pointer:coarse){.thint{display:block}}
+@media print{.thint{display:none}}

@@ -18,7 +18,7 @@ In deck order. Slides are named by title; the file is `src/slides/<slug>.html`.
 
 | Slide | What it says | Visual |
 |---|---|---|
-| Title | Using coding agents for computational biology. How they work, how to structure the work, and how to get the most out of them | Animated flow above the rule: you (human icon) send prompts to the agent, results (charts, documents, checks) stream out to the right; survey QR and link top right (`.tqr`, added just before the talk) |
+| Title | Using coding agents for computational biology. How they work, how to structure the work, and how to get the most out of them | Animated flow above the rule: you (human icon) send prompts to the agent, results (charts, documents, checks) stream out to the right; survey QR and link top right (`.tqr`, added just before the talk); on touch devices only, a "Tap or swipe to move through the slides" hint |
 | Quick survey | Nine quick, anonymous questions | Large QR code, typed link, the nine questions |
 | What the room said | Results of the survey, sent out earlier in the day. Written by `tools/poll.py <Forms export .xlsx or .csv>`; a placeholder until then. Updates live during the talk when `tools/poll_watch.py` runs (see HANDOFF, On the day) | Nine small bar charts, top answer highlighted; bars slide to new values as answers arrive. On the right, the survey QR and typed link ("Not answered yet?"), so people can still answer while the results are up; written by `slide()` in `tools/poll.py` |
 | What this is and isn't | Is: how to get the most out of agents and why, principles for any tool, Claude Code as the example, my daily setup as an example to adapt. Isn't: PHI, policy, safety; a ranking; prompt tricks | Two columns with icons |
